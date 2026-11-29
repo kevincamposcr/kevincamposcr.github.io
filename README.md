@@ -10,7 +10,7 @@ Sitio en línea: **https://kevincamposcr.github.io**
 |---|---|
 | `index.html` | Página principal: probador de páginas en un teléfono, formación, proyectos, servicios (sin precios, se cotiza cada caso), ficha técnica, proceso, sobre mí, preguntas frecuentes y contacto |
 | `assets/fonts/` | Fuente propia del portafolio (Funnel Sans, licencia OFL) |
-| `assets/img/` | Foto de Kevin, capturas de cada proyecto (`-escritorio.webp` y `-celular.webp`) e imagen para compartir en redes (`og.jpg`) |
+| `assets/img/` | Foto de Kevin, capturas de cada proyecto (`-escritorio.webp`, `-celular.webp` y `-largo.webp` para la laptop) e imagen para compartir en redes (`og.jpg`) |
 | `demos/bruma-cafe/` | Cafetería: carta con fotos, pedidos para recoger o delivery por WhatsApp, menú administrable con Google Sheets |
 | `demos/barberia-norte/` | Barbería: precios, galería y reserva de citas con horas disponibles |
 | `demos/veterinaria-patitas/` | Veterinaria: ficha de cita, emergencias, consejos y preguntas frecuentes |

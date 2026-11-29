@@ -59,6 +59,9 @@ h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:-.025em;line-hei
 .btn-tinta{box-shadow:inset 0 0 0 1.5px var(--ink)}.btn-tinta:hover{background:var(--ink);color:#fff}
 .nav .btn{min-height:44px;padding:0 18px;font-size:15px;background:#fff;color:var(--azul2)}
 .nav.claro .btn{background:var(--azul);color:#fff}
+.nav.noche{background:rgba(13,14,18,.86);color:#fff;box-shadow:0 1px 0 #24262d}
+.nav.noche .btn{background:#fff;color:var(--azul2)}
+.nav.noche .marca i{background:#fff;color:var(--azul)}
 .hamb{display:none;width:44px;height:44px;border-radius:50%;place-items:center}
 .hamb .i{width:24px;height:24px}
 
@@ -152,6 +155,85 @@ h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:-.025em;line-hei
 .ver:hover .i{transform:translate(3px,-3px)}
 .aviso{margin-top:28px;font-size:14.5px;color:var(--mut);border-top:1px solid var(--line);padding-top:18px}
 
+
+/* ---------- manifiesto que se enciende palabra por palabra ---------- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.manifiesto{font:500 clamp(30px,3.7vw,58px)/1.16 var(--disp);letter-spacing:-.02em;max-width:26ch;margin-bottom:clamp(44px,6vw,80px);color:var(--ink)}
+.manifiesto b{font-weight:600;color:var(--azul)}
+.manifiesto .sp{opacity:.14}
+
+/* ---------- la laptop: el escenario fijo de los proyectos (solo computadora) ---------- */
+.dive{display:none}
+@media (min-width:1024px) and (prefers-reduced-motion:no-preference){
+  .dive{display:block;position:relative;height:calc(100vh + 4620px)}
+  .proyectos{display:none}
+}
+.escena{position:sticky;top:0;height:100vh;min-height:640px;overflow:hidden;isolation:isolate;background:var(--papel);
+  --t:0;--lx:0vw;--ly:9vh;--ls:.56;--rx:22deg;--bo:1;--ui:0;--pan:0px}
+.oscuro{position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 80% at 60% 45%,#1a1d26,var(--ink) 70%);clip-path:circle(calc(var(--t) * 125vmax) at 55% 56%)}
+.dive-cab{position:absolute;left:0;right:0;top:clamp(90px,13vh,140px);text-align:center;transform:translateY(calc(var(--t) * -140px));opacity:calc(1 - var(--t) * 1.6)}
+.dive-cab h2{font-size:clamp(72px,10vw,168px);letter-spacing:-.035em}
+.dive-cab p{color:var(--mut);margin-top:14px;font-size:18px}
+.laptop{--lw:min(60vw,calc((100vh - 200px) * 1.5));position:absolute;left:50%;top:52%;width:var(--lw);transform-origin:50% 70%;
+  transform:translate(-50%,-50%) translate(var(--lx),var(--ly)) perspective(1800px) rotateX(var(--rx)) scale(var(--ls));will-change:transform}
+.tapa{position:relative;display:block;background:#0b0c10;border-radius:20px 20px 8px 8px;padding:2.1% 2.1% 3.2%;box-shadow:inset 0 0 0 1.5px #3b3e46,0 50px 90px -40px rgba(0,0,0,.55)}
+.camara{position:absolute;top:.8%;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#23262d;box-shadow:inset 0 0 0 1.5px #30333b}
+.pant{position:relative;display:block;aspect-ratio:16/10;border-radius:4px;overflow:hidden;background:#000}
+.pant img{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;transform:translateY(var(--pan));will-change:transform,opacity}
+.pant img.on{opacity:1}
+.pant::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(115deg,rgba(255,255,255,.08),rgba(255,255,255,0) 38%);pointer-events:none}
+.flash{position:absolute;inset:0;z-index:3;background:#fff;opacity:0;pointer-events:none}
+.base{position:relative;width:118%;margin-left:-9%;height:calc(var(--lw) * .034);background:linear-gradient(180deg,#e4e6ea,#b4b8c0 70%,#8f949d);border-radius:2px 2px 22px 22px / 2px 2px 60% 60%;opacity:var(--bo);box-shadow:0 30px 40px -20px rgba(0,0,0,.35)}
+.base::before{content:"";position:absolute;left:50%;top:0;width:15%;height:38%;transform:translateX(-50%);background:linear-gradient(#9da2ab,#c7cad0);border-radius:0 0 10px 10px}
+.ticket{position:absolute;z-index:4;right:max(3vw,calc(50vw - var(--lw,60vw) / 2 + 9vw - 40px));top:clamp(60px,9vh,96px);width:300px;padding:24px 28px 16px 40px;background:#fff;color:var(--ink);border-radius:4px;box-shadow:0 24px 50px -16px rgba(0,0,0,.6);transform:rotate(2deg);transform-origin:50% 0;opacity:var(--ui);pointer-events:none}
+.ticket i{position:absolute;width:15px;height:15px;border-radius:50%;background:var(--ink);box-shadow:inset 0 2px 3px rgba(0,0,0,.4)}
+.ticket i:nth-child(1){left:11px;top:11px}.ticket i:nth-child(2){right:11px;top:11px}.ticket i:nth-child(3){left:11px;bottom:11px}.ticket i:nth-child(4){right:11px;bottom:11px}
+.ticket b{display:block;font:800 30px/1 var(--disp);letter-spacing:-.02em;text-transform:uppercase;margin-bottom:8px}
+.ticket span{display:block;text-align:right;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:5px 0 3px;border-bottom:1.5px dotted #2a2a2a}
+.caso-info{position:absolute;z-index:4;left:max(3vw,calc((100vw - 1280px) / 2));top:50%;width:min(24vw,330px);transform:translateY(-50%);color:#fff;opacity:var(--ui);pointer-events:none}
+.escena.activa .caso-info{pointer-events:auto}
+.caso-info .tipo{font-size:14px;color:#a9adbb}
+.caso-info h3{font-size:clamp(34px,3vw,48px);letter-spacing:-.03em;margin:8px 0 14px}
+.caso-info p{color:#c9ccd6;font-size:15.5px;line-height:1.55}
+.caso-info ul{list-style:none;display:grid;gap:8px;margin:18px 0 22px;padding-top:16px;border-top:1px solid #2c2f38}
+.caso-info li{display:grid;grid-template-columns:20px 1fr;gap:8px;font-size:14.5px;color:#e2e4ea}
+.caso-info li .i{width:17px;height:17px;color:#8ea0ff;margin-top:3px}
+.caso-info .ver{color:#fff;border-color:rgba(255,255,255,.6)}
+.pasa{display:flex;align-items:center;gap:14px;margin-top:34px}
+.redondo{width:52px;height:52px;border-radius:50%;box-shadow:inset 0 0 0 1.6px rgba(255,255,255,.85);display:grid;place-items:center;color:#fff;transition:transform .3s var(--ease),background .3s}
+.redondo:hover{transform:scale(1.08)}
+.redondo.lleno{background:#fff;color:var(--azul2);box-shadow:none}
+.redondo.lleno:hover{background:var(--hielo)}
+.redondo[disabled]{opacity:.35;cursor:default;transform:none}
+.cuenta{font-size:13px;font-weight:700;letter-spacing:.16em;color:#a9adbb}
+.pista{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);opacity:calc(1 - var(--t) * 3)}
+.pista i{position:relative;width:1.5px;height:24px;background:rgba(13,14,18,.18);overflow:hidden}
+.pista i::after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:var(--ink);animation:gota 1.6s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes gota{to{top:100%}}
+.dive-aviso{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:13px;color:#7f8392;opacity:var(--ui);white-space:nowrap}
+
+/* ---------- el gafete colgante ---------- */
+.colgante{position:relative;height:clamp(500px,44vw,600px);display:flex;justify-content:center;overflow:visible}
+.gafete{position:relative;width:min(300px,80vw);transform-origin:50% -260px;margin-top:150px}
+.cinta-cuello{position:absolute;left:50%;bottom:calc(100% - 8px);width:36px;height:420px;transform:translateX(-50%);background:var(--azul);overflow:hidden;border-radius:2px;box-shadow:inset -6px 0 8px -6px rgba(0,0,0,.35),inset 6px 0 8px -6px rgba(255,255,255,.25)}
+.cinta-cuello span{position:absolute;left:50%;top:0;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font:700 11px/1 var(--sans);letter-spacing:.22em;color:#fff;white-space:nowrap}
+.gancho{position:absolute;left:50%;top:-58px;width:46px;height:54px;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
+.funda{position:relative;padding:12px;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.22));box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),inset 0 0 0 2px rgba(13,14,18,.06),0 34px 60px -26px rgba(13,14,18,.45);backdrop-filter:blur(2px)}
+.funda::before{content:"";position:absolute;left:50%;top:7px;width:58px;height:8px;transform:translateX(-50%);border-radius:6px;background:var(--papel);box-shadow:inset 0 1px 2px rgba(0,0,0,.25);z-index:2}
+.funda::after{content:"";position:absolute;inset:0;border-radius:18px;background:linear-gradient(120deg,rgba(255,255,255,.4),rgba(255,255,255,0) 30%,rgba(255,255,255,0) 70%,rgba(255,255,255,.18));pointer-events:none}
+.carnet{position:relative;background:#fff;border-radius:10px;overflow:hidden;color:var(--ink)}
+.carnet-top{display:flex;justify-content:space-between;align-items:center;padding:20px 16px 12px;background:var(--azul);color:#fff}
+.carnet-top b{font:700 17px var(--disp);letter-spacing:-.02em}
+.carnet-top span{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
+.carnet-id{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;padding:16px 16px 6px}
+.carnet img{width:76px;height:94px;object-fit:cover;object-position:50% 16%;border-radius:6px;box-shadow:0 0 0 1px rgba(13,14,18,.08)}
+.carnet-id small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--azul);margin-bottom:6px}
+.carnet figcaption{padding:6px 16px 16px;display:grid;gap:0}
+.carnet-id b{display:block;font:700 20px/1.08 var(--disp);letter-spacing:-.02em}
+.fila-c{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 0 4px;border-bottom:1.5px dotted #b9bcc5;font-size:12.5px}
+.fila-c small{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.fila-c em{font-style:normal;font-weight:600}
+@media (max-width:900px){.colgante{height:auto;padding-top:120px;padding-bottom:20px}.gafete{margin-top:0;width:min(290px,80vw)}.cinta-cuello{height:200px}}
 /* ---------- servicios ---------- */
 .servicios{background:var(--ink);color:#fff;padding:clamp(80px,10vw,140px) 0}
 .servicios .sec-top p{color:#a7aab4}
@@ -192,7 +274,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:-.025em;line-hei
 .terminos span{color:var(--mut);font-size:15px}
 
 /* ---------- sobre mí ---------- */
-.sobre{padding:clamp(80px,10vw,140px) 0}
+.sobre{padding:clamp(80px,10vw,140px) 0;overflow:clip}
 .sobre-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,96px);align-items:center}
 .retrato{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:#ccc}
 .retrato img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
@@ -344,10 +426,8 @@ h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:-.025em;line-hei
 </header>
 
 <section class="cred" aria-labelledby="credT"><div class="wrap">
-  <div class="cred-top rv">
-    <h2 id="credT">Formación técnica de nivel mundial.</h2>
-    <p>Antes de diseñar páginas web, representé al INA y a Costa Rica en WorldSkills, en Administración de Sistemas de Redes TI. Esa misma disciplina va en cada página que construyo.</p>
-  </div>
+  <h2 class="sr" id="credT">Formación</h2>
+  <p class="manifiesto" id="manifiesto">Representé a <b>Costa Rica</b> en <b>WorldSkills</b>, la competencia mundial de habilidades técnicas, en Administración de Sistemas de Redes TI. Esa exigencia de que <b>todo funcione, siempre,</b> es la que pongo en cada página web.</p>
   <div class="tabla rv">
     <div class="fila"><b>1.º lugar nacional</b><span>WorldSkills Costa Rica</span><small class="num">2025</small></div>
     <div class="fila"><b>4.º de América</b><span>WorldSkills Américas, Chile</span><small class="num">2025</small></div>
@@ -356,7 +436,36 @@ h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:-.025em;line-hei
   <div class="cred-pie rv"><span>Técnico especializado en Telemática, INA</span><span>Cisco Endpoint Security e IT Essentials</span><a href="https://www.credly.com/users/kcampos14" target="_blank" rel="noopener">Ver insignias en Credly</a></div>
 </div></section>
 
-<section class="proyectos" id="proyectos"><div class="wrap">
+<div id="proyectos">
+<section class="dive" id="dive" aria-label="Proyectos">
+  <div class="escena" id="escena">
+    <div class="oscuro" aria-hidden="true"></div>
+    <div class="dive-cab"><h2>Proyectos</h2><p>Seis negocios, seis identidades. Baje y entre a cada página.</p></div>
+    <div class="laptop" id="laptop">
+      <a class="tapa" id="tapa" href="demos/bruma-cafe/" target="_blank" rel="noopener" aria-label="Abrir el proyecto">
+        <span class="camara" aria-hidden="true"></span>
+        <span class="pant" id="pant"><span class="flash" id="flash"></span></span>
+      </a>
+      <div class="base" aria-hidden="true"></div>
+    </div>
+    <div class="ticket" id="ticket" aria-hidden="true"><i></i><i></i><i></i><i></i><b id="tkT"></b><span id="tk1"></span><span id="tk2"></span><span id="tk3"></span></div>
+    <div class="caso-info" id="info">
+      <span class="tipo" id="inTipo"></span>
+      <h3 id="inNom"></h3>
+      <p id="inDes"></p>
+      <ul id="inF"></ul>
+      <a class="ver" id="inVer" href="demos/bruma-cafe/" target="_blank" rel="noopener">Abrir el proyecto<svg class="i"><use href="#i-flecha"/></svg></a>
+      <div class="pasa">
+        <button class="redondo" id="antes" aria-label="Proyecto anterior"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <span class="cuenta num" id="cuenta">01 / 06</span>
+        <button class="redondo lleno" id="despues" aria-label="Proyecto siguiente"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="pista" id="pista"><i aria-hidden="true"></i>Baje para entrar</div>
+    <p class="dive-aviso" id="diveAviso">Proyectos de muestra con negocios ficticios · Fotos de Pexels</p>
+  </div>
+</section>
+<section class="proyectos"><div class="wrap">
   <div class="sec-top rv">
     <h2>Proyectos</h2>
     <p>Seis negocios, seis identidades distintas. Cada página está pensada para lo que ese negocio necesita vender. Ábralas y pruébelas: todo funciona como en una página real.</p>
@@ -364,6 +473,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:-.025em;line-hei
   <div id="casos"></div>
   <p class="aviso rv">Son proyectos de muestra con negocios ficticios, hechos para enseñar mi trabajo. Las fotos son de Pexels, con licencia libre.</p>
 </div></section>
+</div>
 
 <section class="servicios" id="servicios"><div class="wrap">
   <div class="sec-top rv">
@@ -428,7 +538,26 @@ h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:-.025em;line-hei
 </div></section>
 
 <section class="sobre" id="sobre-mi"><div class="wrap sobre-g">
-  <figure class="retrato rv"><img src="assets/img/kevin.webp" srcset="assets/img/kevin-480.webp 480w, assets/img/kevin.webp 800w" sizes="(max-width:900px) 90vw, 36vw" alt="Kevin Campos Vega en competencia de WorldSkills, con la camisa del INA y la bandera de Costa Rica" loading="lazy"><figcaption>En competencia, WorldSkills</figcaption></figure>
+  <div class="colgante" id="colgante">
+    <div class="gafete" id="gafete">
+      <div class="cinta-cuello" aria-hidden="true"><span>KEVIN CAMPOS VEGA · DISEÑO WEB · KEVIN CAMPOS VEGA · DISEÑO WEB · KEVIN CAMPOS VEGA · DISEÑO WEB ·</span></div>
+      <svg class="gancho" viewBox="0 0 60 70" aria-hidden="true"><defs><linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#8d929b"/><stop offset=".45" stop-color="#eef0f3"/><stop offset="1" stop-color="#7c818a"/></linearGradient></defs><rect x="18" y="0" width="24" height="16" rx="3" fill="url(#metal)"/><circle cx="30" cy="26" r="9" fill="none" stroke="url(#metal)" stroke-width="5"/><path d="M30 35v10" stroke="url(#metal)" stroke-width="6" stroke-linecap="round"/><rect x="14" y="44" width="32" height="14" rx="4" fill="url(#metal)"/></svg>
+      <div class="funda">
+        <figure class="carnet">
+          <div class="carnet-top"><b>KCV</b><span>Diseño y desarrollo web</span></div>
+          <div class="carnet-id">
+            <img src="assets/img/kevin-480.webp" alt="Kevin Campos Vega" loading="lazy" width="480" height="600">
+            <div><small>Diseñador web</small><b>Kevin Campos Vega</b></div>
+          </div>
+          <figcaption>
+            <span class="fila-c"><small>Base</small><em>Grecia, Costa Rica</em></span>
+            <span class="fila-c"><small>Formación</small><em>INA · Telemática</em></span>
+            <span class="fila-c"><small>WhatsApp</small><em>+506 7032 3812</em></span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
   <div class="rv">
     <h2>Hola, soy Kevin Campos Vega.</h2>
     <p>Soy <strong>técnico especializado en Telemática, egresado del INA</strong>. Representé a Costa Rica en WorldSkills en Administración de Sistemas de Redes TI: fui <strong>primer lugar nacional en 2025</strong>, <strong>cuarto de América</strong> en Chile y quedé <strong>entre los 20 mejores del mundo</strong> en Shanghái 2026.</p>
@@ -474,22 +603,22 @@ h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:-.025em;line-hei
 =================================================== */
 const WHATSAPP = "50670323812";
 const PROYECTOS = [
-  {c:"bruma-cafe", n:"Bruma Café", corto:"Cafetería", tipo:"Cafetería de especialidad", fondo:"#dfe4df",
+  {c:"bruma-cafe", n:"Bruma Café", corto:"Cafetería", clave:"Pedidos por WhatsApp", tipo:"Cafetería de especialidad", fondo:"#dfe4df",
    d:"Carta digital con foto de cada producto. El cliente escoge tamaño, leche y extras, y el pedido le llega ordenado al WhatsApp del café.",
    f:["Pedidos para recoger o delivery por WhatsApp","Aviso de abierto o cerrado según la hora","Menú que se administra desde una hoja de Google"]},
-  {c:"barberia-norte", n:"Barbería Norte", corto:"Barbería", tipo:"Barbería clásica", fondo:"#163527",
+  {c:"barberia-norte", n:"Barbería Norte", corto:"Barbería", clave:"Reservas en línea", tipo:"Barbería clásica", fondo:"#163527",
    d:"Reserva de citas con las horas libres a la vista, lista de precios y galería de trabajos. La cita llega lista al WhatsApp de la barbería.",
    f:["Reservas con horas disponibles","Próximos espacios libres en la portada","Precios claros y galería"]},
-  {c:"veterinaria-patitas", n:"Veterinaria Patitas", corto:"Veterinaria", tipo:"Clínica veterinaria", fondo:"#f7d84a",
+  {c:"veterinaria-patitas", n:"Veterinaria Patitas", corto:"Veterinaria", clave:"Citas y emergencias", tipo:"Clínica veterinaria", fondo:"#f7d84a",
    d:"Una identidad cálida inspirada en el carné de vacunas. Ficha de cita en línea, botón de emergencias y consejos para los dueños.",
    f:["Citas en línea por WhatsApp","Botón de emergencias siempre visible","Servicios, consejos y preguntas frecuentes"]},
-  {c:"taller-hermanos-solis", n:"Taller Hermanos Solís", corto:"Taller mecánico", tipo:"Taller mecánico", fondo:"#17191c",
+  {c:"taller-hermanos-solis", n:"Taller Hermanos Solís", corto:"Taller mecánico", clave:"Bilingüe ES / EN", tipo:"Taller mecánico", fondo:"#17191c",
    d:"Página bilingüe con diagnóstico interactivo sobre el dibujo del carro, orden de trabajo y seguimiento de la reparación con el número de placa.",
    f:["Español e inglés con un toque","Seguimiento de la reparación por placa","Cotización por WhatsApp"]},
-  {c:"autos-del-valle", n:"Autos del Valle", corto:"Agencia de autos", tipo:"Agencia de carros usados", fondo:"#ffd93b",
+  {c:"autos-del-valle", n:"Autos del Valle", corto:"Agencia de autos", clave:"Catálogo con filtros", tipo:"Agencia de carros usados", fondo:"#ffd93b",
    d:"Inventario con filtros y el precio en un rótulo de parabrisas, como en el lote. Cada carro se consulta por WhatsApp con el carro ya mencionado.",
    f:["Catálogo con filtros y orden","Consulta por WhatsApp desde cada carro","Calculadora de cuota mensual"]},
-  {c:"cafe-el-mirador", n:"El Mirador", corto:"Tienda en línea", tipo:"Tienda en línea de café", fondo:"#12301f",
+  {c:"cafe-el-mirador", n:"El Mirador", corto:"Tienda en línea", clave:"Carrito y SINPE Móvil", tipo:"Tienda en línea de café", fondo:"#12301f",
    d:"Tienda con carrito de compras, envío a todo el país o retiro, y pago con SINPE Móvil o tarjeta en una pasarela segura.",
    f:["Carrito y molienda a escoger","Envío gratis desde cierto monto","SINPE Móvil o tarjeta"]}
 ];
@@ -603,6 +732,122 @@ if (!quieto) {
   if (vivo) addEventListener("load", inicio); else inicio();
   sel.addEventListener("click", e => { if (e.target.closest("button[data-k]")) parar(); });
 }
+
+/* ===== manifiesto: cada palabra se enciende al ritmo del scroll ===== */
+(() => {
+  const el = $("manifiesto"); if (!el) return;
+  const partir = nodo => {
+    [...nodo.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const f = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) f.appendChild(document.createTextNode(w)); else { const sp = document.createElement("span"); sp.className = "sp"; sp.textContent = w; f.appendChild(sp); } });
+        n.replaceWith(f);
+      } else partir(n);
+    });
+  };
+  partir(el);
+  const piezas = [...el.querySelectorAll(".sp")], N = piezas.length;
+  if (quieto) { piezas.forEach(p => p.style.opacity = 1); return; }
+  let ult = -1, pend = false;
+  const pintar = () => {
+    pend = false;
+    const r = el.getBoundingClientRect(), vh = innerHeight;
+    const p = Math.min(1, Math.max(0, (.82 * vh - r.top) / (.5 * vh + r.height)));
+    if (Math.abs(p - ult) < .0005) return; ult = p;
+    piezas.forEach((sp, i) => { const a = i / N - .1, b = i / N + .05; const t = Math.min(1, Math.max(0, (p - a) / (b - a))); sp.style.opacity = (.14 + .86 * t).toFixed(3); });
+  };
+  addEventListener("scroll", () => { if (!pend) { pend = true; requestAnimationFrame(pintar); } }, {passive:true});
+  addEventListener("resize", pintar); pintar();
+})();
+
+/* ===== la laptop: al bajar, la cámara entra a la pantalla y pasan los proyectos ===== */
+(() => {
+  const dive = $("dive");
+  if (!dive || !matchMedia("(min-width:1024px) and (prefers-reduced-motion:no-preference)").matches) return;
+  const esc = $("escena"), pant = $("pant"), flash = $("flash");
+  const ENTRADA = 900, PASO = 620, N = PROYECTOS.length;
+  /* capturas largas de cada página: se desplazan dentro de la pantalla */
+  const caps = PROYECTOS.map((p, k) => { const im = new Image(); im.src = `assets/img/${p.c}-largo.webp`; im.alt = `Página de ${p.n}`; im.decoding = "async"; if (k) im.loading = "lazy"; pant.insertBefore(im, flash); return im; });
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const suave = (a, b, v) => { const x = clamp((v - a) / (b - a)); return x * x * (3 - 2 * x); };
+  const set = (k, v) => esc.style.setProperty(k, v);
+  let meta = 0, sm = 0, ini = false, pend = false, actual = -1;
+
+  function llenar(k, primera){
+    const p = PROYECTOS[k];
+    $("tkT").textContent = p.n; $("tk1").textContent = p.corto; $("tk2").textContent = p.clave; $("tk3").textContent = "Muestra · 2026";
+    $("inTipo").textContent = p.tipo; $("inNom").textContent = p.n; $("inDes").textContent = p.d;
+    $("inF").innerHTML = p.f.map(x => `<li>${ICO("check")}<span>${x}</span></li>`).join("");
+    $("inVer").href = $("tapa").href = `demos/${p.c}/`;
+    $("cuenta").textContent = `${String(k + 1).padStart(2, "0")} / ${String(N).padStart(2, "0")}`;
+    $("antes").disabled = k === 0; $("despues").disabled = k === N - 1;
+    caps.forEach((im, i) => im.classList.toggle("on", i === k));
+    if (!primera) {
+      flash.animate([{opacity:0},{opacity:.35},{opacity:0}], {duration:420, easing:"ease-out"});
+      caps[k].animate([{opacity:0, transform:`translateY(${esc.style.getPropertyValue("--pan") || "0px"}) scale(1.04)`},{opacity:1}], {duration:520, easing:"cubic-bezier(.2,.8,.2,1)"});
+      $("ticket").animate([{transform:"translateY(-50px) rotate(-6deg)", opacity:0},{transform:"translateY(6px) rotate(3deg)", offset:.7},{transform:"rotate(2deg)"}], {duration:800, easing:"cubic-bezier(.2,.8,.2,1)"});
+      [...$("info").children].forEach((c, i) => c.animate([{opacity:0, transform:"translateY(14px)"},{opacity:1, transform:"none"}], {duration:560, delay:60 + i * 60, easing:"cubic-bezier(.2,.8,.2,1)", fill:"backwards"}));
+    }
+  }
+
+  function pintar(){
+    pend = false;
+    const top = dive.getBoundingClientRect().top;
+    meta = clamp(-top, 0, dive.offsetHeight - innerHeight);
+    sm = ini ? sm + (meta - sm) * .14 : meta; ini = true;
+    if (Math.abs(sm - meta) < .1) sm = meta;
+    const s = sm, t = suave(0, ENTRADA, s);
+    const ui = suave(ENTRADA - 220, ENTRADA, s);
+    set("--t", t.toFixed(4)); set("--ui", ui.toFixed(4));
+    set("--ls", (.56 + t * .44).toFixed(4));
+    set("--rx", `${(22 - t * 22).toFixed(2)}deg`);
+    set("--ly", `${(9 - t * 11).toFixed(2)}vh`);
+    set("--lx", `${(t * 9).toFixed(2)}vw`);
+    set("--bo", (1 - suave(0, ENTRADA * .7, s)).toFixed(4));
+    esc.classList.toggle("activa", ui > .9);
+    nav.classList.toggle("noche", t > .55 && dive.getBoundingClientRect().bottom > 76);
+    /* proyecto actual y desplazamiento dentro de su página */
+    const r = Math.max(0, s - ENTRADA);
+    const k = Math.min(N - 1, Math.floor(r / PASO));
+    const dentro = s < ENTRADA ? 0 : clamp((r - k * PASO) / PASO);
+    if (k !== actual) { llenar(k, actual === -1); actual = k; }
+    const im = caps[k];
+    if (im && im.naturalHeight) {
+      const alto = pant.clientWidth * im.naturalHeight / im.naturalWidth - pant.clientHeight;
+      set("--pan", `${(-suave(.12, .92, dentro) * Math.max(0, alto)).toFixed(1)}px`);
+    }
+    if (Math.abs(sm - meta) > .1) pedir();
+  }
+  const pedir = () => { if (!pend) { pend = true; requestAnimationFrame(pintar); } };
+  const ir = k => { const y = dive.getBoundingClientRect().top + scrollY + ENTRADA + Math.max(0, Math.min(N - 1, k)) * PASO + 40; scrollTo({top:y, behavior:"smooth"}); };
+  $("antes").onclick = () => ir(actual - 1);
+  $("despues").onclick = () => ir(actual + 1);
+  caps.forEach(im => im.addEventListener("load", pedir));
+  addEventListener("scroll", pedir, {passive:true});
+  addEventListener("resize", pedir);
+  pedir();
+})();
+
+/* ===== el gafete: cae de su cinta, se mece y se columpia al pasar el mouse ===== */
+(() => {
+  const g = $("gafete"), c = $("colgante"); if (!g || quieto) return;
+  let meneo = null, listo = false;
+  const caer = () => {
+    if (listo) return; listo = true;
+    const a = g.animate([
+      {transform:"translateY(-120%) rotate(8deg)", opacity:0},
+      {transform:"translateY(0) rotate(-3deg)", opacity:1, offset:.6},
+      {transform:"rotate(1.6deg)", offset:.8},
+      {transform:"rotate(0deg)"}], {duration:1500, easing:"cubic-bezier(.2,.8,.2,1)", fill:"backwards"});
+    a.onfinish = () => { meneo = g.animate([{transform:"rotate(-1.1deg)"},{transform:"rotate(1.1deg)"}], {duration:3200, iterations:Infinity, direction:"alternate", easing:"ease-in-out"}); };
+  };
+  g.style.opacity = 0;
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { g.style.opacity = ""; caer(); o.disconnect(); } }, {threshold:.25}).observe(c);
+  g.querySelector(".funda").addEventListener("pointerenter", () => {
+    if (!meneo) return;
+    g.animate([{transform:"rotate(0deg)"},{transform:"rotate(-6deg)"},{transform:"rotate(4deg)"},{transform:"rotate(-2deg)"},{transform:"rotate(0deg)"}], {duration:1400, easing:"ease-out", composite:"add"});
+  });
+})();
 }
 </script>
 </body>

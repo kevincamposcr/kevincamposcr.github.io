@@ -1,4 +1,4 @@
-# Kevin Campos Vega · Diseño web
+# Kevin Campos Vega · Diseño y desarrollo web
 
 Portafolio y página de servicios de diseño web para negocios en Costa Rica.
 
@@ -8,27 +8,28 @@ Sitio en línea: **https://kevincamposcr.github.io**
 
 | Carpeta / archivo | Qué es |
 |---|---|
-| `index.html` | Página principal: trabajos, servicios (sin precios, se cotiza cada caso), proceso, sobre mí, preguntas frecuentes y contacto |
-| `foto.jpg` | Foto de la sección "Sobre mí" (formato vertical 4:5) |
-| `demos/bruma-cafe/` | Demo: cafetería con carta por categorías, fotos de cada producto y pedidos para recoger por WhatsApp |
-| `demos/barberia-norte/` | Demo: barbería con lista de precios y reserva de citas |
-| `demos/veterinaria-patitas/` | Demo: veterinaria con citas, emergencias y consejos |
-| `demos/taller-hermanos-solis/` | Demo: taller mecánico bilingüe (español / inglés) con cotizaciones |
-| `demos/autos-del-valle/` | Demo: agencia de carros usados con catálogo, filtros y calculadora de cuota |
-| `demos/cafe-el-mirador/` | Demo: tienda de café con carrito, envíos y pago por SINPE Móvil o tarjeta |
+| `index.html` | Página principal: probador de páginas en un teléfono, formación, proyectos, servicios (sin precios, se cotiza cada caso), ficha técnica, proceso, sobre mí, preguntas frecuentes y contacto |
+| `assets/fonts/` | Fuentes propias del portafolio (Funnel Display y Funnel Sans, licencia OFL) |
+| `assets/img/` | Foto de Kevin, capturas de cada proyecto (`-escritorio.webp` y `-celular.webp`) e imagen para compartir en redes (`og.jpg`) |
+| `demos/bruma-cafe/` | Cafetería: carta con fotos, pedidos para recoger o delivery por WhatsApp, menú administrable con Google Sheets |
+| `demos/barberia-norte/` | Barbería: precios, galería y reserva de citas con horas disponibles |
+| `demos/veterinaria-patitas/` | Veterinaria: ficha de cita, emergencias, consejos y preguntas frecuentes |
+| `demos/taller-hermanos-solis/` | Taller mecánico bilingüe (español / inglés): diagnóstico interactivo, orden de trabajo, seguimiento por placa y cotización |
+| `demos/autos-del-valle/` | Agencia de carros usados: catálogo con filtros, consulta por WhatsApp por carro y calculadora de cuota |
+| `demos/cafe-el-mirador/` | Tienda de café: carrito, envíos y pago por SINPE Móvil o tarjeta |
+| `demos/smiledent-grecia/` | Demo a medida para una clínica real (no aparece en el portafolio) |
 
 > Los negocios de las demos son ficticios y se usan solo para mostrar el trabajo.
-> Las fotos de la agencia de carros, la tienda de café y Bruma Café son de [Pexels](https://www.pexels.com) (licencia libre); las ilustraciones de las demás demos son propias.
+> Las fotos son de [Pexels](https://www.pexels.com) (licencia libre) y están guardadas dentro de cada demo, en su carpeta `img/`.
+> Cada demo trae sus propias fuentes en `fonts/` (todas de Google Fonts, licencia OFL), así que no depende de servicios externos.
 
 ## Cómo editar
 
-- **WhatsApp:** en `index.html`, cambie `const WHATSAPP = "50670323812"`. En cada demo, cambie `const KEVIN_WA`.
-- **Trabajos del portafolio:** lista `TRABAJOS` en `index.html`.
+- **WhatsApp del portafolio:** en `index.html`, cambie `const WHATSAPP = "50670323812"`.
+- **Proyectos del portafolio:** lista `PROYECTOS` en `index.html` (nombre, tipo, descripción, tres puntos y color de fondo). Las capturas van en `assets/img/<carpeta>-escritorio.webp` (1200 × 750) y `assets/img/<carpeta>-celular.webp` (540 × 1169).
 - **Preguntas frecuentes:** lista `PREGUNTAS` en `index.html`.
-- **Servicios:** sección `id="paquetes"` en `index.html`. No muestra precios: cada página se cotiza según lo que pida el cliente.
-- **Foto:** reemplace `foto.jpg` por otra foto vertical con el mismo nombre.
-- **Imágenes de las demos:** cada demo con ilustraciones tiene su carpeta `img/` con un `LEEME.txt` que indica qué imagen va con qué nombre.
-- **Agregar un trabajo nuevo:** cree una carpeta dentro de `demos/` con su `index.html` y agréguela a la lista `TRABAJOS`.
+- **WhatsApp de las demos:** en cada demo, `KEVIN_WA` (o `CONFIG.whatsapp` en Bruma Café).
+- **Agregar un trabajo nuevo:** cree una carpeta dentro de `demos/` con su `index.html`, tome sus dos capturas y agréguelo a la lista `PROYECTOS`.
 
 ## Publicación
 

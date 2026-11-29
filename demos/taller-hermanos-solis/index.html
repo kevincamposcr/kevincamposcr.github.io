@@ -1,211 +1,252 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Taller Hermanos Solís | Mecánica automotriz en Grecia (demo)</title>
-<meta name="description" content="Demo de página web bilingüe para un taller mecánico: diagnóstico interactivo, servicios, seguimiento de reparación y cotización por WhatsApp.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800;112,900&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taller Hermanos Solís · Mecánica general en Grecia</title>
+<meta name="description" content="Taller mecánico en Grecia: diagnóstico con escáner, fotos de cada falla y precio por WhatsApp antes de reparar. Atención en español e inglés. (Proyecto de muestra.)">
+<meta name="theme-color" content="#17191c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2317191c'/%3E%3Cpath d='M39 17a10 10 0 0 0-13 12L13 42v9h9l13-13a10 10 0 0 0 12-13l-6 6-6-1-1-6z' fill='none' stroke='%23f2611d' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--paper:#f3efe6;--paper2:#ebe5d8;--card:#fbf9f4;--ink:#13203a;--ink2:#2b3a57;--muted:#5d6678;--line:#d6cfbf;--grid:rgba(19,32,58,.06);--orange:#ff6a1a;--orange-d:#e2540a;--green:#2f9e6a}
+/* Taller Hermanos Solís · orden de trabajo y manual de servicio: concreto, grafito, naranja de seguridad; Archivo ancho + normal */
+@font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Archivo";src:url(fonts/archivo-ext.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-02BA,U+20A0-20AB,U+20AD-20C0,U+1E00-1EFF}
+:root{
+  --concreto:#e9e8e3; --concreto2:#dddcd6; --blanco:#fff; --papel:#fbfaf7;
+  --grafito:#17191c; --grafito2:#24272b; --ink:#17191c; --ink2:#3a3e44; --mut:#5f636a; --line:#cfcdc6;
+  --naranja:#f2611d; --naranja2:#d24e0f; --azul:#1f4fa8; --verde:#2f7a4b;
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:78px}
-body{font-family:"IBM Plex Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
-h1,h2,h3{font-family:Archivo,sans-serif;font-stretch:112%;line-height:1.02;letter-spacing:-.5px}
-a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}
-.mono{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:1.2px;text-transform:uppercase}
-.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-.grid-bg{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
-.demo-badge{background:var(--ink);color:#c9d2e3;font-size:12.5px;text-align:center;padding:8px 12px}
-.demo-badge a{color:#ffb38a;font-weight:600;text-decoration:underline}
-/* botones */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 22px;font-weight:700;border:2px solid var(--ink);border-radius:2px;transition:transform .15s,background .15s,color .15s;white-space:nowrap;font-size:15px}
-.btn-o{background:var(--orange);border-color:var(--orange);color:#fff}
-.btn-o:hover{background:var(--orange-d);border-color:var(--orange-d)}
-.btn-l{background:transparent;color:var(--ink)}
-.btn-l:hover{background:var(--ink);color:var(--paper)}
-.btn:active{transform:translateY(1px)}
-/* header */
-header{position:sticky;top:0;z-index:40;background:rgba(243,239,230,.94);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--ink)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:18px}
-.logo{display:flex;align-items:center;gap:12px}
-.logo .mk{width:42px;height:42px;background:var(--ink);color:var(--paper);display:grid;place-items:center;border-radius:2px}
-.logo .mk .i{width:24px;height:24px;stroke-width:2}
-.logo b{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:900;font-size:19px;letter-spacing:-.3px;display:block;line-height:1}
-.logo small{display:block;margin-top:4px}
-.nav ul{display:flex;gap:26px;list-style:none;font-weight:600;font-size:14.5px}
-.nav ul a{position:relative}.nav ul a:after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:2px;background:var(--orange);transition:right .2s}
-.nav ul a:hover:after{right:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{font:400 16.5px/1.6 var(--sans);background:var(--concreto);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+::selection{background:var(--naranja);color:#fff}
+:focus-visible{outline:2px solid var(--naranja);outline-offset:3px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-stretch:125%;font-weight:800;letter-spacing:-.02em;line-height:.98}
+.mono{font-variant-numeric:tabular-nums}
+
+.demo-badge{background:#0d0e10;color:#b3b6bb;font-size:12.5px;text-align:center;padding:7px 14px}
+.demo-badge a{color:#fff;text-underline-offset:3px}
+
+/* cabecera */
+header{position:sticky;top:0;z-index:30;background:var(--grafito);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:18px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mk{width:42px;height:42px;border-radius:10px;background:var(--naranja);display:grid;place-items:center;color:var(--grafito)}
+.mk .i{width:22px;height:22px;stroke-width:2.2}
+.logo b{display:block;font-stretch:125%;font-weight:800;font-size:18px;letter-spacing:.01em;line-height:1}
+.logo small{display:block;font-size:12.5px;color:#a9adb3;margin-top:3px}
+.nav ul{display:flex;gap:26px;list-style:none;font-size:14.5px;font-weight:500}
+.nav ul a{text-decoration:none;color:#c5c8cd;transition:color .2s}.nav ul a:hover{color:#fff}
 .nav-r{display:flex;align-items:center;gap:10px}
-.lang{display:flex;border:1.5px solid var(--ink);border-radius:2px;overflow:hidden}
-.lang button{border:0;background:none;padding:7px 11px;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:12.5px;color:var(--ink)}
-.lang button.on{background:var(--ink);color:var(--paper)}
-.nav .btn{padding:9px 16px;font-size:14px}
-/* hero */
-.hero{padding:56px 0 40px;border-bottom:1.5px solid var(--ink)}
-.hero .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:44px;align-items:center}
-.tag{display:inline-flex;align-items:center;gap:10px;color:var(--orange-d);margin-bottom:18px}
-.tag:before{content:"";width:28px;height:2px;background:var(--orange)}
-.hero h1{font-size:clamp(38px,5.4vw,66px);font-weight:900;margin-bottom:20px}
-.hero h1 em{font-style:normal;color:var(--orange)}
-.hero p.lead{font-size:18px;color:var(--ink2);max-width:520px;margin-bottom:28px}
-.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
-.specs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--ink)}
-.specs div{padding:14px 14px 0 0}
-.specs div+div{padding-left:14px;border-left:1px solid var(--line)}
-.specs b{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:900;font-size:28px;display:block;line-height:1.1}
-.specs span{color:var(--muted);font-size:13.5px}
-/* plano del carro */
-.plan{background:var(--card);border:1.5px solid var(--ink);border-radius:2px;position:relative}
-.plan-top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--muted)}
+.lang{display:flex;border:1px solid rgba(255,255,255,.22);border-radius:8px;overflow:hidden}
+.lang button{width:42px;height:38px;font-size:13px;font-weight:700;color:#c5c8cd}
+.lang button.on{background:#fff;color:var(--grafito)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:8px;font-weight:700;font-size:15.5px;text-decoration:none;transition:background .2s,transform .5s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn-o{background:var(--naranja);color:#fff}.btn-o:hover{background:var(--naranja2)}
+.btn-l{border:1.5px solid currentColor}
+.btn-w{background:#fff;color:var(--grafito)}
+.nav .btn{min-height:42px;padding:0 16px}
+
+/* portada */
+.hero{position:relative;background:var(--grafito);color:#fff;isolation:isolate;overflow:hidden}
+.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,16,18,.92) 0%,rgba(15,16,18,.72) 42%,rgba(15,16,18,.18) 75%,rgba(15,16,18,.35) 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,64px);align-items:end;padding:clamp(56px,8vw,110px) 0 clamp(40px,5vw,64px);min-height:min(88svh,860px)}
+.hero h1{font-size:clamp(44px,5.6vw,84px);max-width:13ch}
+.hero h1 em{font-style:normal;box-shadow:inset 0 -.16em 0 var(--naranja)}
+.lead{font-size:clamp(17px,1.5vw,19px);color:#d9dbde;max-width:44ch;margin-top:22px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.specs{display:flex;gap:0;margin-top:40px;border-top:1px solid rgba(255,255,255,.22)}
+.specs div{padding:16px 28px 0 0;margin-right:28px;border-right:1px solid rgba(255,255,255,.16)}
+.specs div:last-child{border-right:0}
+.specs b{display:block;font-stretch:125%;font-size:24px;font-weight:800}
+.specs span{font-size:13.5px;color:#b9bcc1}
+
+/* hoja de diagnóstico */
+.plan{background:var(--papel);color:var(--ink);border-radius:12px;padding:18px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.plan-top{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);padding-bottom:10px;border-bottom:1px solid var(--line)}
 .plan-top b{color:var(--ink)}
-.plan .draw{position:relative;padding:8px 6px 0}
-.plan svg.car{width:100%;height:auto;display:block}
-.car .body{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
-.car .thin{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round}
-.car .glass{fill:rgba(19,32,58,.06);stroke:var(--ink);stroke-width:1.4}
-.car .dim{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4}
-.car text{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--muted);letter-spacing:1px}
+.draw{padding:6px 0;background-image:linear-gradient(rgba(23,25,28,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(23,25,28,.05) 1px,transparent 1px);background-size:20px 20px}
+.car{width:100%;height:auto;display:block}
+.car .dim{stroke:#9b9a94;stroke-width:1;fill:none}
+.car text{font:600 12px var(--sans);fill:#8a8983;letter-spacing:.1em}
+.car .body{fill:#fff;stroke:var(--ink);stroke-width:2.2}
+.car .glass{fill:#e6eef7;stroke:var(--ink);stroke-width:1.6}
+.car .thin{fill:none;stroke:var(--ink);stroke-width:1.3}
 .hs{cursor:pointer}
-.hs circle.dot{fill:var(--orange);stroke:var(--card);stroke-width:3;transition:r .2s}
-.hs text{fill:#fff;font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;letter-spacing:0;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.hs circle.ring{fill:none;stroke:var(--orange);stroke-width:2;opacity:.6;animation:ping 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
-.hs.on circle.dot{fill:var(--ink)}
-.hs.on circle.ring{stroke:var(--ink)}
-@keyframes ping{0%{transform:scale(1);opacity:.6}80%,100%{transform:scale(2.2);opacity:0}}
-.info{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:16px 18px;border-top:1px solid var(--line)}
-.info .n{width:44px;height:44px;background:var(--orange);color:#fff;display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:16px;border-radius:2px}
-.info h3{font-size:20px;font-weight:800;margin-bottom:2px}
-.info p{color:var(--muted);font-size:14.5px;line-height:1.45}
-.info .pr{text-align:right}
-.info .pr small{display:block;color:var(--muted)}
-.info .pr b{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:19px;white-space:nowrap}
-.info .go{grid-column:1/-1;justify-self:start;color:var(--orange-d);font-weight:700;font-size:14.5px;display:inline-flex;gap:6px;align-items:center;background:none;border:0;padding:0}
-.hint{text-align:center;color:var(--muted);padding:0 0 10px}
-/* marcas */
-.brands{border-bottom:1.5px solid var(--ink);overflow:hidden;background:var(--ink);color:var(--paper)}
-.track{display:flex;gap:46px;padding:14px 0;width:max-content;animation:slide 32s linear infinite}
-.track span{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:18px;letter-spacing:.5px;display:flex;align-items:center;gap:46px;opacity:.9}
-.track span:after{content:"";width:7px;height:7px;background:var(--orange);display:block}
-@keyframes slide{to{transform:translateX(-50%)}}
+.hs .dot{fill:var(--grafito);transition:fill .2s}
+.hs .ring{fill:none;stroke:var(--naranja);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+.hs text{fill:#fff;font-weight:800;text-anchor:middle;dominant-baseline:central;letter-spacing:0}
+.hs:hover .dot,.hs.on .dot{fill:var(--naranja)}
+.hs.on .ring{opacity:1;animation:onda 1.8s var(--ease) infinite}
+@keyframes onda{from{transform:scale(1);opacity:.9}to{transform:scale(1.8);opacity:0}}
+.info{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:start;padding:14px 4px 4px;border-top:1px solid var(--line)}
+.info .n{font-stretch:125%;font-weight:800;font-size:34px;line-height:1;color:var(--naranja)}
+.info h3{font-size:21px}
+.info p{color:var(--mut);font-size:15px}
+.info .go{grid-column:1/-1}
+.go{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;color:var(--naranja2);margin-top:8px;justify-self:start}
+.go .i{width:17px;height:17px;transition:transform .3s}
+.go:hover .i{transform:translateX(4px)}
+.hint{font-size:12.5px;color:var(--mut);text-align:center;margin-top:10px}
+
+.brands{background:var(--naranja);color:var(--grafito);overflow:hidden;padding:14px 0}
+.track{display:flex;gap:44px;width:max-content;animation:marq 40s linear infinite;font-stretch:125%;font-weight:800;font-size:18px;letter-spacing:.04em}
+@keyframes marq{to{transform:translateX(-50%)}}
+
 /* secciones */
-section{padding:92px 0}
-.sh{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;margin-bottom:42px}
-.sh h2{font-size:clamp(32px,4.2vw,50px);font-weight:900}
-.sh p{color:var(--ink2);font-size:17px}
-.sh .mono{color:var(--orange-d);display:block;margin-bottom:12px}
-/* tabla de servicios */
-.svc{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--ink);border-left:1px solid var(--line)}
-.sc{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 24px 22px;display:flex;flex-direction:column;gap:8px;transition:background .15s}
-.sc:hover{background:var(--card)}
-.sc .num{font-family:"IBM Plex Mono",monospace;color:var(--orange-d);font-size:13px}
-.sc h3{font-size:22px;font-weight:800}
-.sc p{color:var(--muted);font-size:15px}
-.sc ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
-.sc li{font-size:12.5px;border:1px solid var(--line);background:var(--paper);padding:3px 9px;border-radius:999px;color:var(--ink2)}
-.sc .go{margin-top:auto;align-self:flex-start;background:none;border:0;padding:0;color:var(--ink);font-weight:700;font-size:14.5px;display:inline-flex;gap:6px;align-items:center;border-bottom:2px solid var(--orange)}
-.sc .go:hover{color:var(--orange-d)}
-.note{color:var(--muted);font-size:13px;margin-top:14px}
+section{padding:clamp(72px,9vw,120px) 0}
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(32px,4vw,52px)}
+.sh h2{font-size:clamp(38px,4.6vw,66px)}
+.sh p{color:var(--ink2);max-width:46ch;justify-self:end}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink);border-left:1px solid var(--line)}
+.sc{position:relative;display:flex;flex-direction:column;gap:8px;padding:26px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--concreto);transition:background .3s}
+.sc:hover{background:var(--blanco)}
+.sc .num{font-stretch:125%;font-weight:800;font-size:15px;color:var(--naranja2)}
+.sc h3{font-size:23px}
+.sc p{color:var(--mut);font-size:15px}
+.sc ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.sc li{font-size:12.5px;font-weight:600;padding:4px 9px;border-radius:6px;background:rgba(23,25,28,.07)}
+.sc .go{margin-top:auto}
+.fotos{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;margin-top:12px}
+.fotos figure{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:8px}
+.fotos figure:first-child{aspect-ratio:auto}
+.fotos img{width:100%;height:100%;object-fit:cover}
+.fotos figcaption{position:absolute;left:12px;bottom:12px;background:var(--grafito);color:#fff;font-size:13px;font-weight:700;padding:6px 10px;border-radius:6px}
+
 /* orden de trabajo */
-.order-sec{background:var(--ink);color:var(--paper)}
-.order-sec .sh h2{color:var(--paper)}.order-sec .sh p{color:#b9c3d6}.order-sec .sh .mono{color:#ffa06b}
-.order-wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:start}
-.ticket{background:var(--card);color:var(--ink);border-radius:3px;position:relative;padding:28px 30px 30px;margin-bottom:30px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
-.ticket:before,.ticket:after{content:"";position:absolute;left:0;right:0;height:10px;background:radial-gradient(circle at 7px 0,var(--ink) 6px,transparent 6.5px) 0 0/14px 10px repeat-x}
-.ticket:before{top:-1px}
-.ticket:after{bottom:-1px;transform:rotate(180deg)}
-.t-head{display:flex;justify-content:space-between;gap:14px;padding-bottom:16px;border-bottom:2px solid var(--ink);margin-bottom:6px;flex-wrap:wrap}
-.t-head h3{font-size:24px;font-weight:900}
-.t-head .mono{color:var(--muted)}
-.step{display:grid;grid-template-columns:28px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px dashed var(--line);align-items:start}
-.step:last-child{border-bottom:0}
-.box{width:24px;height:24px;border:2px solid var(--ink);border-radius:2px;display:grid;place-items:center;margin-top:2px}
-.box .i{width:16px;height:16px;stroke-width:3;color:var(--orange)}
-.step b{font-size:17px;display:block}
-.step p{color:var(--muted);font-size:14.5px}
-.step .mono{color:var(--muted);font-size:11.5px;white-space:nowrap;margin-top:4px}
-.stamp{position:absolute;right:26px;bottom:-38px;width:118px;height:118px;border:3px solid var(--orange);border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--orange);transform:rotate(-14deg);opacity:.85;pointer-events:none}
-.stamp div{border:1.5px solid var(--orange);border-radius:50%;width:96px;height:96px;display:grid;place-items:center;align-content:center}
-.stamp b{font-family:Archivo,sans-serif;font-weight:900;font-size:17px;line-height:1;letter-spacing:.5px}
-.stamp small{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:1px;margin-top:3px}
-.why{display:flex;flex-direction:column;gap:14px}
-.why div{border:1px solid rgba(243,239,230,.18);padding:20px;display:flex;gap:14px;align-items:flex-start;border-radius:2px}
-.why .i{color:#ffa06b;width:24px;height:24px;margin-top:2px}
-.why b{display:block;font-size:16.5px}
-.why span{color:#b9c3d6;font-size:14.5px}
-/* seguimiento */
-.track-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start}
-.plate{display:flex;border:2px solid var(--ink);border-radius:2px;background:var(--card);overflow:hidden}
-.plate input{flex:1;min-width:0;border:0;background:none;padding:15px 16px;font-family:"IBM Plex Mono",monospace;font-size:18px;letter-spacing:2px;text-transform:uppercase;outline:none}
-.plate button{border:0;background:var(--ink);color:var(--paper);padding:0 20px;font-weight:700}
-.status{background:var(--card);border:1.5px solid var(--ink);border-radius:2px;padding:24px;min-height:100%}
-.status .empty{color:var(--muted);display:flex;flex-direction:column;gap:10px;align-items:flex-start;justify-content:center;height:100%;min-height:220px}
-.st-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-.st-head b{font-family:"IBM Plex Mono",monospace;font-size:20px;letter-spacing:2px}
-.pill{background:#fff1e8;color:var(--orange-d);border:1px solid #ffc9a8;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px}
-.bar{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}
-.bar i{height:8px;background:var(--line);border-radius:1px}
-.bar i.done{background:var(--ink)}.bar i.now{background:var(--orange);animation:blink 1.4s ease-in-out infinite}
-@keyframes blink{50%{opacity:.45}}
-.labels{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;font-size:12px;color:var(--muted);margin-bottom:20px}
-.labels span.done{color:var(--ink);font-weight:600}.labels span.now{color:var(--orange-d);font-weight:700}
-.msg{border-left:3px solid var(--orange);background:var(--paper);padding:12px 14px;font-size:14.5px;margin-bottom:16px}
-.msg small{display:block;color:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:1px;margin-bottom:4px}
-/* cotizar */
-.quote{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:start}
-.quote ul{list-style:none;display:flex;flex-direction:column;gap:16px;margin-top:26px}
-.quote li{display:flex;gap:14px}
-.quote li .i{color:var(--orange);width:22px;height:22px;margin-top:2px}
-.quote li b{display:block}.quote li span{color:var(--muted);font-size:14.5px}
-form{background:var(--card);border:1.5px solid var(--ink);padding:28px;border-radius:2px;display:grid;gap:16px}
-.f2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-label{display:block;margin-bottom:6px;color:var(--ink2)}
-input,select,textarea{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:2px;padding:12px 13px;color:var(--ink);outline:none;transition:border-color .15s}
-input:focus,select:focus,textarea:focus{border-color:var(--ink)}
-textarea{resize:vertical}
+.order-sec{background:var(--grafito);color:#fff}
+.order-sec .sh p{color:#c5c8cd}
+.order-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,64px);align-items:start}
+.ticket{position:relative;background:var(--papel);color:var(--ink);padding:26px 26px 34px;border-radius:4px 4px 0 0;
+  -webkit-mask:radial-gradient(10px at 50% 100%,#0000 98%,#000) 50% 100%/20px 100% repeat-x;mask:radial-gradient(10px at 50% 100%,#0000 98%,#000) 50% 100%/20px 100% repeat-x}
+.t-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:6px}
+.t-head h3{font-size:26px}
+.t-head span{font-size:13px;font-weight:700;color:var(--mut)}
+.step{display:grid;grid-template-columns:28px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line);align-items:start}
+.step .box{width:24px;height:24px;border:2px solid var(--ink);border-radius:4px;display:grid;place-items:center;margin-top:2px}
+.step .box .i{width:16px;height:16px;color:var(--verde);stroke-width:3}
+.step b{font-size:16.5px}
+.step p{color:var(--mut);font-size:14.5px}
+.step .mono{font-size:13px;font-weight:600;color:var(--mut)}
+.stamp{position:absolute;right:22px;bottom:40px;width:118px;height:118px;border-radius:50%;border:3px solid var(--naranja);color:var(--naranja);display:grid;place-items:center;text-align:center;transform:rotate(-12deg);opacity:.92}
+.stamp::before{content:"";position:absolute;inset:6px;border-radius:50%;border:1.5px dashed var(--naranja)}
+.stamp b{display:block;font-stretch:125%;font-weight:800;font-size:15px}
+.stamp small{font-weight:700;font-size:12px;letter-spacing:.08em}
+.why{display:grid;gap:0;border-top:1px solid rgba(255,255,255,.16)}
+.why>div{display:grid;grid-template-columns:40px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.why .i{width:28px;height:28px;color:var(--naranja);stroke-width:1.6}
+.why b{display:block;font-size:18px}
+.why span span{color:#b9bcc1;font-size:15px}
+
+/* seguimiento con placa */
+.grid-bg{background-image:linear-gradient(rgba(23,25,28,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(23,25,28,.05) 1px,transparent 1px);background-size:28px 28px}
+.track-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,64px);align-items:start}
+.lbl{display:block;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.placa{position:relative;display:flex;align-items:stretch;background:#fff;border:3px solid var(--grafito);border-radius:12px;overflow:hidden;max-width:440px;box-shadow:0 18px 30px -18px rgba(0,0,0,.4)}
+.placa::before{content:"COSTA RICA";position:absolute;left:0;right:0;top:0;height:24px;background:var(--azul);color:#fff;font-size:11px;font-weight:800;letter-spacing:.32em;display:grid;place-items:center}
+.placa input{flex:1;min-width:0;width:100%;border:0;background:none;padding:34px 16px 10px;font-stretch:125%;font-weight:800;font-size:34px;letter-spacing:.08em;text-transform:uppercase;text-align:center}
+.placa input:focus{outline:none}
+.placa input::placeholder{color:#c8c9cc}
+.placa button{width:76px;margin-top:24px;background:var(--grafito);color:#fff;display:grid;place-items:center}
+.placa button .i{width:24px;height:24px}
+.note{font-size:13.5px;color:var(--mut);margin-top:12px}
+.status{background:var(--blanco);border-radius:12px;padding:24px;border:1px solid var(--line);min-height:240px}
+.status .empty{display:grid;gap:8px;color:var(--mut)}
+.status .empty .mono{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.status .empty b{color:var(--ink)}
+.st-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.st-head b{font-stretch:125%;font-weight:800;font-size:30px;letter-spacing:.06em}
+.pill{background:#fff1e8;color:var(--naranja2);font-weight:700;font-size:13.5px;padding:7px 12px;border-radius:999px}
+.bar{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:22px 0 8px}
+.bar i{height:8px;border-radius:4px;background:var(--concreto2)}
+.bar i.done{background:var(--verde)}
+.bar i.now{background:var(--naranja);animation:late 1.4s ease-in-out infinite alternate}
+@keyframes late{to{opacity:.45}}
+.labels{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;font-size:12px;color:var(--mut)}
+.labels .done{color:var(--verde);font-weight:700}.labels .now{color:var(--naranja2);font-weight:700}
+.msg{background:var(--concreto);border-radius:10px;padding:14px 16px;margin:18px 0;font-size:15px}
+.msg small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--mut);margin-bottom:4px}
+
+/* cotización */
+.quote{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,64px);align-items:start}
+.quote h2{font-size:clamp(38px,4.6vw,66px)}
+.quote .txt{color:var(--ink2);font-size:17px;margin-top:16px;max-width:40ch}
+.quote ul{list-style:none;margin-top:28px;display:grid;gap:16px}
+.quote li{display:grid;grid-template-columns:28px 1fr;gap:12px}
+.quote li .i{color:var(--naranja2);width:24px;height:24px}
+.quote li b{display:block}
+.quote li span span{color:var(--mut);font-size:15px}
+#quoteForm{background:var(--blanco);border-radius:12px;padding:clamp(20px,3vw,32px);border:1.5px solid var(--line);display:grid;gap:14px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#quoteForm label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:7px}
+#quoteForm input,#quoteForm select,#quoteForm textarea{width:100%;border:1.5px solid var(--line);border-radius:8px;background:var(--papel);padding:13px 14px;font-size:16px}
+#quoteForm textarea{resize:vertical}
+#quoteForm input:focus,#quoteForm select:focus,#quoteForm textarea:focus{outline:none;border-color:var(--ink)}
+
 /* ubicación */
-.loc{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:stretch}
-.hours{border-top:1.5px solid var(--ink)}
-.hours div{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:15.5px}
-.hours div span:last-child{font-family:"IBM Plex Mono",monospace;font-size:14px}
-.map{border:1.5px solid var(--ink);border-radius:2px;overflow:hidden;min-height:320px}
-.map iframe{width:100%;height:100%;min-height:320px;border:0;display:block;filter:grayscale(.4) contrast(1.05)}
-footer{border-top:1.5px solid var(--ink);padding:26px 0 34px;color:var(--muted);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-footer a{text-decoration:underline}
-.fab{position:fixed;right:20px;bottom:20px;z-index:50;width:58px;height:58px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;border:0;box-shadow:0 12px 26px -10px rgba(226,84,10,.7)}
-.fab .i{width:26px;height:26px;stroke-width:2}
-/* modal */
-.modal{position:fixed;inset:0;background:rgba(19,32,58,.6);z-index:80;display:none;place-items:center;padding:20px}
-.modal.open{display:grid}
-.mb{background:var(--card);border:1.5px solid var(--ink);border-radius:3px;max-width:440px;width:100%;padding:26px}
-.mb h3{font-size:24px;font-weight:900;margin-bottom:6px}
-.mb p{color:var(--muted);font-size:14.5px;margin-bottom:14px}
-.bubble{background:#dcf8c6;color:#1b2a1b;border-radius:10px 10px 10px 2px;padding:14px;font-size:14px;white-space:pre-wrap;margin-bottom:18px;max-height:46vh;overflow:auto}
-.mb .btns{display:flex;gap:10px;flex-wrap:wrap}
-.rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.rv.on{opacity:1;transform:none}
-@media(max-width:980px){
- .hero .wrap,.order-wrap,.track-wrap,.quote,.loc,.sh{grid-template-columns:1fr}
- .nav ul{display:none}
- .svc{grid-template-columns:1fr 1fr}
- .stamp{width:96px;height:96px;right:14px;bottom:-30px}.stamp div{width:78px;height:78px}.stamp b{font-size:14px}
+.loc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,64px);align-items:stretch}
+.loc h2{font-size:clamp(38px,4.6vw,66px);margin-bottom:22px}
+.hours{border-top:2px solid var(--ink)}
+.hours div{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);font-size:17px}
+.hours div span:last-child{font-stretch:125%;font-weight:700}
+.loc .dir{color:var(--mut);margin:18px 0 22px}
+.loc .links{display:flex;gap:10px;flex-wrap:wrap}
+.loc figure{border-radius:12px;overflow:hidden;min-height:340px}
+.loc figure img{width:100%;height:100%;object-fit:cover}
+footer{background:var(--grafito);color:#a9adb3;font-size:14px;padding:30px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:#fff}
+
+.fab{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--naranja);color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.55);transition:transform .5s var(--ease)}
+.fab:hover{transform:scale(1.06)}
+.fab .i{width:26px;height:26px}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(10,11,12,.6);display:grid;place-items:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal.open{opacity:1;pointer-events:auto}
+.mb{width:min(520px,100%);max-height:92svh;overflow:auto;background:var(--papel);padding:30px;border-radius:12px;transform:translateY(16px);transition:transform .5s var(--ease)}
+.modal.open .mb{transform:none}
+.mb h3{font-size:30px;margin-bottom:8px}
+.mb p{color:var(--mut)}
+.bubble{white-space:pre-wrap;background:#dcf2d4;border-radius:14px 14px 14px 4px;padding:14px 16px;font-size:14.5px;margin:14px 0 18px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.on{opacity:1;transform:none}
+
+.track-wrap>*,.quote>*,.loc>*,.order-wrap>*,.sh>*,.hero .wrap>*{min-width:0}
+@media (max-width:1000px){
+  .nav ul{display:none}
+  .hero .wrap{grid-template-columns:1fr;min-height:0}
+  .hero::after{background:linear-gradient(180deg,rgba(15,16,18,.55) 0%,rgba(15,16,18,.86) 55%,rgba(15,16,18,.96) 100%)}
+  .svc{grid-template-columns:1fr 1fr}
+  .sh,.order-wrap,.track-wrap,.quote,.loc{grid-template-columns:1fr}
+  .sh p{justify-self:start}
+  .fotos{grid-template-columns:1fr 1fr}.fotos figure:first-child{grid-column:1/-1;aspect-ratio:16/9}
 }
-@media(max-width:600px){
- section{padding:70px 0}.hero{padding:34px 0 30px}
- .nav-r .btn{display:none}
- .info{grid-template-columns:auto 1fr}.info .pr{grid-column:2;text-align:left}
- .specs b{font-size:20px}.specs span{font-size:12.5px}.pill{align-self:flex-start}
- .f2{grid-template-columns:1fr}
- .svc{grid-template-columns:1fr}
- .ticket{padding:24px 18px}
- .step{grid-template-columns:26px 1fr}.step .mono{grid-column:2;margin-top:2px}
- .stamp{display:none}
- .labels{font-size:10.5px}
+@media (max-width:600px){
+  .svc{grid-template-columns:1fr}
+  .f2{grid-template-columns:1fr}
+  .specs div{padding-right:16px;margin-right:16px}
+  .specs b{font-size:19px}
+  .nav .btn{display:none}
+  .logo small{display:none}
+  .labels{font-size:10.5px}
+  .ctas .btn{flex:1 1 auto}
+  .stamp{position:relative;right:auto;bottom:auto;width:96px;height:96px;margin:18px 0 0 auto}
+  .specs b{white-space:nowrap}
+  .demo-badge .lg{display:none}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -222,78 +263,82 @@ footer a{text-decoration:underline}
 <symbol id="i-parts" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
 </svg>
-
-<div class="demo-badge" data-es="Proyecto de muestra · Negocio ficticio · Diseñado por Kevin Campos Vega · <a href='../../index.html'>Ver portafolio</a>" data-en="Sample project · Fictional business · Designed by Kevin Campos Vega · <a href='../../index.html'>See portfolio</a>">Proyecto de muestra · Negocio ficticio · Diseñado por Kevin Campos Vega · <a href="../../index.html">Ver portafolio</a></div>
+<div class="demo-badge" data-es="Proyecto de muestra<span class='lg'> · Taller Hermanos Solís es un negocio ficticio</span> · Diseñado por Kevin Campos Vega · <a href='../../'>Ver portafolio</a>" data-en="Sample project<span class='lg'> · Hermanos Solís is a fictional business</span> · Designed by Kevin Campos Vega · <a href='../../'>See portfolio</a>">Proyecto de muestra<span class="lg"> · Taller Hermanos Solís es un negocio ficticio</span> · Diseñado por Kevin Campos Vega · <a href="../../">Ver portafolio</a></div>
 
 <header><div class="wrap nav">
-  <a href="#" class="logo"><span class="mk"><svg class="i"><use href="#i-wrench"/></svg></span><span><b>HERMANOS SOLÍS</b><small class="mono" data-es="Taller mecánico · Grecia" data-en="Auto repair · Grecia">Taller mecánico · Grecia</small></span></a>
+  <a href="#" class="logo"><span class="mk"><svg class="i"><use href="#i-wrench"/></svg></span><span><b>HERMANOS SOLÍS</b><small data-es="Taller mecánico · Grecia" data-en="Auto repair · Grecia">Taller mecánico · Grecia</small></span></a>
   <ul>
     <li><a href="#servicios" data-es="Servicios" data-en="Services">Servicios</a></li>
     <li><a href="#proceso" data-es="Cómo trabajamos" data-en="How we work">Cómo trabajamos</a></li>
     <li><a href="#seguimiento" data-es="Mi carro" data-en="My car">Mi carro</a></li>
     <li><a href="#ubicacion" data-es="Ubicación" data-en="Location">Ubicación</a></li>
   </ul>
-  <div class="nav-r"><div class="lang"><button class="on" data-l="es">ES</button><button data-l="en">EN</button></div><a href="#cotizar" class="btn btn-o" data-es="Cotizar" data-en="Get a quote">Cotizar</a></div>
+  <div class="nav-r"><div class="lang" role="group" aria-label="Idioma"><button class="on" data-l="es">ES</button><button data-l="en">EN</button></div><a href="#cotizar" class="btn btn-o" data-es="Cotizar" data-en="Get a quote">Cotizar</a></div>
 </div></header>
 
-<section class="hero grid-bg" style="padding-top:56px"><div class="wrap">
-  <div>
-    <div class="tag mono" data-es="Mecánica general · Desde 2004" data-en="Full-service auto repair · Since 2004">Mecánica general · Desde 2004</div>
-    <h1 data-es="Le decimos qué tiene su carro <em>antes</em> de tocar una tuerca." data-en="We tell you what's wrong <em>before</em> we touch a single bolt.">Le decimos qué tiene su carro <em>antes</em> de tocar una tuerca.</h1>
-    <p class="lead" data-es="Diagnóstico con escáner, fotos de cada falla y el precio por WhatsApp. Usted aprueba, nosotros reparamos. Sin sorpresas al final." data-en="Scanner diagnostics, photos of every issue and the price over WhatsApp. You approve, we fix it. No surprises at the end.">Diagnóstico con escáner, fotos de cada falla y el precio por WhatsApp. Usted aprueba, nosotros reparamos. Sin sorpresas al final.</p>
-    <div class="ctas">
-      <a href="#cotizar" class="btn btn-o"><span data-es="Pedir cotización" data-en="Request a quote">Pedir cotización</span><svg class="i"><use href="#i-arrow"/></svg></a>
-      <a href="#seguimiento" class="btn btn-l" data-es="Ver estado de mi carro" data-en="Check my car's status">Ver estado de mi carro</a>
+<section class="hero" style="padding:0">
+  <picture><source media="(max-width: 900px)" srcset="img/hero-900.webp"><img src="img/hero.webp" alt="Carro levantado en el elevador de un taller mecánico" fetchpriority="high"></picture>
+  <div class="wrap">
+    <div>
+      <h1 data-es="Le decimos qué tiene su carro <em>antes</em> de tocar una tuerca." data-en="We tell you what's wrong <em>before</em> we touch a single bolt.">Le decimos qué tiene su carro <em>antes</em> de tocar una tuerca.</h1>
+      <p class="lead" data-es="Diagnóstico con escáner, fotos de cada falla y el precio por WhatsApp. Usted aprueba, nosotros reparamos. Sin sorpresas al final." data-en="Scanner diagnostics, photos of every issue and the price over WhatsApp. You approve, we fix it. No surprises at the end.">Diagnóstico con escáner, fotos de cada falla y el precio por WhatsApp. Usted aprueba, nosotros reparamos. Sin sorpresas al final.</p>
+      <div class="ctas">
+        <a href="#cotizar" class="btn btn-o"><span data-es="Pedir cotización" data-en="Request a quote">Pedir cotización</span><svg class="i"><use href="#i-arrow"/></svg></a>
+        <a href="#seguimiento" class="btn btn-l" data-es="Ver estado de mi carro" data-en="Check my car's status">Ver estado de mi carro</a>
+      </div>
+      <div class="specs">
+        <div><b data-es="3 meses" data-en="3 months">3 meses</b><span data-es="de garantía escrita" data-en="written warranty">de garantía escrita</span></div>
+        <div><b data-es="Todas" data-en="All">Todas</b><span data-es="las marcas" data-en="makes & models">las marcas</span></div>
+        <div><b>ES / EN</b><span data-es="atención bilingüe" data-en="bilingual service">atención bilingüe</span></div>
+      </div>
     </div>
-    <div class="specs">
-      <div><b>20+</b><span data-es="años de experiencia" data-en="years of experience">años de experiencia</span></div>
-      <div><b data-es="3 meses" data-en="3 months">3 meses</b><span data-es="de garantía" data-en="warranty">de garantía</span></div>
-      <div><b>ES / EN</b><span data-es="atención bilingüe" data-en="bilingual service">atención bilingüe</span></div>
+    <div class="plan">
+      <div class="plan-top"><span data-es="Diagnóstico interactivo" data-en="Interactive check-up">Diagnóstico interactivo</span><b id="planCount">06</b></div>
+      <div class="draw">
+        <svg class="car" viewBox="0 0 800 330" role="img" aria-label="Dibujo técnico de un carro con puntos de servicio">
+          <path class="dim" d="M60 40H748M60 32v16M748 32v16"/>
+          <text x="404" y="30" text-anchor="middle">4 620 MM</text>
+          <path class="dim" d="M20 296H780"/>
+          <path class="body" d="M60 245V212Q62 192 95 185L270 165Q302 132 360 102Q440 90 522 98Q568 124 608 160L716 168Q746 174 748 206V245H681A59 59 0 0 0 563 245H240A59 59 0 0 0 122 245Z"/>
+          <path class="glass" d="M298 162Q326 128 366 110L440 106V162Z"/>
+          <path class="glass" d="M455 162V106L516 106Q551 128 586 162Z"/>
+          <path class="thin" d="M284 165H604M440 165V240M298 165Q296 205 300 240M590 165Q594 205 590 240M412 180h18M560 180h18M68 202 100 197M722 182 744 184M95 185q24 6 42 0M300 150l-14 6 12 7"/>
+          <g class="thin"><circle cx="181" cy="248" r="45"/><circle cx="181" cy="248" r="27"/><circle cx="181" cy="248" r="6"/><path d="M181 221v54M154 248h54M162 229l38 38M200 229l-38 38"/></g>
+          <g class="thin"><circle cx="622" cy="248" r="45"/><circle cx="622" cy="248" r="27"/><circle cx="622" cy="248" r="6"/><path d="M622 221v54M595 248h54M603 229l38 38M641 229l-38 38"/></g>
+          <g id="hotspots"></g>
+        </svg>
+      </div>
+      <div class="info" id="info"></div>
+      <div class="hint" data-es="Toque un número para ver el servicio" data-en="Tap a number to see the service">Toque un número para ver el servicio</div>
     </div>
   </div>
+</section>
 
-  <div class="plan rv">
-    <div class="plan-top mono"><span data-es="Diagnóstico interactivo" data-en="Interactive check-up">Diagnóstico interactivo</span><b id="planCount">06</b></div>
-    <div class="draw">
-      <svg class="car" viewBox="0 0 800 330" role="img" aria-label="Dibujo técnico de un carro con puntos de servicio">
-        <path class="dim" d="M60 40H748M60 32v16M748 32v16"/>
-        <text x="404" y="30" text-anchor="middle">4 620 MM</text>
-        <path class="dim" d="M20 296H780"/>
-        <path class="body" d="M60 245V212Q62 192 95 185L270 165Q302 132 360 102Q440 90 522 98Q568 124 608 160L716 168Q746 174 748 206V245H681A59 59 0 0 0 563 245H240A59 59 0 0 0 122 245Z"/>
-        <path class="glass" d="M298 162Q326 128 366 110L440 106V162Z"/>
-        <path class="glass" d="M455 162V106L516 106Q551 128 586 162Z"/>
-        <path class="thin" d="M284 165H604M440 165V240M298 165Q296 205 300 240M590 165Q594 205 590 240M412 180h18M560 180h18M68 202 100 197M722 182 744 184M95 185q24 6 42 0M300 150l-14 6 12 7"/>
-        <g class="thin"><circle cx="181" cy="248" r="45"/><circle cx="181" cy="248" r="27"/><circle cx="181" cy="248" r="6"/><path d="M181 221v54M154 248h54M162 229l38 38M200 229l-38 38"/></g>
-        <g class="thin"><circle cx="622" cy="248" r="45"/><circle cx="622" cy="248" r="27"/><circle cx="622" cy="248" r="6"/><path d="M622 221v54M595 248h54M603 229l38 38M641 229l-38 38"/></g>
-        <g id="hotspots"></g>
-      </svg>
-    </div>
-    <div class="info" id="info"></div>
-    <div class="hint mono" data-es="Toque un número para ver el servicio" data-en="Tap a number to see the service">Toque un número para ver el servicio</div>
-  </div>
-</div></section>
-
-<div class="brands"><div class="track" id="track"></div></div>
+<div class="brands" aria-label="Marcas que atendemos"><div class="track" id="track"></div></div>
 
 <section id="servicios"><div class="wrap">
   <div class="sh rv">
-    <div><span class="mono" data-es="01 — Servicios" data-en="01 — Services">01 — Servicios</span><h2 data-es="Lo que hacemos" data-en="What we do">Lo que hacemos</h2></div>
+    <h2 data-es="Lo que hacemos" data-en="What we do">Lo que hacemos</h2>
     <p data-es="Mecánica general para todas las marcas. Cada trabajo empieza con un diagnóstico y el precio se lo confirmamos por WhatsApp antes de empezar." data-en="General repair for all makes. Every job starts with a diagnosis, and we confirm the price on WhatsApp before we start.">Mecánica general para todas las marcas. Cada trabajo empieza con un diagnóstico y el precio se lo confirmamos por WhatsApp antes de empezar.</p>
   </div>
   <div class="svc" id="svcTable"></div>
-  
+  <div class="fotos">
+    <figure class="rv"><img src="img/frenos.webp" srcset="img/frenos-600.webp 600w, img/frenos.webp 1000w" sizes="(max-width:1000px) 100vw, 40vw" alt="Mecánico revisando un disco de freno" loading="lazy"><figcaption data-es="Frenos" data-en="Brakes">Frenos</figcaption></figure>
+    <figure class="rv"><img src="img/escaner-600.webp" alt="Escáner de diagnóstico conectado a un carro" loading="lazy"><figcaption data-es="Escáner" data-en="Scanner">Escáner</figcaption></figure>
+    <figure class="rv"><img src="img/motor-600.webp" alt="Motor de un carro con el capó abierto" loading="lazy"><figcaption data-es="Motor" data-en="Engine">Motor</figcaption></figure>
+  </div>
 </div></section>
 
 <section id="proceso" class="order-sec"><div class="wrap">
   <div class="sh rv">
-    <div><span class="mono" data-es="02 — Cómo trabajamos" data-en="02 — How we work">02 — Cómo trabajamos</span><h2 data-es="Cada carro entra con su orden de trabajo" data-en="Every car gets its own work order">Cada carro entra con su orden de trabajo</h2></div>
+    <h2 data-es="Cada carro entra con su orden de trabajo" data-en="Every car gets its own work order">Cada carro entra con su orden de trabajo</h2>
     <p data-es="Así sabe en qué paso va su carro y qué se le hizo. Nada se repara sin su aprobación." data-en="So you always know where your car is and what was done. Nothing gets fixed without your approval.">Así sabe en qué paso va su carro y qué se le hizo. Nada se repara sin su aprobación.</p>
   </div>
   <div class="order-wrap">
     <div class="ticket rv">
       <div class="t-head"><h3 data-es="Orden de trabajo" data-en="Work order">Orden de trabajo</h3><span class="mono">N.º 0427 · HS</span></div>
       <div id="steps"></div>
-      <div class="stamp"><div><b data-es="GARANTÍA" data-en="WARRANTY">GARANTÍA</b><small data-es="3 MESES" data-en="3 MONTHS">3 MESES</small></div></div>
+      <div class="stamp" aria-hidden="true"><div><b data-es="GARANTÍA" data-en="WARRANTY">GARANTÍA</b><small data-es="3 MESES" data-en="3 MONTHS">3 MESES</small></div></div>
     </div>
     <div class="why rv">
       <div><svg class="i"><use href="#i-camera"/></svg><span><b data-es="Fotos de cada falla" data-en="Photos of every issue">Fotos de cada falla</b><span data-es="Le mostramos el problema antes de cobrarle un colón." data-en="We show you the problem before charging a cent.">Le mostramos el problema antes de cobrarle un colón.</span></span></div>
@@ -306,24 +351,23 @@ footer a{text-decoration:underline}
 
 <section id="seguimiento" class="grid-bg"><div class="wrap">
   <div class="sh rv">
-    <div><span class="mono" data-es="03 — Mi carro" data-en="03 — My car">03 — Mi carro</span><h2 data-es="¿Cómo va mi carro?" data-en="How's my car doing?">¿Cómo va mi carro?</h2></div>
+    <h2 data-es="¿Cómo va mi carro?" data-en="How's my car doing?">¿Cómo va mi carro?</h2>
     <p data-es="Escriba su número de placa y vea en qué paso va la reparación, sin tener que llamar." data-en="Enter your plate number and see where the repair is at, no phone call needed.">Escriba su número de placa y vea en qué paso va la reparación, sin tener que llamar.</p>
   </div>
   <div class="track-wrap">
     <div class="rv">
-      <label class="mono" for="plateIn" data-es="Número de placa" data-en="Plate number">Número de placa</label>
-      <form class="plate" id="plateForm" style="padding:0;border-width:2px;display:flex;gap:0"><input id="plateIn" maxlength="9" placeholder="BCR 123" autocomplete="off"><button type="submit" aria-label="Buscar"><svg class="i"><use href="#i-search"/></svg></button></form>
+      <label class="lbl" for="plateIn" data-es="Número de placa" data-en="Plate number">Número de placa</label>
+      <form class="placa" id="plateForm"><input id="plateIn" maxlength="9" placeholder="BCR 123" autocomplete="off"><button type="submit" aria-label="Buscar"><svg class="i"><use href="#i-search"/></svg></button></form>
       <p class="note" data-es="Demo: escriba cualquier placa para ver un ejemplo." data-en="Demo: type any plate to see an example.">Demo: escriba cualquier placa para ver un ejemplo.</p>
     </div>
-    <div class="status rv" id="status"></div>
+    <div class="status rv" id="status" aria-live="polite"></div>
   </div>
 </div></section>
 
 <section id="cotizar"><div class="wrap quote">
   <div class="rv">
-    <span class="mono" style="color:var(--orange-d)" data-es="04 — Cotización" data-en="04 — Quote">04 — Cotización</span>
-    <h2 style="font-size:clamp(32px,4.2vw,50px);font-weight:900;margin:12px 0 16px" data-es="Cuéntenos qué le pasa a su carro" data-en="Tell us what's going on with your car">Cuéntenos qué le pasa a su carro</h2>
-    <p style="color:var(--ink2);font-size:17px" data-es="Le respondemos por WhatsApp con un precio aproximado y la hora en que lo podemos recibir." data-en="We reply on WhatsApp with an estimate and when we can take your car in.">Le respondemos por WhatsApp con un precio aproximado y la hora en que lo podemos recibir.</p>
+    <h2 data-es="Cuéntenos qué le pasa a su carro" data-en="Tell us what's going on with your car">Cuéntenos qué le pasa a su carro</h2>
+    <p class="txt" data-es="Le respondemos por WhatsApp con un precio aproximado y la hora en que lo podemos recibir." data-en="We reply on WhatsApp with an estimate and when we can take your car in.">Le respondemos por WhatsApp con un precio aproximado y la hora en que lo podemos recibir.</p>
     <ul>
       <li><svg class="i"><use href="#i-clock"/></svg><span><b data-es="Respuesta el mismo día" data-en="Same-day reply">Respuesta el mismo día</b><span data-es="En horario de taller." data-en="During shop hours.">En horario de taller.</span></span></li>
       <li><svg class="i"><use href="#i-tag"/></svg><span><b data-es="Sin compromiso" data-en="No commitment">Sin compromiso</b><span data-es="Cotizar no le obliga a nada." data-en="Getting a quote doesn't commit you to anything.">Cotizar no le obliga a nada.</span></span></li>
@@ -331,42 +375,40 @@ footer a{text-decoration:underline}
   </div>
   <form id="quoteForm" class="rv">
     <div class="f2">
-      <div><label class="mono" for="qn" data-es="Nombre" data-en="Name">Nombre</label><input id="qn" required></div>
-      <div><label class="mono" for="qs" data-es="Servicio" data-en="Service">Servicio</label><select id="qs"></select></div>
+      <div><label for="qn" data-es="Nombre" data-en="Name">Nombre</label><input id="qn" required autocomplete="name"></div>
+      <div><label for="qs" data-es="Servicio" data-en="Service">Servicio</label><select id="qs"></select></div>
     </div>
     <div class="f2">
-      <div><label class="mono" for="qm" data-es="Marca y modelo" data-en="Make & model">Marca y modelo</label><input id="qm" required placeholder="Toyota Corolla"></div>
-      <div><label class="mono" for="qy" data-es="Año" data-en="Year">Año</label><input id="qy" type="number" min="1980" max="2027" placeholder="2015"></div>
+      <div><label for="qm" data-es="Marca y modelo" data-en="Make & model">Marca y modelo</label><input id="qm" required placeholder="Toyota Corolla"></div>
+      <div><label for="qy" data-es="Año" data-en="Year">Año</label><input id="qy" type="number" min="1980" max="2027" placeholder="2015" inputmode="numeric"></div>
     </div>
-    <div><label class="mono" for="qp" data-es="¿Qué síntomas tiene?" data-en="What are the symptoms?">¿Qué síntomas tiene?</label><textarea id="qp" rows="4" required></textarea></div>
+    <div><label for="qp" data-es="¿Qué síntomas tiene?" data-en="What are the symptoms?">¿Qué síntomas tiene?</label><textarea id="qp" rows="4" required></textarea></div>
     <button class="btn btn-o" type="submit"><svg class="i"><use href="#i-chat"/></svg><span data-es="Enviar por WhatsApp" data-en="Send via WhatsApp">Enviar por WhatsApp</span></button>
   </form>
 </div></section>
 
 <section id="ubicacion" style="padding-top:0"><div class="wrap loc">
   <div class="rv">
-    <span class="mono" style="color:var(--orange-d)" data-es="05 — Ubicación" data-en="05 — Location">05 — Ubicación</span>
-    <h2 style="font-size:clamp(32px,4.2vw,50px);font-weight:900;margin:12px 0 22px" data-es="Visítenos" data-en="Visit us">Visítenos</h2>
+    <h2 data-es="Visítenos" data-en="Visit us">Visítenos</h2>
     <div class="hours">
-      <div><span data-es="Lunes a viernes" data-en="Monday to Friday">Lunes a viernes</span><span>7:30 – 17:30</span></div>
-      <div><span data-es="Sábado" data-en="Saturday">Sábado</span><span>7:30 – 12:00</span></div>
-      <div><span data-es="Domingo" data-en="Sunday">Domingo</span><span data-es="CERRADO" data-en="CLOSED">CERRADO</span></div>
+      <div><span data-es="Lunes a viernes" data-en="Monday to Friday">Lunes a viernes</span><span class="mono">7:30 – 17:30</span></div>
+      <div><span data-es="Sábado" data-en="Saturday">Sábado</span><span class="mono">7:30 – 12:00</span></div>
+      <div><span data-es="Domingo" data-en="Sunday">Domingo</span><span data-es="Cerrado" data-en="Closed">Cerrado</span></div>
     </div>
-    <p style="color:var(--muted);margin:18px 0 22px" data-es="Grecia, Alajuela (dirección de muestra)." data-en="Grecia, Alajuela (sample address).">Grecia, Alajuela (dirección de muestra).</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-l" href="https://www.google.com/maps/search/?api=1&query=Grecia+Alajuela" target="_blank" rel="noopener">Google Maps</a><a class="btn btn-l" href="https://waze.com/ul?q=Grecia%20Alajuela" target="_blank" rel="noopener">Waze</a></div>
+    <p class="dir" data-es="Grecia, Alajuela (dirección de muestra)." data-en="Grecia, Alajuela (sample address).">Grecia, Alajuela (dirección de muestra).</p>
+    <div class="links"><a class="btn btn-l" href="https://www.google.com/maps/search/?api=1&query=Grecia+Alajuela" target="_blank" rel="noopener">Google Maps</a><a class="btn btn-l" href="https://waze.com/ul?q=Grecia%20Alajuela" target="_blank" rel="noopener">Waze</a></div>
   </div>
-  <div class="map rv"><iframe src="https://maps.google.com/maps?q=Grecia%20Alajuela%20Costa%20Rica&z=15&output=embed" loading="lazy" title="Mapa"></iframe></div>
+  <figure class="rv"><img src="img/taller.webp" srcset="img/taller-800.webp 800w, img/taller.webp 1400w" sizes="(max-width:1000px) 100vw, 50vw" alt="Interior de un taller mecánico con herramientas y elevadores" loading="lazy"></figure>
 </div></section>
 
 <footer><div class="wrap">
-  <span data-es="© Taller Hermanos Solís (negocio ficticio)" data-en="© Hermanos Solís Auto Repair (fictional business)">© Taller Hermanos Solís (negocio ficticio)</span>
-  <span data-es="Página de muestra hecha por <a href='../../index.html'>Kevin Campos Vega</a>" data-en="Sample site by <a href='../../index.html'>Kevin Campos Vega</a>">Página de muestra hecha por <a href="../../index.html">Kevin Campos Vega</a></span>
+  <span data-es="© Taller Hermanos Solís · Negocio ficticio, fotos de Pexels." data-en="© Hermanos Solís Auto Repair · Fictional business, photos from Pexels.">© Taller Hermanos Solís · Negocio ficticio, fotos de Pexels.</span>
+  <span data-es="Diseñado por <a href='../../'>Kevin Campos Vega</a>" data-en="Designed by <a href='../../'>Kevin Campos Vega</a>">Diseñado por <a href="../../">Kevin Campos Vega</a></span>
 </div></footer>
 
 <button class="fab" id="fab" aria-label="WhatsApp"><svg class="i"><use href="#i-chat"/></svg></button>
-
-<div class="modal" id="modal"><div class="mb">
-  <h3 data-es="¡Así funciona!" data-en="That's how it works!">¡Así funciona!</h3>
+<div class="modal" id="modal"><div class="mb" role="dialog" aria-modal="true">
+  <h3 data-es="Así funciona" data-en="That's how it works">Así funciona</h3>
   <p data-es="En la página real, este mensaje le llega directo al WhatsApp del taller:" data-en="On the real site, this message goes straight to the shop's WhatsApp:">En la página real, este mensaje le llega directo al WhatsApp del taller:</p>
   <div class="bubble" id="bubble"></div>
   <div class="btns"><a class="btn btn-o" id="wantBtn" target="_blank" rel="noopener" data-es="Quiero una página así" data-en="I want a site like this">Quiero una página así</a><button class="btn btn-l" id="closeM" data-es="Cerrar" data-en="Close">Cerrar</button></div>
@@ -412,7 +454,7 @@ function drawSteps(){$("steps").innerHTML=STEPS.map(s=>{const [n,d]=L(s);return 
 function drawStatus(){const es=lang==="es";
  if(!plate){$("status").innerHTML=`<div class="empty"><span class="mono">${es?"Sin consulta":"No search yet"}</span><b style="font-size:19px">${es?"Escriba su placa para ver el estado de la reparación.":"Enter your plate to see the repair status."}</b><span>${es?"Le mostramos cada paso, desde que lo recibimos hasta que está listo para recoger.":"We show you every step, from drop-off to ready for pick-up."}</span></div>`;return}
  const names=STEPS.map(s=>L(s)[0]);const states=["done","done","now","",""];
- $("status").innerHTML=`<div class="st-head"><div><span class="mono" style="color:var(--muted)">${es?"Placa":"Plate"}</span><br><b>${plate}</b></div><span class="pill">${es?"Esperando su aprobación":"Waiting for your approval"}</span></div>
+ $("status").innerHTML=`<div class="st-head"><div><span class="mono" style="color:var(--mut)">${es?"Placa":"Plate"}</span><br><b>${plate}</b></div><span class="pill">${es?"Esperando su aprobación":"Waiting for your approval"}</span></div>
  <div class="bar">${states.map(c=>`<i class="${c}"></i>`).join("")}</div>
  <div class="labels">${names.map((n,i)=>`<span class="${states[i]}">${n}</span>`).join("")}</div>
  <div class="msg"><small>${es?"ÚLTIMO MENSAJE DEL TALLER · 10:12":"LATEST UPDATE FROM THE SHOP · 10:12"}</small>${es?"Encontramos las pastillas de freno delanteras gastadas al 90 %. Le enviamos 3 fotos y el precio por WhatsApp.":"Front brake pads are 90% worn. We sent you 3 photos and the price on WhatsApp."}</div>

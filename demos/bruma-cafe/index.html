@@ -415,7 +415,7 @@ window.addEventListener('scroll', () => {
   if (fijo && Date.now() < fijo.hasta) actual = fijo.cat;
   document.querySelectorAll('#tabs button').forEach(b => {
     const on = b.dataset.cat === (actual || CATS[0].id);
-    if (on && !b.classList.contains('on')) b.scrollIntoView({block:'nearest',inline:'center'});
+    if (on && !b.classList.contains('on')) { const bar = b.parentElement; bar.scrollTo({left: b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2, behavior:'smooth'}); }
     b.classList.toggle('on', on);
   });
 }, {passive:true});

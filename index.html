@@ -66,7 +66,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:-.025em;line-hei
 .hamb .i{width:24px;height:24px}
 
 /* ---------- portada ---------- */
-.portada{background:var(--azul);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.portada{background:var(--azul);color:#fff;position:relative;overflow:clip;isolation:isolate}
 /* luces que se mueven despacio detrás del azul (portada y contacto) */
 .portada::before,.portada::after,.contacto::before,.contacto::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;will-change:transform}
 .portada::before,.contacto::before{width:70vmax;height:70vmax;right:-22vmax;top:-30vmax;background:radial-gradient(closest-side,rgba(126,150,255,.55),rgba(126,150,255,0));animation:luz1 22s ease-in-out infinite alternate}

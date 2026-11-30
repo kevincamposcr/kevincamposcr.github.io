@@ -673,6 +673,7 @@ const vivo = matchMedia("(min-width: 901px)").matches;
 sel.insertAdjacentHTML("beforeend", PROYECTOS.map((p, k) => `<button role="tab" data-k="${k}" aria-selected="${k ? "false" : "true"}" class="${k ? "" : "on"}">${p.corto}</button>`).join(""));
 let marco = null;
 function ajustar(){ if (!marco) return; const s = pantalla.clientWidth / 390; marco.style.transform = `scale(${s})`; marco.style.height = ((pantalla.clientHeight - 44) / s) + "px"; }
+let pararCiclo = () => {};
 function mostrar(k, anim){
   const p = PROYECTOS[k];
   sel.querySelectorAll("button").forEach(b => { const on = +b.dataset.k === k; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
@@ -683,7 +684,8 @@ function mostrar(k, anim){
       marco = document.createElement("iframe");
       marco.title = `Página de muestra: ${p.n}`; marco.loading = "lazy"; marco.src = `demos/${p.c}/`;
       /* oculta la franja de 'proyecto de muestra' dentro del teléfono (misma página, mismo dominio) */
-      marco.addEventListener("load", () => { try { const st = marco.contentDocument.createElement("style"); st.textContent = ".demo,.demo-badge{display:none!important}html{scrollbar-width:none}::-webkit-scrollbar{display:none}"; marco.contentDocument.head.appendChild(st); } catch (e) {} });
+      marco.addEventListener("load", () => { try { ["wheel","touchstart","pointerdown","scroll","keydown"].forEach(ev => marco.contentWindow.addEventListener(ev, () => pararCiclo(), {passive:true, once:true})); } catch(e){}
+        try { const st = marco.contentDocument.createElement("style"); st.textContent = ".demo,.demo-badge{display:none!important}html{scrollbar-width:none}::-webkit-scrollbar{display:none}"; marco.contentDocument.head.appendChild(st); } catch (e) {} });
       pantalla.appendChild(marco); ajustar();
     } else {
       const im = new Image(); im.src = `assets/img/${p.c}-celular.webp`; im.alt = `Página de ${p.n} en celular`; pantalla.appendChild(im);
@@ -728,6 +730,7 @@ if (!quieto) {
   const paso = () => { if (tocado || !visible || document.hidden) return; k = (k + 1) % PROYECTOS.length; mostrar(k, true); reiniciar(); };
   const reiniciar = () => { clearTimeout(t); if (tocado) return; sel.classList.remove("auto"); void sel.offsetWidth; sel.classList.add("auto"); t = setTimeout(paso, 7000); };
   const parar = () => { tocado = true; clearTimeout(t); sel.classList.remove("auto"); };
+  pararCiclo = parar;
   document.querySelector(".probador").addEventListener("pointerdown", parar);
   document.querySelector(".telefono").addEventListener("pointerenter", e => { if (e.pointerType === "mouse") parar(); });
   sel.addEventListener("keydown", parar);

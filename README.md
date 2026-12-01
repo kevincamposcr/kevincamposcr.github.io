@@ -18,7 +18,6 @@ Sitio en línea: **https://kevincamposcr.github.io**
 | `demos/autos-del-valle/` | Agencia de carros usados: catálogo con filtros, consulta por WhatsApp por carro y calculadora de cuota |
 | `demos/cafe-el-mirador/` | Tienda de café: carrito, envíos y pago por SINPE Móvil o tarjeta |
 | `demos/smiledent-grecia/` | Demo a medida para una clínica real (no aparece en el portafolio) |
-| `demos/veterinaria-qb-grecia/` | Propuesta a medida para Clínica Veterinaria QB (Grecia): servicios, cirugía y laboratorio, tienda, opiniones y cita por WhatsApp (no aparece en el portafolio) |
 | `demos/physio-grecia/` | Propuesta a medida para Physio Terapia Física (Grecia y San Ramón): tratamientos explicados, buscador por molestia, dos sedes y solicitud de cita (no aparece en el portafolio) |
 | `demos/moto-repuestos-rg/` | Propuesta a medida para Moto Repuestos RG (Grecia): catálogo por categorías sin carrito, consulta de precio y cotización por WhatsApp (no aparece en el portafolio) |
 | `demos/mi-lavanderia-grecia/` | Propuesta a medida para Mi Lavandería (Grecia): servicios, calculadora de autoservicio, paso a paso y cotización para negocios (no aparece en el portafolio) |

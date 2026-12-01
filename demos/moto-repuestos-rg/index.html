@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moto Repuestos RG · Grecia</title>
+<meta name="description" content="Repuestos y accesorios para moto, cuadraciclo y scooter en Rincón de Arias, Grecia. Consulte precio por WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d0d0f">
+<link rel="icon" href="img/logo.webp">
+<link rel="preload" href="fonts/bc-800i.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image">
+<style>
+/* ===== Fuentes (Google Fonts, licencia OFL) ===== */
+@font-face{font-family:"Barlow Condensed";src:url(fonts/bc-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/bc-800i.woff2) format("woff2");font-weight:800;font-style:italic;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-600.woff2) format("woff2");font-weight:600;font-display:swap}
+
+/* ===== Colores de RG (rojo, negro y azul del logo) ===== */
+:root{
+  --black:#0d0d0f; --coal:#17171b; --steel:#24242a; --red:#ce2417; --red-d:#a81b10; --blue:#366eb9;
+  --white:#fff; --gray:#a6a6ae; --line:rgba(255,255,255,.1); --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Barlow",system-ui,sans-serif;background:var(--black);color:var(--white);font-size:17px;line-height:1.55}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.i{width:1.15em;height:1.15em;flex:none}
+.wrap{width:min(1240px,100% - 36px);margin-inline:auto}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-style:italic;text-transform:uppercase;line-height:.92;letter-spacing:.005em}
+.tagline{font-family:"Barlow Condensed";font-weight:700;text-transform:uppercase;letter-spacing:.18em;font-size:.86rem;color:var(--red);display:inline-flex;align-items:center;gap:.7em}
+.tagline::before{content:"";width:28px;height:4px;background:linear-gradient(90deg,var(--red) 50%,var(--blue) 50%);transform:skewX(-20deg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;font-family:"Barlow Condensed";font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:1.08rem;padding:.9em 1.5em;border:0;cursor:pointer;text-decoration:none;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:transform .2s var(--ease),background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-d)}
+.btn-white{background:#fff;color:var(--black)}
+.btn-dark{background:var(--steel);color:#fff}
+
+/* ===== Barra superior y encabezado ===== */
+.strip{background:var(--red);font-size:.88rem;font-weight:600}
+.strip .wrap{display:flex;justify-content:space-between;gap:16px;padding:7px 0;flex-wrap:wrap}
+.strip span{display:inline-flex;align-items:center;gap:.45em}
+@media (max-width:700px){.strip .hide-m{display:none}}
+.top{position:sticky;top:0;z-index:50;background:rgba(13,13,15,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:26px;height:74px}
+.top .logo img{height:58px;width:58px;border-radius:50%;object-fit:cover}
+.top .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.top .logo b{font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-size:1.4rem;text-transform:uppercase;line-height:1}
+.top .logo small{display:block;font-size:.72rem;color:var(--gray);letter-spacing:.14em;text-transform:uppercase}
+.nav{display:flex;gap:26px;margin-left:auto;font-family:"Barlow Condensed";font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.nav a{text-decoration:none;color:var(--gray)}
+.nav a:hover{color:#fff}
+@media (max-width:860px){.nav{display:none}.top .btn{margin-left:auto;padding:.7em 1.1em;font-size:.95rem}.top .logo small{display:none}.top .logo b{font-size:1.15rem}.top .logo img{width:46px;height:46px}}
+
+/* ===== Portada ===== */
+.hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,13,15,.96) 0%,rgba(13,13,15,.8) 42%,rgba(13,13,15,.15) 75%),linear-gradient(0deg,var(--black) 0%,transparent 35%)}
+.hero .wrap{position:relative;padding:90px 0 70px}
+.hero h1{font-size:clamp(3.2rem,8.6vw,7.4rem);max-width:11ch;margin:16px 0 20px}
+.hero h1 span{color:var(--red)}
+.hero p{max-width:46ch;color:#d4d4da;font-size:1.12rem}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.stats{display:flex;gap:34px;margin-top:44px;flex-wrap:wrap}
+.stats div{border-left:3px solid var(--red);padding-left:14px}
+.stats b{font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-size:2.3rem;display:block;line-height:1}
+.stats small{color:var(--gray);font-size:.86rem}
+@media (max-width:760px){.hero{min-height:auto}.hero>img{height:360px;bottom:auto}.hero::before{background:linear-gradient(180deg,rgba(13,13,15,.05) 0,rgba(13,13,15,.55) 220px,var(--black) 355px)}.hero .wrap{padding:250px 0 40px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stats b{font-size:1.7rem}.stats small{font-size:.78rem}.stats div{padding-left:10px}}
+.hero .tagline{color:#fff}
+
+/* ===== Sorteo ===== */
+.promo{background:linear-gradient(110deg,var(--red) 0%,#8f150c 100%);position:relative;overflow:hidden}
+.promo::after{content:"";position:absolute;right:-60px;top:0;bottom:0;width:340px;background:repeating-conic-gradient(rgba(0,0,0,.18) 0 25%,transparent 0 50%) 0 0/28px 28px;transform:skewX(-14deg);opacity:.6}
+.promo .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:34px;align-items:center;padding:34px 0;position:relative;z-index:1}
+.promo img{width:150px;border-radius:6px;transform:rotate(-4deg);box-shadow:0 20px 40px -10px rgba(0,0,0,.6)}
+.promo h2{font-size:clamp(2rem,4.2vw,3.4rem)}
+.promo p{color:rgba(255,255,255,.88);margin-top:6px}
+@media (max-width:760px){.promo .wrap{grid-template-columns:1fr;gap:18px}.promo img{width:120px}}
+
+section{padding:96px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:34px}
+.head h2{font-size:clamp(2.6rem,6vw,5rem);margin-top:12px}
+.head p{color:var(--gray);max-width:40ch}
+@media (max-width:700px){section{padding:68px 0}}
+
+/* ===== Catálogo ===== */
+.tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:26px;position:sticky;top:74px;z-index:20;background:var(--black);padding:12px 0}
+.search{flex:1 1 280px;display:flex;align-items:center;gap:10px;background:var(--coal);border:1px solid var(--line);padding:0 16px;height:52px}
+.search input{flex:1;background:none;border:0;color:#fff;font:inherit;font-size:1rem;outline:none}
+.search .i{color:var(--gray)}
+.cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 100%}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;font-family:"Barlow Condensed";font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:1rem;background:var(--coal);color:var(--gray);border:1px solid var(--line);padding:10px 16px;cursor:pointer;transform:skewX(-10deg);transition:all .2s}
+.cats button span{display:inline-block;transform:skewX(10deg)}
+.cats button.on{background:var(--red);border-color:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--coal);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .3s var(--ease),border-color .3s}
+.card:hover{transform:translateY(-5px);border-color:rgba(206,36,23,.6)}
+.card .ph{aspect-ratio:1;overflow:hidden;background:#fff;position:relative}
+.card .ph img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s var(--ease)}
+.card:hover .ph img{transform:scale(1.05)}
+.card .cat{position:absolute;left:0;top:12px;background:var(--black);color:#fff;font-family:"Barlow Condensed";font-weight:700;text-transform:uppercase;font-size:.8rem;letter-spacing:.08em;padding:4px 10px 4px 12px}
+.card .bd{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:1.45rem;font-style:normal;font-weight:700}
+.card p{color:var(--gray);font-size:.92rem;flex:1}
+.card a{margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;text-decoration:none;font-family:"Barlow Condensed";font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#fff;border-top:1px solid var(--line);padding-top:12px}
+.card a .i{color:var(--red)}
+.card a:hover{color:var(--red)}
+.empty{display:none;padding:40px;text-align:center;color:var(--gray);border:1px dashed var(--line)}
+.legal{margin-top:22px;color:var(--gray);font-size:.88rem;display:flex;gap:.5em;align-items:center}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.grid{grid-template-columns:1fr 1fr;gap:10px}.card .bd{padding:12px}.card h3{font-size:1.15rem}.card p{display:none}.card a{font-size:.9rem;letter-spacing:.02em}.tools{top:74px}}
+
+/* ===== Cotizar ===== */
+.quote{background:var(--coal);position:relative;overflow:hidden}
+.quote .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.quote h2{font-size:clamp(2.6rem,5.4vw,4.6rem);margin:14px 0 18px}
+.quote p{color:var(--gray)}
+.quote .shop{margin-top:30px;position:relative}
+.quote .shop img{width:100%;aspect-ratio:16/10;object-fit:cover;clip-path:polygon(0 0,100% 0,100% 88%,92% 100%,0 100%)}
+form{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;background:var(--black);border:1px solid var(--line);padding:30px}
+label{display:grid;gap:6px;font-family:"Barlow Condensed";font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.88rem;color:var(--gray)}
+.full{grid-column:1/-1}
+input,select,textarea{font-family:"Barlow";font-size:1rem;background:var(--coal);border:1px solid var(--line);color:#fff;padding:13px 14px;width:100%;text-transform:none;letter-spacing:0}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-offset:-1px}
+textarea{min-height:84px;resize:vertical}
+.pick{display:flex;gap:8px;flex-wrap:wrap}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick label{flex-direction:row;display:inline-flex;align-items:center;gap:.5em;border:1px solid var(--line);padding:10px 14px;cursor:pointer;color:#fff;font-size:.95rem}
+.pick input:checked+label{background:#fff;color:var(--black)}
+form .btn{grid-column:1/-1;padding:1.05em}
+@media (max-width:900px){.quote .wrap{grid-template-columns:1fr}form{grid-template-columns:1fr 1fr;padding:20px}form .w3{grid-column:1/-1}}
+
+/* ===== Ubicación ===== */
+.where{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{background:var(--coal);border:1px solid var(--line);padding:34px}
+.box h2{font-size:clamp(2.4rem,4.6vw,3.8rem);margin:12px 0 24px}
+.box .row{display:flex;gap:12px;margin-bottom:14px;color:#d4d4da}
+.box .row .i{color:var(--red);margin-top:4px}
+.hours{width:100%;border-collapse:collapse;margin:14px 0 26px}
+.hours td{padding:11px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-weight:600}
+.hours tr.today td{color:var(--red)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.map{position:relative;min-height:440px;background:var(--steel)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.6) contrast(1.05)}
+@media (max-width:900px){.where{grid-template-columns:1fr}.box{padding:24px 20px}.map{min-height:300px}}
+
+footer{border-top:1px solid var(--line);padding:44px 0 120px;color:var(--gray);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+.social{display:flex;gap:10px}
+.social a{width:44px;height:44px;border:1px solid var(--line);display:grid;place-items:center;color:#fff}
+footer .credit{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:18px}
+
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:.5em;background:#25d366;color:#0b2414;font-weight:600;text-decoration:none;padding:14px 18px;border-radius:999px;box-shadow:0 16px 32px -10px rgba(0,0,0,.6)}
+.fab .i{width:24px;height:24px}
+@media (max-width:600px){.fab span{display:none}.fab{padding:16px}}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="strip"><div class="wrap">
+  <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg> Rincón de Arias, Grecia</span>
+  <span class="hide-m"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></svg> L-V 7:30 a. m. – 6:00 p. m. · Sáb 8:00 a. m. – 6:00 p. m.</span>
+  <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg> <a href="tel:+50624445551">2444 5551</a></span>
+</div></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio"><img src="img/logo.webp" alt="Moto Repuestos RG" width="400" height="400"><span><b>Moto Repuestos RG</b><small>Grecia · Costa Rica</small></span></a>
+    <nav class="nav">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#cotizar">Cotizar repuesto</a>
+      <a href="#ubicacion">Ubicación</a>
+    </nav>
+    <a class="btn btn-red" href="#" data-wa="Hola, quisiera hacer una consulta en Moto Repuestos RG."><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c.3-.6.8-.6 1.1-.1l.6 1.3c.1.3 0 .6-.2.8l-.4.4c.5 1 1.4 1.9 2.4 2.4l.4-.4c.2-.2.5-.3.8-.2l1.3.6c.5.2.5.8-.1 1.1-1.8 1-5.6-1.6-6.1-4.6"/></svg> WhatsApp</a>
+  </div>
+</header>
+
+<main id="inicio">
+<!-- ===== PORTADA ===== -->
+<div class="hero">
+  <img src="img/hero.webp" alt="Interior de la tienda Moto Repuestos RG" width="900" height="1071" fetchpriority="high">
+  <div class="wrap">
+    <span class="tagline">Motos · Cuadraciclos · Scooters</span>
+    <h1>Repuestos y accesorios <span>para su moto</span></h1>
+    <p>Cascos, llantas, iluminación, herramientas y productos de mantenimiento en Rincón de Arias, Grecia. Vea el catálogo y consulte precio y disponibilidad por WhatsApp.</p>
+    <div class="ctas">
+      <a class="btn btn-red" href="#catalogo"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg> Ver catálogo</a>
+      <a class="btn btn-white" href="#cotizar"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></svg> Cotizar un repuesto</a>
+    </div>
+    <div class="stats">
+      <div><b>4.5</b><small>103 opiniones en Google</small></div>
+      <div><b>4.9 mil</b><small>seguidores en Facebook</small></div>
+      <div><b><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /></svg></b><small>Entrega a domicilio</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SORTEO (promoción vigente en sus redes) ===== -->
+<div class="promo">
+  <div class="wrap">
+    <img src="img/p-sorteo.webp" alt="Afiche del sorteo de una motocicleta BJR 200R" width="620" height="826" loading="lazy">
+    <div>
+      <h2>Gran sorteo de fin de año: una BJR 200R</h2>
+      <p>Reciba una acción por cada compra mínima en la tienda. Sorteo el sábado 16 de enero de 2027. Consulte las condiciones en tienda.</p>
+    </div>
+    <a class="btn btn-white" href="#" data-wa="Hola, quisiera información sobre el sorteo de la BJR 200R.">Más información</a>
+  </div>
+</div>
+
+<!-- ===== CATÁLOGO ===== -->
+<section id="catalogo">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="tagline">Catálogo</span><h2>Encuentre lo que busca</h2></div>
+      <p>Filtre por categoría o busque por nombre. Cada producto tiene su botón para consultar precio y disponibilidad.</p>
+    </div>
+    <div class="tools">
+      <label class="search"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg><input id="q" type="search" placeholder="Buscar: casco, llanta, luces..." aria-label="Buscar producto"></label>
+      <div class="cats" id="cats"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">No encontramos ese producto en el catálogo. <a href="#cotizar" style="color:#fff">Cotícelo aquí</a> y le respondemos si lo tenemos.</div>
+    <p class="legal"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></svg> Los precios y la disponibilidad cambian con frecuencia: le confirmamos ambos por WhatsApp.</p>
+  </div>
+</section>
+
+<!-- ===== COTIZAR ===== -->
+<section class="quote" id="cotizar">
+  <div class="wrap">
+    <div class="rv">
+      <span class="tagline">Cotizar repuesto</span>
+      <h2>¿No lo ve en el catálogo?</h2>
+      <p>Díganos qué moto tiene y qué repuesto necesita. Le respondemos por WhatsApp con el precio y si está disponible para entrega inmediata.</p>
+      <div class="shop"><img src="img/tanques.webp" alt="Tanques de combustible en exhibición en la tienda" width="880" height="682" loading="lazy"></div>
+    </div>
+    <form id="form" class="rv" novalidate>
+      <label>Marca<input name="marca" placeholder="Ej. Honda" required></label>
+      <label>Modelo<input name="modelo" placeholder="Ej. XR 150" required></label>
+      <label class="w3">Año<input name="anio" inputmode="numeric" placeholder="Ej. 2021"></label>
+      <div class="full"><label style="margin-bottom:8px">Tipo de vehículo</label><div class="pick">
+        <input type="radio" name="tipo" id="t1" value="Moto" checked><label for="t1"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 14-1-3" /> <path d="m3 9 6 2a2 2 0 0 1 2-2h2a2 2 0 0 1 1.99 1.81" /> <path d="M8 17h3a1 1 0 0 0 1-1 6 6 0 0 1 6-6 1 1 0 0 0 1-1v-.75A5 5 0 0 0 17 5" /> <circle cx="19" cy="17" r="3" /> <circle cx="5" cy="17" r="3" /></svg> Moto</label>
+        <input type="radio" name="tipo" id="t2" value="Cuadraciclo"><label for="t2"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8" /> <path d="M7 14h.01" /> <path d="M17 14h.01" /> <rect width="18" height="8" x="3" y="10" rx="2" /> <path d="M5 18v2" /> <path d="M19 18v2" /></svg> Cuadraciclo</label>
+        <input type="radio" name="tipo" id="t3" value="Scooter"><label for="t3"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17.5v-2.672a2 2 0 00-.586-1.414l-2.006-2.006a.5.5 0 01.053-.754l3.116-2.337a.5.5 0 01.716.123l1.113 1.67a2 2 0 001.664.89H17" /> <circle cx="16" cy="5" r="1" fill="currentColor" /> <circle cx="18.5" cy="17.5" r="3.5" /> <circle cx="5.5" cy="17.5" r="3.5" /></svg> Scooter</label>
+      </div></div>
+      <label class="full">Repuesto o accesorio que necesita<textarea name="repuesto" required placeholder="Ej. kit de arrastre, pastillas de freno delanteras, llanta 90/90-19..."></textarea></label>
+      <div class="full"><label style="margin-bottom:8px">Entrega</label><div class="pick">
+        <input type="radio" name="entrega" id="d1" value="Retiro en la tienda" checked><label for="d1"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <polyline points="3.29 7 12 12 20.71 7" /> <path d="m7.5 4.27 9 5.15" /></svg> Retiro en tienda</label>
+        <input type="radio" name="entrega" id="d2" value="Envío a domicilio"><label for="d2"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /></svg> Envío a domicilio</label>
+      </div></div>
+      <button class="btn btn-red" type="submit"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c.3-.6.8-.6 1.1-.1l.6 1.3c.1.3 0 .6-.2.8l-.4.4c.5 1 1.4 1.9 2.4 2.4l.4-.4c.2-.2.5-.3.8-.2l1.3.6c.5.2.5.8-.1 1.1-1.8 1-5.6-1.6-6.1-4.6"/></svg> Enviar cotización por WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<!-- ===== UBICACIÓN ===== -->
+<section id="ubicacion">
+  <div class="wrap where">
+    <div class="box rv">
+      <span class="tagline">Ubicación</span>
+      <h2>Visítenos en Rincón de Arias</h2>
+      <div class="row"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg><span>200 m oeste de la gasolinera Delta, sobre la radial Arnoldo Kopper, Rincón de Arias, Grecia.</span></div>
+      <div class="row"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg><span><a href="tel:+50624445551">2444 5551</a> · WhatsApp 8433 0048 · 8672 2825</span></div>
+      <div class="row"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></svg><a href="mailto:motorepuestosrggrecia@gmail.com">motorepuestosrggrecia@gmail.com</a></div>
+      <table class="hours" id="hours">
+        <tr data-d="1,2,3,4,5"><td>Lunes a viernes</td><td>7:30 a. m. – 6:00 p. m.</td></tr>
+        <tr data-d="6"><td>Sábado</td><td>8:00 a. m. – 6:00 p. m.</td></tr>
+        <tr data-d="0"><td>Domingo</td><td>Cerrado</td></tr>
+      </table>
+      <div class="acts">
+        <a class="btn btn-red" href="https://www.google.com/maps/search/Moto+Repuestos+RG+Grecia" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11" /></svg> Cómo llegar</a>
+        <a class="btn btn-dark" href="tel:+50624445551"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg> Llamar</a>
+      </div>
+    </div>
+    <div class="map rv"><iframe title="Mapa de Moto Repuestos RG" loading="lazy" src="https://www.google.com/maps?q=Moto+Repuestos+RG,+Radial+Arnoldo+Kopper+Vega,+Grecia&z=16&output=embed"></iframe></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#inicio" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff"><img src="img/logo.webp" alt="" width="52" height="52" style="border-radius:50%" loading="lazy"><b class="cond" style="font-size:1.4rem">Moto Repuestos RG</b></a>
+    <div class="social">
+      <a href="https://www.facebook.com/motorepuestosrg" target="_blank" rel="noopener" aria-label="Facebook"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/></svg></a>
+      <a href="https://www.instagram.com/mtrrggrecia/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
+    </div>
+    <div class="credit"><span>© <span id="y"></span> Moto Repuestos RG · Grecia, Costa Rica</span><span>Diseñado por <a href="https://kevincamposcr.github.io" target="_blank" rel="noopener">Kevin Campos Vega</a></span></div>
+  </div>
+</footer>
+
+<a class="fab" href="#" data-wa="Hola, quisiera hacer una consulta en Moto Repuestos RG."><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c.3-.6.8-.6 1.1-.1l.6 1.3c.1.3 0 .6-.2.8l-.4.4c.5 1 1.4 1.9 2.4 2.4l.4-.4c.2-.2.5-.3.8-.2l1.3.6c.5.2.5.8-.1 1.1-1.8 1-5.6-1.6-6.1-4.6"/></svg><span>Consultar por WhatsApp</span></a>
+
+<script>
+/* ===== Configuración =====
+   En esta propuesta las consultas llegan al WhatsApp de prueba de Kevin.
+   Para publicarla, cambiar por el WhatsApp de la tienda (confirmar: 84330048). */
+const WHATSAPP = "50670323812";
+const wa = (t) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+
+/* ===== Catálogo: agregar, quitar o editar productos aquí =====
+   cat debe coincidir con una de las categorías de CATS. */
+const CATS = ['Todo','Cascos','Llantas','Iluminación','Cuadraciclos','Accesorios','Herramientas y mantenimiento','Repuestos'];
+const PRODUCTOS = [
+  {n:'Cascos integrales NHK', cat:'Cascos', d:'Varios colores y tallas.', img:'p-casco-nhk'},
+  {n:'Cascos Fox colección 2027', cat:'Cascos', d:'Cascos de motocross Fox.', img:'p-casco-fox'},
+  {n:'Casco Answer Elite', cat:'Cascos', d:'Casco de motocross con ventilación.', img:'p-casco-answer'},
+  {n:'Casco de fibra Honda', cat:'Cascos', d:'Carcasa de fibra, visor ahumado.', img:'p-casco-honda'},
+  {n:'Llantas Formula X2', cat:'Llantas', d:'Medidas 90/90-19 y 350-16.', img:'p-llantas-formula'},
+  {n:'Llantas Dunlop GT601', cat:'Llantas', d:'Medidas 110/70-17 y 140/70-17.', img:'p-dunlop'},
+  {n:'Kit de iluminación Enduro Tusk', cat:'Iluminación', d:'Batería de litio 12 V con cargador.', img:'p-tusk'},
+  {n:'Control universal de luces de emergencia', cat:'Iluminación', d:'Fácil instalación para cualquier moto.', img:'p-control-luces'},
+  {n:'Luces LED y espejos para cuadra', cat:'Cuadraciclos', d:'Faros LED de alta potencia y retrovisores.', img:'p-led-cuadra'},
+  {n:'Luces látigo LED para cuadra', cat:'Cuadraciclos', d:'Para Can-Am, Mula o UTV.', img:'p-latigos'},
+  {n:'Intercomunicador Y10 X2', cat:'Accesorios', d:'Bluetooth para dos usuarios, resistente al agua.', img:'p-intercom'},
+  {n:'Capa para moto Rideit', cat:'Accesorios', d:'Protege su moto de la lluvia y el sol.', img:'p-capa'},
+  {n:'Gorras Fox y Honda Racing', cat:'Accesorios', d:'Nuevos modelos disponibles.', img:'p-gorras'},
+  {n:'Extractor de volante M38x1.5', cat:'Herramientas y mantenimiento', d:'Para Suzuki, Kawasaki y Arctic Cat.', img:'p-extractor'},
+  {n:'Ipone Chain Cleaner y X-Trem Chain', cat:'Herramientas y mantenimiento', d:'Limpieza y lubricación de cadena.', img:'p-ipone'},
+  {n:'Tanques de combustible Formula', cat:'Repuestos', d:'Varios colores en exhibición.', img:'tanques'}
+];
+
+const grid = document.getElementById('grid'), cats = document.getElementById('cats'), q = document.getElementById('q'), empty = document.getElementById('empty');
+let actual = 'Todo';
+CATS.forEach(c => { const b = document.createElement('button'); b.innerHTML = `<span>${c}</span>`; b.onclick = () => { actual = c; pintar(); }; cats.appendChild(b); });
+const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function pintar(){
+  [...cats.children].forEach(b => b.classList.toggle('on', b.textContent === actual));
+  const t = norm(q.value.trim());
+  const lista = PRODUCTOS.filter(p => (actual === 'Todo' || p.cat === actual) && (!t || norm(p.n + ' ' + p.d + ' ' + p.cat).includes(t)));
+  grid.innerHTML = lista.map(p => `<article class="card"><div class="ph"><img src="img/${p.img}.webp" alt="${p.n}" loading="lazy"><span class="cat">${p.cat}</span></div>
+    <div class="bd"><h3>${p.n}</h3><p>${p.d}</p><a href="${wa('Hola, quisiera consultar precio y disponibilidad de: ' + p.n)}" target="_blank" rel="noopener">Consultar precio <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></div></article>`).join('');
+  empty.style.display = lista.length ? 'none' : 'block';
+}
+q.addEventListener('input', pintar);
+pintar();
+
+// Cotización → WhatsApp
+document.getElementById('form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  for (const k of ['marca','modelo','repuesto']) if (!f.get(k)) { e.target[k].focus(); return; }
+  const msg = ['Hola, quisiera cotizar un repuesto.', `${f.get('tipo')}: ${f.get('marca')} ${f.get('modelo')}${f.get('anio') ? ' ' + f.get('anio') : ''}`,
+    `Necesito: ${f.get('repuesto')}`, `Entrega: ${f.get('entrega')}`].join('\n');
+  window.open(wa(msg), '_blank');
+});
+document.querySelectorAll('[data-wa]').forEach(a => { a.href = wa(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
+
+// Horario de hoy resaltado (hora de Costa Rica)
+const hoy = new Date(new Date().toLocaleString('en-US',{timeZone:'America/Costa_Rica'})).getDay();
+document.querySelectorAll('#hours tr').forEach(tr => tr.classList.toggle('today', tr.dataset.d.split(',').includes(String(hoy))));
+document.getElementById('y').textContent = new Date().getFullYear();
+
+const io = new IntersectionObserver((es) => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), {threshold:.1});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clínica Veterinaria QB · Grecia</title>
+<meta name="description" content="Consulta, cirugía, laboratorio propio, farmacia y tienda para su mascota en Grecia, Alajuela.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#082333">
+<link rel="icon" href="img/logo.webp">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image">
+<style>
+/* ===== Fuentes (Google Fonts, licencia OFL, guardadas en /fonts) ===== */
+@font-face{font-family:"Bricolage";src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/dmsans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/dmsans-ext.woff2) format("woff2");font-weight:100 1000;font-display:swap;unicode-range:U+0100-02AF,U+20A0-20AB}
+
+/* ===== Colores de la marca QB (tomados del logo) ===== */
+:root{
+  --navy:#082333; --navy-2:#0d3047; --ink:#0b1f2b; --green:#54a843; --green-d:#3f8a31;
+  --mint:#e9f4e4; --paper:#f6f4ee; --line:rgba(8,35,51,.12); --muted:#52646f;
+  --r:22px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;font-size:17px}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.i{width:1.15em;height:1.15em;flex:none}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:"Bricolage",sans-serif;line-height:1.02;letter-spacing:-.02em;font-weight:700}
+.eyebrow{display:inline-flex;align-items:center;gap:.5em;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green-d)}
+.eyebrow::before{content:"";width:22px;height:2px;background:currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;padding:.95em 1.4em;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700;transition:transform .25s var(--ease),background .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 10px 30px -12px rgba(84,168,67,.8)}
+.btn-green:hover{background:var(--green-d)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn-line{background:transparent;border:1.5px solid var(--navy);color:var(--navy)}
+
+/* ===== Encabezado ===== */
+.top{position:sticky;top:0;z-index:50;background:rgba(8,35,51,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:24px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:54px;width:auto}
+.nav{display:flex;gap:26px;margin-left:auto;font-size:.95rem}
+.nav a{text-decoration:none;opacity:.82}
+.nav a:hover{opacity:1}
+.top .btn{padding:.7em 1.15em;font-size:.92rem}
+.burger{display:none;margin-left:auto;background:none;border:0;color:#fff;padding:8px;cursor:pointer}
+.burger .i{width:28px;height:28px}
+@media (max-width:900px){
+  .nav{position:fixed;inset:72px 0 auto 0;flex-direction:column;gap:0;background:var(--navy);padding:8px 20px 20px;transform:translateY(-120%);transition:transform .35s var(--ease);font-size:1.15rem}
+  .nav a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+  .nav.open{transform:none}
+  .burger{display:block}
+  .top .btn{display:none}
+}
+
+/* ===== Portada ===== */
+.hero{background:var(--navy);color:#fff;overflow:hidden;position:relative}
+.hero::after{content:"";position:absolute;right:-180px;top:-200px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(84,168,67,.35),transparent 65%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:72px 0 88px}
+.hero h1{font-size:clamp(2.6rem,6vw,5rem);margin:18px 0 22px}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero p.lead{font-size:1.18rem;color:rgba(255,255,255,.78);max-width:34ch}
+.hero .eyebrow{color:#9fd98f}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.status{display:inline-flex;align-items:center;gap:.6em;margin-top:28px;font-size:.95rem;color:rgba(255,255,255,.8)}
+.dot{width:9px;height:9px;border-radius:50%;background:#e2a33b;box-shadow:0 0 0 4px rgba(226,163,59,.2)}
+.dot.on{background:#6fdc5a;box-shadow:0 0 0 4px rgba(111,220,90,.22);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(111,220,90,0)}}
+.hero-photo{position:relative}
+.hero-photo img{border-radius:28px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.rating{position:absolute;left:-28px;bottom:36px;background:#fff;color:var(--ink);border-radius:18px;padding:14px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 24px 50px -20px rgba(0,0,0,.5)}
+.rating b{font-family:"Bricolage";font-size:2.1rem;line-height:1}
+.stars{display:flex;gap:2px;color:#e9a514}
+.stars .i{width:15px;height:15px;fill:currentColor}
+.rating small{display:block;color:var(--muted);font-size:.8rem}
+.tag-float{position:absolute;right:-14px;top:30px;background:var(--green);color:#fff;border-radius:14px;padding:10px 14px;font-weight:700;font-size:.9rem;display:flex;gap:.5em;align-items:center;transform:rotate(3deg)}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;padding:44px 0 64px;gap:40px}
+  .rating{left:12px;bottom:12px}
+  .tag-float{right:10px;top:14px}
+}
+
+/* ===== Franja de accesos ===== */
+.quick{background:#fff;border-bottom:1px solid var(--line)}
+.quick .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.quick a{display:flex;align-items:center;gap:14px;padding:26px 18px;text-decoration:none;border-right:1px solid var(--line);font-weight:600;transition:background .25s}
+.quick a:last-child{border-right:0}
+.quick a:hover{background:var(--mint)}
+.quick .ic{width:46px;height:46px;border-radius:14px;background:var(--mint);color:var(--green-d);display:grid;place-items:center}
+.quick .ic .i{width:24px;height:24px}
+.quick small{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+@media (max-width:900px){.quick .wrap{grid-template-columns:1fr 1fr}.quick a:nth-child(2){border-right:0}.quick a:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media (max-width:520px){.quick a{padding:18px 10px;gap:10px;font-size:.92rem}.quick .ic{width:38px;height:38px}}
+
+section{padding:104px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:52px;flex-wrap:wrap}
+.head h2{font-size:clamp(2.1rem,4.4vw,3.6rem);max-width:15ch;margin-top:14px}
+.head p{max-width:42ch;color:var(--muted)}
+@media (max-width:700px){section{padding:72px 0}}
+
+/* ===== Servicios: índice numerado ===== */
+.svc-grid{display:grid;grid-template-columns:1fr 380px;gap:56px;align-items:start}
+.svc-list{list-style:none;border-top:1px solid var(--line)}
+.svc-list li{border-bottom:1px solid var(--line)}
+.svc-list button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:56px 1fr auto;gap:18px;align-items:center;padding:24px 4px;cursor:pointer}
+.svc-list .n{font-family:"Bricolage";font-size:1rem;color:var(--green-d);font-weight:700}
+.svc-list h3{font-size:clamp(1.4rem,2.6vw,2rem);transition:color .25s}
+.svc-list .arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:all .3s var(--ease)}
+.svc-list .desc{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.svc-list .desc>div{overflow:hidden;padding-left:78px}
+.svc-list .desc p{color:var(--muted);padding-bottom:26px;max-width:52ch}
+.svc-list .desc a{display:inline-flex;gap:.4em;align-items:center;font-weight:700;color:var(--green-d);text-decoration:none;margin-top:-12px;padding-bottom:26px}
+.svc-list li.on .desc{grid-template-rows:1fr}
+.svc-list li.on .arrow{background:var(--navy);color:#fff;transform:rotate(45deg);border-color:var(--navy)}
+.svc-list li.on h3,.svc-list button:hover h3{color:var(--green-d)}
+.svc-photo{position:sticky;top:100px;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--navy)}
+.svc-photo img{width:100%;height:100%;object-fit:cover;transition:opacity .45s,transform .9s var(--ease)}
+.svc-photo img.swap{opacity:0;transform:scale(1.04)}
+.svc-photo figcaption{position:absolute;left:14px;bottom:14px;background:rgba(8,35,51,.85);color:#fff;font-size:.85rem;padding:8px 12px;border-radius:10px}
+@media (max-width:900px){.svc-grid{grid-template-columns:1fr}.svc-photo{display:none}.svc-list .desc>div{padding-left:0}.svc-list button{grid-template-columns:40px 1fr auto}}
+
+/* ===== Cirugía y laboratorio ===== */
+.surgery{background:var(--navy);color:#fff}
+.surgery .head p{color:rgba(255,255,255,.7)}
+.surgery .eyebrow{color:#9fd98f}
+.mosaic{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:16px}
+.mosaic figure{border-radius:var(--r);overflow:hidden;position:relative}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.mosaic .big{grid-row:span 2}
+.mosaic .card{background:var(--navy-2);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.mosaic .card .i{width:34px;height:34px;color:var(--green)}
+.mosaic .card h3{font-size:1.6rem;margin-bottom:8px}
+.mosaic .card p{color:rgba(255,255,255,.72);font-size:.98rem}
+@media (max-width:900px){.mosaic{grid-template-columns:1fr 1fr}.mosaic .big{grid-column:span 2;grid-row:auto;aspect-ratio:4/3}}
+@media (max-width:560px){.mosaic{grid-template-columns:1fr}.mosaic .big{grid-column:auto}}
+
+/* ===== Tienda ===== */
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.shop-photos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.shop-photos img{border-radius:var(--r);aspect-ratio:3/4;object-fit:cover;width:100%}
+.shop-photos img:last-child{margin-top:48px}
+.shop h2{font-size:clamp(2rem,4vw,3.2rem);margin:14px 0 18px}
+.shop p{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+.chips span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:.92rem;font-weight:600}
+.checks{list-style:none;display:grid;gap:10px;margin-top:22px}
+.checks li{display:flex;gap:10px;align-items:flex-start}
+.checks .i{color:var(--green-d);margin-top:3px}
+@media (max-width:900px){.shop{grid-template-columns:1fr}}
+
+/* ===== Opiniones ===== */
+.reviews{background:#fff}
+.rev-grid{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:20px}
+.score{background:var(--mint);border-radius:var(--r);padding:32px;display:flex;flex-direction:column;justify-content:space-between}
+.score b{font-family:"Bricolage";font-size:5.4rem;line-height:.9;color:var(--navy)}
+.score .stars .i{width:22px;height:22px}
+.score a{font-weight:700;color:var(--green-d);display:inline-flex;gap:.4em;align-items:center;text-decoration:none;margin-top:18px}
+blockquote{border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;justify-content:space-between;gap:26px;background:var(--paper)}
+blockquote p{font-family:"Bricolage";font-size:1.35rem;line-height:1.3;font-weight:500;letter-spacing:-.01em}
+blockquote footer{font-size:.9rem;color:var(--muted);display:flex;align-items:center;gap:10px}
+blockquote footer span{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700}
+@media (max-width:900px){.rev-grid{grid-template-columns:1fr}}
+
+/* ===== Consejos ===== */
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tips a{text-decoration:none;display:block}
+.tips img{border-radius:var(--r);aspect-ratio:4/5;object-fit:cover;width:100%;transition:transform .5s var(--ease)}
+.tips a:hover img{transform:translateY(-6px) rotate(-1deg)}
+.tips h3{font-size:1.25rem;margin-top:16px}
+.tips small{color:var(--muted);display:flex;align-items:center;gap:.4em;margin-top:4px}
+@media (max-width:760px){.tips{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.tips a{scroll-snap-align:start}}
+
+/* ===== Agendar ===== */
+.book{background:var(--navy);color:#fff;border-radius:36px;padding:64px;display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;position:relative;overflow:hidden}
+.book::before{content:"";position:absolute;left:-120px;bottom:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(84,168,67,.3),transparent 65%)}
+.book h2{font-size:clamp(2.1rem,4vw,3.4rem);margin:14px 0 18px}
+.book .eyebrow{color:#9fd98f}
+.book p{color:rgba(255,255,255,.75)}
+.book .alt{margin-top:30px;display:grid;gap:12px}
+.book .alt a{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600}
+.book .alt .i{color:var(--green)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;position:relative}
+label{display:grid;gap:6px;font-size:.85rem;font-weight:600;color:rgba(255,255,255,.8)}
+label.full{grid-column:1/-1}
+input,select,textarea{font:inherit;font-size:1rem;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 16px;width:100%;transition:border-color .2s,background .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);background:rgba(255,255,255,.12)}
+select option{color:#000}
+textarea{min-height:96px;resize:vertical}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:inline-flex;align-items:center;gap:.45em;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:10px 16px;cursor:pointer;font-size:.95rem;color:#fff}
+.seg input:checked+label{background:var(--green);border-color:var(--green)}
+form .btn{grid-column:1/-1;margin-top:6px;padding:1.1em}
+.note{grid-column:1/-1;font-size:.8rem;color:rgba(255,255,255,.55)}
+@media (max-width:900px){.book{grid-template-columns:1fr;padding:40px 22px;border-radius:26px}form{grid-template-columns:1fr}}
+
+/* ===== Visítenos ===== */
+.visit{display:grid;grid-template-columns:1fr 1.1fr;gap:20px}
+.info-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:34px}
+.info-card h2{font-size:clamp(2rem,3.6vw,2.8rem);margin:14px 0 26px}
+.hours{list-style:none;display:grid;margin:8px 0 26px}
+.hours li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed var(--line);font-size:.98rem}
+.hours li.today{font-weight:700;color:var(--green-d)}
+.hours li.today span:first-child::after{content:"Hoy";margin-left:8px;font-size:.7rem;background:var(--green);color:#fff;padding:2px 8px;border-radius:99px;vertical-align:2px}
+.row{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.row .i{color:var(--green-d);margin-top:3px}
+.map{border-radius:var(--r);overflow:hidden;min-height:440px;background:#dfe6e2;position:relative}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.map-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+@media (max-width:900px){.visit{grid-template-columns:1fr}.map{min-height:320px}}
+
+/* ===== Pie ===== */
+footer.site{background:var(--navy);color:rgba(255,255,255,.7);padding:56px 0 110px;font-size:.92rem}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:center}
+footer.site img{height:52px;width:auto}
+.social{display:flex;gap:10px}
+.social a{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;color:#fff}
+.credit{width:100%;border-top:1px solid rgba(255,255,255,.1);padding-top:22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.credit a{color:#fff}
+
+/* ===== Barra fija en celular ===== */
+.dock{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:none;grid-template-columns:1fr 1fr 1.3fr;gap:8px;background:rgba(8,35,51,.94);backdrop-filter:blur(10px);padding:8px;border-radius:20px;box-shadow:0 18px 40px -10px rgba(0,0,0,.45)}
+.dock a{display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff;text-decoration:none;font-size:.74rem;font-weight:600;padding:8px 4px;border-radius:14px}
+.dock a.main{background:var(--green);flex-direction:row;justify-content:center;font-size:.92rem;gap:.5em}
+.dock .i{width:21px;height:21px}
+@media (max-width:900px){.dock{display:grid}}
+
+/* ===== Animaciones al hacer scroll ===== */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Clínica Veterinaria QB, inicio"><img src="img/logo.webp" alt="Clínica Veterinaria QB" width="400" height="352"></a>
+    <nav class="nav" id="nav">
+      <a href="#servicios">Servicios</a>
+      <a href="#cirugia">Cirugía y laboratorio</a>
+      <a href="#tienda">Farmacia y tienda</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#visitenos">Ubicación</a>
+    </nav>
+    <a class="btn btn-green" href="#agendar"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /></svg> Agendar cita</a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></svg></button>
+  </div>
+</header>
+
+<main id="inicio">
+<!-- ===== PORTADA ===== -->
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Clínica veterinaria · Grecia, Alajuela</span>
+      <h1>Todo lo que su mascota necesita, <em>en un mismo lugar.</em></h1>
+      <p class="lead">Consulta, cirugía, laboratorio propio, farmacia y tienda en el centro de Grecia. Agende en minutos por WhatsApp.</p>
+      <div class="cta-row">
+        <a class="btn btn-green" href="#agendar"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /></svg> Agendar por WhatsApp</a>
+        <a class="btn btn-ghost" href="tel:+50624444401"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg> 2444 4401</a>
+      </div>
+      <div class="status"><span class="dot" id="dot"></span><span id="status-txt">Horario: lunes a sábado</span></div>
+    </div>
+    <div class="hero-photo rv">
+      <img src="img/hero.webp" alt="Veterinaria de QB atendiendo a una gata en la clínica" width="900" height="1072" fetchpriority="high">
+      <div class="rating">
+        <b>4.9</b>
+        <div><div class="stars"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg></div><small>43 opiniones en Google</small></div>
+      </div>
+      <div class="tag-float"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18h8" /> <path d="M3 22h18" /> <path d="M14 22a7 7 0 1 0 0-14h-1" /> <path d="M9 14h2" /> <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /> <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></svg> Laboratorio propio</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACCESOS RÁPIDOS ===== -->
+<div class="quick">
+  <div class="wrap">
+    <a href="#servicios"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2" /> <path d="M5 2v2" /> <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" /> <path d="M8 15a6 6 0 0 0 12 0v-3" /> <circle cx="20" cy="10" r="2" /></svg></span><span>Consulta<small>Medicina general</small></span></a>
+    <a href="#cirugia"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /> <path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" /></svg></span><span>Cirugía<small>Quirófano propio</small></span></a>
+    <a href="#cirugia"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18h8" /> <path d="M3 22h18" /> <path d="M14 22a7 7 0 1 0 0-14h-1" /> <path d="M9 14h2" /> <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /> <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></svg></span><span>Laboratorio<small>En la clínica</small></span></a>
+    <a href="#tienda"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0" /> <path d="M3.103 6.034h17.794" /> <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /></svg></span><span>Farmacia y tienda<small>Alimento y accesorios</small></span></a>
+  </div>
+</div>
+
+<!-- ===== SERVICIOS ===== -->
+<section id="servicios">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="eyebrow">Servicios</span><h2>Atención completa, de la vacuna a la cirugía.</h2></div>
+      <p>Toque cada servicio para ver de qué se trata y escribirnos directamente sobre ese tema.</p>
+    </div>
+    <div class="svc-grid">
+      <ul class="svc-list" id="svc">
+        <!-- data-img: foto que aparece al lado en computadora -->
+        <li class="on" data-img="img/consulta.webp" data-cap="Consulta general"><button>
+          <span class="n">01</span><h3>Consulta general</h3><span class="arrow"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></span></button>
+          <div class="desc"><div><p>Revisión completa, diagnóstico y plan de tratamiento para perros y gatos. Ideal para chequeos de rutina, mascotas geriátricas o cuando algo no anda bien.</p><a href="#agendar" data-motivo="Consulta general">Agendar consulta <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></div></div></li>
+        <li data-img="img/gato.webp" data-cap="Vacunación y desparasitación"><button>
+          <span class="n">02</span><h3>Vacunas y desparasitación</h3><span class="arrow"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></span></button>
+          <div class="desc"><div><p>Esquemas de vacunación para cachorros y adultos, desparasitación interna y protección contra pulgas y garrapatas.</p><a href="#agendar" data-motivo="Vacunas y desparasitación">Consultar esquema <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></div></div></li>
+        <li data-img="img/cirugia-2.webp" data-cap="Quirófano de la clínica"><button>
+          <span class="n">03</span><h3>Cirugía</h3><span class="arrow"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></span></button>
+          <div class="desc"><div><p>Procedimientos quirúrgicos programados en quirófano propio, con monitoreo durante la cirugía. Le explicamos el procedimiento, los cuidados previos y la recuperación en casa.</p><a href="#agendar" data-motivo="Cirugía">Consultar por una cirugía <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></div></div></li>
+        <li data-img="img/equipos.webp" data-cap="Área de diagnóstico"><button>
+          <span class="n">04</span><h3>Laboratorio propio</h3><span class="arrow"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></span></button>
+          <div class="desc"><div><p>Exámenes de laboratorio dentro de la clínica para apoyar el diagnóstico y dar seguimiento a cada tratamiento.</p><a href="#agendar" data-motivo="Exámenes de laboratorio">Preguntar por exámenes <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></div></div></li>
+        <li data-img="img/paciente.webp" data-cap="Paciente en recuperación"><button>
+          <span class="n">05</span><h3>Limpieza dental</h3><span class="arrow"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></span></button>
+          <div class="desc"><div><p>Limpieza dental para prevenir el sarro, el mal aliento y problemas en las encías que afectan la salud general de su mascota.</p><a href="#agendar" data-motivo="Limpieza dental">Agendar limpieza <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></div></div></li>
+        <li data-img="img/farmacia.webp" data-cap="Farmacia veterinaria"><button>
+          <span class="n">06</span><h3>Farmacia y tienda</h3><span class="arrow"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></span></button>
+          <div class="desc"><div><p>Medicamentos, alimentos, antipulgas y accesorios a buenos precios, con la recomendación del veterinario.</p><a href="#tienda">Ver la tienda <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></div></div></li>
+      </ul>
+      <figure class="svc-photo rv"><img id="svc-img" src="img/consulta.webp" alt="" width="640" height="658" loading="lazy"><figcaption id="svc-cap">Consulta general</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CIRUGÍA Y LABORATORIO ===== -->
+<section class="surgery" id="cirugia">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="eyebrow">Cirugía y laboratorio</span><h2>Equipada para más que una consulta.</h2></div>
+      <p>Quirófano y laboratorio en la misma clínica: menos traslados para su mascota y más tranquilidad para usted.</p>
+    </div>
+    <div class="mosaic">
+      <figure class="big rv"><img src="img/cirugia-1.webp" alt="Equipo de QB durante una cirugía" width="1100" height="1100" loading="lazy"></figure>
+      <div class="card rv"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /> <path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" /></svg><div><h3>Quirófano propio</h3><p>Procedimientos con equipo de anestesia y monitoreo, y un equipo que acompaña cada paso.</p></div></div>
+      <figure class="rv"><img src="img/cirugia-2.webp" alt="Preparación del quirófano" width="1100" height="1100" loading="lazy"></figure>
+      <figure class="rv"><img src="img/equipos.webp" alt="Área de diagnóstico de la clínica" width="800" height="1013" loading="lazy" style="aspect-ratio:1"></figure>
+      <div class="card rv"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18h8" /> <path d="M3 22h18" /> <path d="M14 22a7 7 0 1 0 0-14h-1" /> <path d="M9 14h2" /> <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /> <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></svg><div><h3>Laboratorio en la clínica</h3><p>Exámenes para apoyar el diagnóstico sin tener que ir a otro lugar.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FARMACIA Y TIENDA ===== -->
+<section id="tienda">
+  <div class="wrap shop">
+    <div class="shop-photos rv">
+      <img src="img/tienda.webp" alt="Tienda de accesorios para mascotas en QB" width="640" height="682" loading="lazy">
+      <img src="img/farmacia.webp" alt="Farmacia veterinaria de QB" width="640" height="704" loading="lazy">
+    </div>
+    <div class="rv">
+      <span class="eyebrow">Farmacia y tienda</span>
+      <h2>Lo que su mascota necesita, sin salir de la clínica.</h2>
+      <p>Encuentre todo para su mascota a los mejores precios del mercado. Si no sabe qué producto le conviene, pregúntele a nuestro equipo.</p>
+      <ul class="checks">
+        <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg> Alimentos para perros y gatos</li>
+        <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg> Antipulgas, garrapaticidas y desparasitantes</li>
+        <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg> Collares, pecheras, juguetes y accesorios</li>
+      </ul>
+      <div class="chips"><span>NutriSource</span><span>Hill's</span><span>Atrevia</span><span>Ruffwear</span></div>
+      <a class="btn btn-line" href="#" data-wa="Hola, quisiera consultar por un producto de la tienda:"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c.3-.6.8-.6 1.1-.1l.6 1.3c.1.3 0 .6-.2.8l-.4.4c.5 1 1.4 1.9 2.4 2.4l.4-.4c.2-.2.5-.3.8-.2l1.3.6c.5.2.5.8-.1 1.1-1.8 1-5.6-1.6-6.1-4.6"/></svg> Preguntar por un producto</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OPINIONES ===== -->
+<section class="reviews" id="opiniones">
+  <div class="wrap">
+    <div class="head rv"><div><span class="eyebrow">Opiniones</span><h2>Lo que dicen los clientes.</h2></div></div>
+    <div class="rev-grid">
+      <div class="score rv">
+        <div><b>4.9</b><div class="stars" style="margin-top:12px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg></div><p style="margin-top:10px;color:var(--muted)">Promedio de 43 opiniones en Google</p></div>
+        <a href="https://www.google.com/maps/place/Clinica+Veterinaria+QB/@10.0761845,-84.3109841,17z" target="_blank" rel="noopener">Ver opiniones en Google <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a>
+      </div>
+      <blockquote class="rv"><p>“Son los mejores. El amor que le ponen a su trabajo, la manera como tratan a los clientes y a sus mascotas es algo que se les agradece demasiado.”</p><footer><span>F</span>Fran O. · Google</footer></blockquote>
+      <blockquote class="rv"><p>“100% recomendada, dan un excelente servicio a sus pacientes y dueños, además tienen precios muy buenos.”</p><footer><span>A</span>Ashley T. · Google</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONSEJOS ===== -->
+<section id="consejos">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="eyebrow">Consejos</span><h2>Cuidar también es informar.</h2></div>
+      <p>Guías cortas que publicamos en redes para prevenir intoxicaciones y problemas de salud comunes.</p>
+    </div>
+    <div class="tips">
+      <a class="rv" href="https://www.instagram.com/veterinaria_qb/" target="_blank" rel="noopener"><img src="img/tip-plantas.webp" alt="Publicación: plantas tóxicas para su mascota" width="700" height="875" loading="lazy"><h3>Plantas tóxicas en casa</h3><small>Ver en Instagram <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></small></a>
+      <a class="rv" href="https://www.instagram.com/veterinaria_qb/" target="_blank" rel="noopener"><img src="img/tip-alimentos.webp" alt="Publicación: alimentos prohibidos para su mascota" width="700" height="875" loading="lazy"><h3>Alimentos prohibidos</h3><small>Ver en Instagram <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></small></a>
+      <a class="rv" href="https://www.instagram.com/veterinaria_qb/" target="_blank" rel="noopener"><img src="img/tip-unas.webp" alt="Publicación: el largo de las uñas de su perro" width="700" height="875" loading="lazy"><h3>El largo de las uñas</h3><small>Ver en Instagram <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></small></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AGENDAR ===== -->
+<section id="agendar" style="padding-top:0">
+  <div class="wrap">
+    <div class="book rv">
+      <div>
+        <span class="eyebrow">Agendar cita</span>
+        <h2>Cuéntenos de su mascota y le confirmamos por WhatsApp.</h2>
+        <p>Complete los datos y se abrirá WhatsApp con el mensaje listo para enviar. Le respondemos con el espacio disponible.</p>
+        <div class="alt">
+          <a href="tel:+50624444401"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg> Prefiero llamar: 2444 4401</a>
+          <a href="mailto:clinicaveterinariaqb@gmail.com"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></svg> clinicaveterinariaqb@gmail.com</a>
+        </div>
+      </div>
+      <form id="form" novalidate>
+        <label>Su nombre<input name="dueno" required autocomplete="name" placeholder="Ej. María Rodríguez"></label>
+        <label>Nombre de la mascota<input name="mascota" required placeholder="Ej. Luna"></label>
+        <div class="full" style="grid-column:1/-1">
+          <div style="font-size:.85rem;font-weight:600;color:rgba(255,255,255,.8);margin-bottom:8px">Especie</div>
+          <div class="seg">
+            <input type="radio" name="especie" id="e1" value="Perro" checked><label for="e1"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.25 16.25h1.5L12 17z" /> <path d="M16 14v.5" /> <path d="M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.702 11.702 0 0 0-.493-3.309" /> <path d="M8 14v.5" /> <path d="M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.497 7.497 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5" /></svg> Perro</label>
+            <input type="radio" name="especie" id="e2" value="Gato"><label for="e2"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z" /> <path d="M8 14v.5" /> <path d="M16 14v.5" /> <path d="M11.25 16.25h1.5L12 17l-.75-.75Z" /></svg> Gato</label>
+            <input type="radio" name="especie" id="e3" value="Otra especie"><label for="e3"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="4" r="2" /> <circle cx="18" cy="8" r="2" /> <circle cx="20" cy="16" r="2" /> <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z" /></svg> Otro</label>
+          </div>
+        </div>
+        <label>Motivo
+          <select name="motivo" id="motivo">
+            <option>Consulta general</option><option>Vacunas y desparasitación</option><option>Cirugía</option><option>Exámenes de laboratorio</option><option>Limpieza dental</option><option>Otro</option>
+          </select>
+        </label>
+        <label>Día preferido<input type="date" name="dia" id="dia"></label>
+        <label class="full">Comentario (opcional)<textarea name="nota" placeholder="Edad, síntomas o lo que quiera contarnos"></textarea></label>
+        <button class="btn btn-green" type="submit"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c.3-.6.8-.6 1.1-.1l.6 1.3c.1.3 0 .6-.2.8l-.4.4c.5 1 1.4 1.9 2.4 2.4l.4-.4c.2-.2.5-.3.8-.2l1.3.6c.5.2.5.8-.1 1.1-1.8 1-5.6-1.6-6.1-4.6"/></svg> Enviar solicitud por WhatsApp</button>
+        <p class="note">Para emergencias, llame directamente a la clínica.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VISÍTENOS ===== -->
+<section id="visitenos" style="padding-top:0">
+  <div class="wrap visit">
+    <div class="info-card rv">
+      <span class="eyebrow">Visítenos</span>
+      <h2>En el centro de Grecia.</h2>
+      <div class="row"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg><span>De la Gasolinera Sánchez Víquez, 150 m este, contiguo a Zapato Loco, Grecia, Alajuela.</span></div>
+      <div class="row"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg><a href="tel:+50624444401">2444 4401</a></div>
+      <ul class="hours" id="hours">
+        <li data-d="1"><span>Lunes</span><span>8:00 a. m. – 6:00 p. m.</span></li>
+        <li data-d="2"><span>Martes</span><span>8:00 a. m. – 6:00 p. m.</span></li>
+        <li data-d="3"><span>Miércoles</span><span>8:00 a. m. – 6:00 p. m.</span></li>
+        <li data-d="4"><span>Jueves</span><span>8:00 a. m. – 6:00 p. m.</span></li>
+        <li data-d="5"><span>Viernes</span><span>8:00 a. m. – 6:00 p. m.</span></li>
+        <li data-d="6"><span>Sábado</span><span>8:00 – 12:00 · 1:30 – 5:00 p. m.</span></li>
+        <li data-d="0"><span>Domingo</span><span>Cerrado</span></li>
+      </ul>
+      <div class="map-actions">
+        <a class="btn btn-green" href="https://waze.com/ul/hd1u136q9k" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11" /></svg> Abrir en Waze</a>
+        <a class="btn btn-line" href="https://www.google.com/maps/place/Clinica+Veterinaria+QB/@10.0761845,-84.3109841,17z" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg> Google Maps</a>
+      </div>
+    </div>
+    <div class="map rv">
+      <iframe title="Mapa de la Clínica Veterinaria QB" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=10.0761845,-84.3109841&z=17&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <img src="img/logo.webp" alt="Clínica Veterinaria QB" width="400" height="352" loading="lazy">
+    <div class="social">
+      <a href="https://www.facebook.com/SolucionesVeterinariasQB" target="_blank" rel="noopener" aria-label="Facebook"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/></svg></a>
+      <a href="https://www.instagram.com/veterinaria_qb/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
+    </div>
+    <div class="credit"><span>© <span id="y"></span> Clínica Veterinaria QB · Grecia, Costa Rica</span><span>Diseñado por <a href="https://kevincamposcr.github.io" target="_blank" rel="noopener">Kevin Campos Vega</a></span></div>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Acciones rápidas">
+  <a href="tel:+50624444401"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg> Llamar</a>
+  <a href="https://waze.com/ul/hd1u136q9k" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11" /></svg> Cómo llegar</a>
+  <a class="main" href="#agendar"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /></svg> Agendar</a>
+</nav>
+
+<script>
+/* ===== Configuración: cambiar el número cuando la clínica confirme =====
+   En esta propuesta los mensajes llegan al WhatsApp de prueba de Kevin. */
+const WHATSAPP = "50670323812";
+const HORARIO = {1:[[8,18]],2:[[8,18]],3:[[8,18]],4:[[8,18]],5:[[8,18]],6:[[8,12],[13.5,17]],0:[]};
+
+const wa = (txt) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}`;
+document.getElementById('y').textContent = new Date().getFullYear();
+
+// Menú en celular
+const nav = document.getElementById('nav'), burger = document.getElementById('burger');
+burger.addEventListener('click', () => { const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+// Estado "abierto ahora" con la hora de Costa Rica
+(function(){
+  const now = new Date(new Date().toLocaleString('en-US',{timeZone:'America/Costa_Rica'}));
+  const d = now.getDay(), h = now.getHours() + now.getMinutes()/60;
+  const fmt = (x) => { const H = Math.floor(x), M = Math.round((x-H)*60), ap = H>=12?'p. m.':'a. m.'; return `${((H+11)%12)+1}:${String(M).padStart(2,'0')} ${ap}`; };
+  const tramo = HORARIO[d].find(([a,b]) => h>=a && h<b);
+  const txt = document.getElementById('status-txt'), dot = document.getElementById('dot');
+  if (tramo) { dot.classList.add('on'); txt.textContent = `Abierto ahora · cierra a las ${fmt(tramo[1])}`; }
+  else {
+    const prox = HORARIO[d].find(([a]) => h < a);
+    txt.textContent = prox ? `Cerrado ahora · abre a las ${fmt(prox[0])}` : 'Cerrado ahora · abrimos el próximo día hábil';
+  }
+  const li = document.querySelector(`#hours li[data-d="${d}"]`); if (li) li.classList.add('today');
+})();
+
+// Servicios tipo acordeón + foto que cambia
+const svc = document.getElementById('svc'), img = document.getElementById('svc-img'), cap = document.getElementById('svc-cap');
+svc.querySelectorAll('li').forEach(li => li.querySelector('button').addEventListener('click', () => {
+  svc.querySelectorAll('li').forEach(x => x.classList.toggle('on', x === li && !li.classList.contains('on')));
+  if (li.dataset.img && img.getAttribute('src') !== li.dataset.img) {
+    img.classList.add('swap');
+    setTimeout(() => { img.src = li.dataset.img; cap.textContent = li.dataset.cap; img.onload = () => img.classList.remove('swap'); }, 220);
+  }
+}));
+// Los enlaces de cada servicio dejan el motivo elegido en el formulario
+document.querySelectorAll('[data-motivo]').forEach(a => a.addEventListener('click', () => { document.getElementById('motivo').value = a.dataset.motivo; }));
+document.querySelectorAll('[data-wa]').forEach(a => { a.href = wa(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
+
+// Formulario → mensaje de WhatsApp
+const dia = document.getElementById('dia'); dia.min = new Date().toISOString().slice(0,10);
+document.getElementById('form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  if (!f.get('dueno') || !f.get('mascota')) { e.target.querySelector(!f.get('dueno') ? '[name=dueno]' : '[name=mascota]').focus(); return; }
+  let fecha = '';
+  if (f.get('dia')) { const [y,m,dd] = f.get('dia').split('-'); fecha = new Date(y, m-1, dd).toLocaleDateString('es-CR',{weekday:'long',day:'numeric',month:'long'}); }
+  const msg = [
+    'Hola, quisiera agendar una cita en la Clínica Veterinaria QB.',
+    `Nombre: ${f.get('dueno')}`,
+    `Mascota: ${f.get('mascota')} (${f.get('especie')})`,
+    `Motivo: ${f.get('motivo')}`,
+    fecha && `Día preferido: ${fecha}`,
+    f.get('nota') && `Comentario: ${f.get('nota')}`
+  ].filter(Boolean).join('\n');
+  window.open(wa(msg), '_blank');
+});
+
+// Animación de entrada al hacer scroll
+const io = new IntersectionObserver((es) => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), {threshold:.12});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Physio Terapia Física · Grecia y San Ramón</title>
+<meta name="description" content="Fisioterapia y rehabilitación en Grecia y San Ramón: descompresión vertebral, ondas de choque, Sistema Super Inductivo y terapia manual.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c3a55">
+<link rel="icon" href="img/logo.webp">
+<link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image">
+<style>
+/* ===== Fuentes (Google Fonts, licencia OFL) ===== */
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Manrope";src:url(fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+
+/* ===== Colores de Physio (azul del logo, verde del trazo y azul marino de los uniformes) ===== */
+:root{
+  --blue:#159cd6; --blue-d:#0b7db0; --ink:#0c3a55; --deep:#082a3e; --lime:#8cc63f;
+  --sky:#eaf6fc; --bg:#fbfdfe; --line:rgba(12,58,85,.12); --muted:#557081;
+  --r:26px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Manrope",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.6}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.i{width:1.15em;height:1.15em;flex:none}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:"Instrument Serif",serif;font-weight:400;line-height:1;letter-spacing:-.01em}
+h1 em,h2 em{color:var(--blue);font-style:italic}
+.kicker{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-d);display:inline-flex;gap:.6em;align-items:center}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;padding:1em 1.45em;border-radius:999px;font:inherit;font-weight:700;font-size:.98rem;text-decoration:none;border:0;cursor:pointer;transition:transform .25s var(--ease),background .25s,color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-blue{background:var(--ink);color:#fff}
+.btn-blue:hover{background:var(--blue-d)}
+.btn-soft{background:var(--sky);color:var(--ink)}
+.btn-white{background:#fff;color:var(--ink)}
+
+/* ===== Encabezado ===== */
+.top{position:sticky;top:0;z-index:50;background:rgba(251,253,254,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.scrolled{border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;height:78px;gap:28px}
+.top .logo img{height:50px;width:auto}
+.nav{display:flex;gap:28px;margin-left:auto;font-weight:600;font-size:.95rem}
+.nav a{text-decoration:none;color:var(--muted)}
+.nav a:hover{color:var(--ink)}
+.burger{display:none;margin-left:auto;background:none;border:0;color:var(--ink);cursor:pointer;padding:6px}
+.burger .i{width:28px;height:28px}
+@media (max-width:920px){
+  .nav{position:fixed;inset:78px 0 auto;background:#fff;flex-direction:column;gap:0;padding:6px 20px 22px;transform:translateY(-130%);transition:transform .35s var(--ease);font-size:1.15rem;box-shadow:0 20px 40px -20px rgba(0,0,0,.2)}
+  .nav a{padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+  .nav.open{transform:none}
+  .burger{display:block}
+  .top .btn{display:none}
+}
+
+/* ===== Portada ===== */
+.hero{padding:56px 0 40px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:end}
+.hero h1{font-size:clamp(3.1rem,7.2vw,6.4rem);margin:22px 0 26px}
+.hero p.lead{font-size:1.15rem;color:var(--muted);max-width:44ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.sedes-pill{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap}
+.sedes-pill span{display:inline-flex;align-items:center;gap:.5em;padding:9px 14px;border:1px solid var(--line);border-radius:999px;font-size:.9rem;font-weight:600;background:#fff}
+.sedes-pill .i{color:var(--blue)}
+.hero-photo{position:relative}
+.hero-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:240px 240px var(--r) var(--r)}
+.hero-photo .badge{position:absolute;left:-36px;bottom:42px;background:var(--ink);color:#fff;border-radius:20px;padding:16px 18px;max-width:230px;font-size:.88rem;line-height:1.35;box-shadow:0 30px 60px -25px rgba(8,42,62,.6)}
+.hero-photo .badge b{display:block;font-family:"Instrument Serif";font-size:1.6rem;font-weight:400;color:var(--lime);margin-bottom:4px}
+@media (max-width:920px){.hero .wrap{grid-template-columns:1fr;gap:36px}.hero-photo{max-width:520px}.hero-photo .badge{left:12px;bottom:14px}}
+
+/* Cinta de tratamientos */
+.ticker{border-block:1px solid var(--line);overflow:hidden;background:#fff;margin-top:40px}
+.ticker .track{display:flex;gap:46px;padding:18px 0;width:max-content;animation:tick 38s linear infinite}
+.ticker span{display:inline-flex;align-items:center;gap:46px;font-family:"Instrument Serif";font-size:1.6rem;white-space:nowrap}
+.ticker span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--lime)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+section{padding:110px 0}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:54px}
+.head h2{font-size:clamp(2.4rem,5vw,4.2rem);margin-top:16px}
+.head p{color:var(--muted);max-width:46ch;justify-self:end}
+@media (max-width:820px){section{padding:76px 0}.head{grid-template-columns:1fr;gap:16px}.head p{justify-self:start}}
+
+/* ===== ¿Qué le molesta? ===== */
+.finder{background:var(--sky);border-radius:34px;padding:46px}
+.finder h3{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+.finder p{color:var(--muted);margin-top:8px}
+.sym{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.sym button{font:inherit;font-weight:600;font-size:.95rem;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:12px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:.5em;transition:all .25s}
+.sym button:hover{border-color:var(--blue)}
+.sym button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.match{margin-top:22px;min-height:28px;font-size:.98rem;color:var(--ink)}
+.match b{color:var(--blue-d)}
+@media (max-width:600px){.finder{padding:30px 20px;border-radius:26px}}
+
+/* ===== Tratamientos ===== */
+.tx{display:grid;grid-template-columns:360px 1fr;gap:30px;margin-top:30px}
+.tx-tabs{display:flex;flex-direction:column;gap:6px}
+.tx-tabs button{font:inherit;text-align:left;background:none;border:0;border-radius:18px;padding:18px 20px;cursor:pointer;display:flex;align-items:center;gap:14px;color:var(--muted);font-weight:600;transition:all .25s;position:relative}
+.tx-tabs button .num{font-family:"Instrument Serif";font-size:1.5rem;color:var(--blue);width:30px}
+.tx-tabs button:hover{background:#fff;color:var(--ink)}
+.tx-tabs button.on{background:#fff;color:var(--ink);box-shadow:0 18px 40px -26px rgba(8,42,62,.5)}
+.tx-tabs button.hl::after{content:"Relacionado";position:absolute;right:14px;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;background:var(--lime);color:var(--deep);padding:3px 8px;border-radius:99px}
+.tx-tabs .new{font-size:.68rem;background:var(--sky);color:var(--blue-d);padding:3px 8px;border-radius:99px;margin-left:auto;text-transform:uppercase;letter-spacing:.06em}
+.tx-panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:grid;grid-template-columns:1fr 1fr;min-height:520px}
+.tx-panel .media{position:relative;background:var(--sky);display:grid;place-items:center}
+.tx-panel .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tx-panel .media .ph{color:var(--blue);display:grid;place-items:center;gap:10px;text-align:center;font-family:"Instrument Serif";font-size:1.5rem;padding:30px}
+.tx-panel .media .ph .i{width:64px;height:64px;stroke-width:1.2}
+.tx-panel .body{padding:38px;display:flex;flex-direction:column;gap:20px}
+.tx-panel h3{font-size:clamp(2rem,3.4vw,2.9rem)}
+.tx-panel dl{display:grid;gap:16px}
+.tx-panel dt{font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-d)}
+.tx-panel dd{color:var(--muted);margin-top:4px}
+.tx-panel .btn{align-self:flex-start;margin-top:auto}
+.fade{animation:fade .5s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.disclaimer{font-size:.82rem;color:var(--muted);margin-top:16px}
+@media (max-width:980px){.tx{grid-template-columns:1fr}.tx-tabs{flex-direction:row;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}.tx-tabs button{flex:none;scroll-snap-align:start;white-space:nowrap;padding:12px 16px}.tx-tabs button.hl::after{display:none}.tx-tabs button.hl{outline:2px solid var(--lime)}.tx-panel{grid-template-columns:1fr}.tx-panel .media{aspect-ratio:4/3}.tx-panel .body{padding:26px 22px}}
+
+/* ===== Sedes ===== */
+.sedes{background:var(--deep);color:#fff}
+.sedes .head p{color:rgba(255,255,255,.7)}
+.sedes .kicker{color:#8fd3f3}
+.switch{display:inline-flex;background:rgba(255,255,255,.08);border-radius:999px;padding:6px;margin-bottom:28px}
+.switch button{font:inherit;font-weight:700;border:0;background:none;color:rgba(255,255,255,.75);padding:12px 26px;border-radius:999px;cursor:pointer;transition:all .25s}
+.switch button.on{background:#fff;color:var(--ink)}
+.sede{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px}
+.sede-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:36px;display:flex;flex-direction:column;gap:20px}
+.sede-card h3{font-size:2.8rem}
+.sede-card .row{display:flex;gap:12px;align-items:flex-start;color:rgba(255,255,255,.85)}
+.sede-card .row .i{color:var(--lime);margin-top:4px}
+.sede-card table{border-collapse:collapse;width:100%;font-size:.95rem}
+.sede-card td{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.sede-card td:last-child{text-align:right}
+.sede-card .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.sede .map{border-radius:var(--r);overflow:hidden;min-height:440px;position:relative;background:#123d55}
+.sede .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.8)}
+@media (max-width:900px){.sede{grid-template-columns:1fr}.sede .map{min-height:300px}.sede-card{padding:26px 22px}}
+
+/* ===== Equipo ===== */
+.team{display:grid;grid-template-columns:1.3fr 1fr;gap:22px}
+.team-photo{border-radius:var(--r);overflow:hidden;position:relative}
+.team-photo img{width:100%;height:100%;object-fit:cover}
+.team-photo figcaption{position:absolute;left:18px;bottom:18px;right:18px;background:rgba(255,255,255,.92);border-radius:16px;padding:14px 18px;font-size:.92rem}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.person{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.person img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.person div{padding:16px 18px}
+.person h3{font-size:1.6rem}
+.person small{color:var(--muted)}
+.talk{grid-column:1/-1;background:var(--ink);color:#fff;border-radius:var(--r);padding:28px;display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:center}
+.talk img{border-radius:16px;aspect-ratio:1;object-fit:cover;width:120px}
+.talk p{font-family:"Instrument Serif";font-size:1.45rem;line-height:1.2}
+.talk small{display:block;color:#8fd3f3;margin-top:8px;font-size:.85rem}
+@media (max-width:900px){.team{grid-template-columns:1fr}.talk{grid-template-columns:1fr}.talk img{width:100%;aspect-ratio:16/10}}
+
+/* ===== Opiniones y empresas ===== */
+.quotes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}
+.quote{border-top:2px solid var(--ink);padding-top:24px}
+.quote p{font-family:"Instrument Serif";font-size:1.75rem;line-height:1.15}
+.quote small{display:block;color:var(--muted);margin-top:14px}
+.biz{background:var(--sky);border-radius:var(--r);padding:34px;display:flex;flex-direction:column;gap:14px}
+.biz .i{width:34px;height:34px;color:var(--blue-d)}
+.biz h3{font-size:2rem}
+.biz p{color:var(--muted)}
+@media (max-width:900px){.quotes{grid-template-columns:1fr}}
+
+/* ===== Cita ===== */
+.book{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.book h2{font-size:clamp(2.6rem,5vw,4.4rem);margin:16px 0 18px}
+.book p{color:var(--muted)}
+.book .alt{display:grid;gap:12px;margin-top:28px}
+.book .alt a{display:flex;align-items:center;gap:12px;font-weight:700;text-decoration:none}
+.book .alt .i{color:var(--blue)}
+form{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:16px;box-shadow:0 40px 80px -50px rgba(8,42,62,.45)}
+label{display:grid;gap:6px;font-size:.85rem;font-weight:700}
+label.full,.full{grid-column:1/-1}
+input,select,textarea{font:inherit;font-size:1rem;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg);color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px;background:#fff}
+textarea{min-height:90px;resize:vertical}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label{display:inline-flex;align-items:center;gap:.45em;border:1px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer;font-weight:600;font-size:.92rem}
+.opts input:checked+label{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lbl{font-size:.85rem;font-weight:700;margin-bottom:8px}
+form .btn{grid-column:1/-1;padding:1.15em}
+@media (max-width:900px){.book{grid-template-columns:1fr;gap:30px}form{grid-template-columns:1fr;padding:24px 18px}}
+
+/* ===== Pie ===== */
+footer.site{border-top:1px solid var(--line);padding:50px 0 120px;font-size:.92rem;color:var(--muted)}
+footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+footer.site img{height:56px;width:auto}
+.social{display:flex;gap:10px}
+.social a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
+.credit{width:100%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);padding-top:20px}
+
+.dock{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:none;grid-template-columns:1fr 1.4fr;gap:8px;background:rgba(12,58,85,.95);backdrop-filter:blur(10px);padding:8px;border-radius:20px;box-shadow:0 18px 40px -12px rgba(0,0,0,.4)}
+.dock a{display:flex;align-items:center;justify-content:center;gap:.5em;color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:13px 8px;border-radius:14px}
+.dock a.main{background:#fff;color:var(--ink)}
+@media (max-width:920px){.dock{display:grid}}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Physio Terapia Física, inicio"><img src="img/logo.webp" alt="Physio Terapia Física" width="520" height="312"></a>
+    <nav class="nav" id="nav">
+      <a href="#tratamientos">Tratamientos</a>
+      <a href="#sedes">Sedes</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#empresas">Empresas</a>
+    </nav>
+    <a class="btn btn-blue" href="#cita"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /></svg> Solicitar cita</a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></svg></button>
+  </div>
+</header>
+
+<main id="inicio">
+<!-- ===== PORTADA ===== -->
+<div class="hero">
+  <div class="wrap">
+    <div class="rv in">
+      <span class="kicker">Fisioterapia · Grecia y San Ramón</span>
+      <h1>Fisioterapia y <em>rehabilitación</em> con un plan para usted.</h1>
+      <p class="lead">Evaluación, tratamiento y seguimiento para dolor de espalda, lesiones deportivas y recuperación después de una cirugía, con equipos como ondas de choque y descompresión vertebral.</p>
+      <div class="cta-row">
+        <a class="btn btn-blue" href="#cita"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /></svg> Solicitar cita</a>
+        <a class="btn btn-soft" href="#tratamientos">Ver tratamientos <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
+      </div>
+      <div class="sedes-pill"><span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg> Grecia</span><span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg> San Ramón</span><span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg> 2444 1920</span></div>
+    </div>
+    <figure class="hero-photo rv">
+      <img src="img/hero.webp" alt="Daniel Flores, fisioterapeuta, en una sala de tratamiento de Physio" width="720" height="973" fetchpriority="high">
+      <div class="badge"><b>BTL Rehab Summit 2026</b>Nuestro equipo compartió su experiencia en descompresión vertebral en El Salvador.</div>
+    </figure>
+  </div>
+</div>
+<div class="ticker" aria-hidden="true"><div class="track">
+  <span>Descompresión vertebral</span><span>Ondas de choque</span><span>Sistema Super Inductivo</span><span>Terapia manual</span><span>Rehabilitación postquirúrgica</span><span>Lesiones deportivas</span>
+  <span>Descompresión vertebral</span><span>Ondas de choque</span><span>Sistema Super Inductivo</span><span>Terapia manual</span><span>Rehabilitación postquirúrgica</span><span>Lesiones deportivas</span>
+</div></div>
+
+<!-- ===== TRATAMIENTOS ===== -->
+<section id="tratamientos">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="kicker">Tratamientos</span><h2>Conozca cada tratamiento <em>antes</em> de su cita.</h2></div>
+      <p>Explicamos en palabras sencillas qué es, cuándo se usa y cómo es una sesión. En la valoración su fisioterapeuta define el plan adecuado.</p>
+    </div>
+
+    <div class="finder rv">
+      <h3>¿Qué le molesta?</h3>
+      <p>Elija una opción y le mostramos los tratamientos relacionados.</p>
+      <div class="sym" id="sym">
+        <button data-tx="0,3,5"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg> Dolor de espalda o cuello</button>
+        <button data-tx="0,2"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z" /></svg> Dolor por hernia o disco</button>
+        <button data-tx="1,2,5"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /></svg> Lesión deportiva</button>
+        <button data-tx="1,2"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" /></svg> Tendinitis o dolor crónico</button>
+        <button data-tx="4,5"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /> <path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" /></svg> Después de una cirugía</button>
+        <button data-tx="3,2"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2" /> <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2" /> <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" /> <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" /></svg> Contracturas y tensión muscular</button>
+      </div>
+      <p class="match" id="match"></p>
+    </div>
+
+    <div class="tx">
+      <div class="tx-tabs" id="tabs" role="tablist"></div>
+      <div class="tx-panel" id="panel" role="tabpanel"></div>
+    </div>
+    <p class="disclaimer">La información es orientativa y no sustituye la valoración de un profesional.</p>
+  </div>
+</section>
+
+<!-- ===== SEDES ===== -->
+<section class="sedes" id="sedes">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="kicker">Sedes</span><h2>Dos sedes, <em>la misma</em> atención.</h2></div>
+      <p>Elija la sede que le quede más cerca para ver la dirección, el horario y cómo llegar.</p>
+    </div>
+    <div class="switch" id="switch" role="tablist">
+      <button class="on" data-s="grecia">Grecia</button>
+      <button data-s="sanramon">San Ramón</button>
+    </div>
+    <div class="sede" id="sede"></div>
+  </div>
+</section>
+
+<!-- ===== EQUIPO ===== -->
+<section id="equipo">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="kicker">Equipo</span><h2>Profesionales que <em>se actualizan</em>.</h2></div>
+      <p>Un equipo de fisioterapeutas que se capacita constantemente en nuevas técnicas y equipos de rehabilitación.</p>
+    </div>
+    <div class="team">
+      <figure class="team-photo rv"><img src="img/equipo.webp" alt="Equipo de Physio Terapia Física" width="1080" height="762" loading="lazy"><figcaption>El equipo de Physio Terapia Física</figcaption></figure>
+      <div class="people">
+        <div class="person rv"><img src="img/daniel-retrato.webp" alt="Dr. Lic. Daniel Flores" width="720" height="627" loading="lazy"><div><h3>Daniel Flores</h3><small>Dr. Lic. en Terapia Física</small></div></div>
+        <div class="person rv"><img src="img/eder.webp" alt="Eder Rojas, fisioterapeuta" width="800" height="938" loading="lazy"><div><h3>Eder Rojas</h3><small>Fisioterapeuta</small></div></div>
+        <div class="talk rv"><img src="img/congreso.webp" alt="Ponencia en el BTL Rehab Summit 2026" width="720" height="883" loading="lazy"><div><p>“Patología discal y dolor vertebral: criterios clínicos para la descompresión no quirúrgica.”</p><small>Ponencia en el BTL Rehab Summit 2026, El Salvador</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OPINIONES Y EMPRESAS ===== -->
+<section id="empresas" style="padding-top:0">
+  <div class="wrap quotes">
+    <div class="quote rv"><p>“Excelente servicio, todos son muy amables y se interesan genuinamente por el bienestar de los pacientes.”</p><small>Xinia B. · Google</small></div>
+    <div class="quote rv"><p>“Muy profesionales, apasionados por su profesión y principalmente, toman muy en serio la recuperación del paciente.”</p><small>Maynor A. · Facebook</small></div>
+    <div class="biz rv"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12h4" /> <path d="M10 8h4" /> <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg><h3>Atención a empresas</h3><p>Servicios de fisioterapia y rehabilitación para empresas públicas y privadas y sus colaboradores.</p><a class="btn btn-blue" href="#" data-wa="Hola, represento a una empresa y quisiera información sobre los servicios de fisioterapia para colaboradores.">Solicitar información</a></div>
+  </div>
+</section>
+
+<!-- ===== CITA ===== -->
+<section id="cita" style="padding-top:0">
+  <div class="wrap book">
+    <div class="rv">
+      <span class="kicker">Solicitar cita</span>
+      <h2>Agende su <em>valoración</em>.</h2>
+      <p>Complete el formulario y se abrirá WhatsApp con su solicitud lista. Le confirmamos el espacio disponible en la sede que elija.</p>
+      <div class="alt">
+        <a href="tel:+50624441920"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg> Grecia: 2444 1920</a>
+        <a href="tel:+50621001602"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg> San Ramón: 2100 1602</a>
+      </div>
+    </div>
+    <form id="form" class="rv" novalidate>
+      <label class="full">Nombre completo<input name="nombre" required autocomplete="name" placeholder="Ej. Andrea Solís"></label>
+      <div class="full"><div class="lbl">Sede</div><div class="opts">
+        <input type="radio" name="sede" id="s1" value="Grecia" checked><label for="s1"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg> Grecia</label>
+        <input type="radio" name="sede" id="s2" value="San Ramón"><label for="s2"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg> San Ramón</label>
+      </div></div>
+      <label class="full">Motivo de la cita<select name="motivo" id="motivo"></select></label>
+      <div class="full"><div class="lbl">Horario preferido</div><div class="opts">
+        <input type="radio" name="horario" id="h1" value="en la mañana" checked><label for="h1">Mañana</label>
+        <input type="radio" name="horario" id="h2" value="en la tarde"><label for="h2">Tarde</label>
+        <input type="radio" name="horario" id="h3" value="el sábado"><label for="h3">Sábado</label>
+      </div></div>
+      <label class="full">Cuéntenos brevemente (opcional)<textarea name="nota" placeholder="Zona de dolor, desde cuándo, si viene referido por un médico..."></textarea></label>
+      <button class="btn btn-blue" type="submit"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c.3-.6.8-.6 1.1-.1l.6 1.3c.1.3 0 .6-.2.8l-.4.4c.5 1 1.4 1.9 2.4 2.4l.4-.4c.2-.2.5-.3.8-.2l1.3.6c.5.2.5.8-.1 1.1-1.8 1-5.6-1.6-6.1-4.6"/></svg> Enviar solicitud por WhatsApp</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <img src="img/logo.webp" alt="Physio Terapia Física" width="520" height="312" loading="lazy">
+    <div class="social">
+      <a href="https://www.facebook.com/PhysioTF" target="_blank" rel="noopener" aria-label="Facebook"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/></svg></a>
+      <a href="https://www.instagram.com/physioterapiafisica/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
+    </div>
+    <div class="credit"><span>© <span id="y"></span> Physio Terapia Física · Grecia y San Ramón, Costa Rica</span><span>Diseñado por <a href="https://kevincamposcr.github.io" target="_blank" rel="noopener">Kevin Campos Vega</a></span></div>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Acciones rápidas">
+  <a href="tel:+50624441920"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg> Llamar</a>
+  <a class="main" href="#cita"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /></svg> Solicitar cita</a>
+</nav>
+
+<script>
+/* ===== Configuración =====
+   En esta propuesta las solicitudes llegan al WhatsApp de prueba de Kevin.
+   Para publicarla, cambiar por el WhatsApp de Physio (50687108855). */
+const WHATSAPP = "50670323812";
+const wa = (t) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+
+/* Tratamientos: textos editables. img vacío = se muestra un ícono. */
+const TX = [
+  {n:'Descompresión vertebral', nuevo:true, img:'img/daniel.webp', ic:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20" /> <path d="m15 19-3 3-3-3" /> <path d="m19 9 3 3-3 3" /> <path d="M2 12h20" /> <path d="m5 9-3 3 3 3" /> <path d="m9 5 3-3 3 3" /></svg>',
+   que:'Sistema que aplica una tracción suave y controlada en la columna para disminuir la presión sobre los discos y las raíces nerviosas.',
+   cuando:'Dolor lumbar o cervical relacionado con hernias, protrusiones o desgaste de los discos, según la valoración.',
+   sesion:'Usted permanece acostado y cómodo mientras el equipo trabaja de forma gradual. El fisioterapeuta ajusta los parámetros a su caso.'},
+  {n:'Ondas de choque radiales', img:'img/ondas.webp', ic:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12q2.5 2 5 0t5 0 5 0 5 0" /> <path d="M2 19q2.5 2 5 0t5 0 5 0 5 0" /> <path d="M2 5q2.5 2 5 0t5 0 5 0 5 0" /></svg>',
+   que:'Estimulación mecánica que se transmite a los tejidos para activar los procesos de reparación y disminuir el dolor.',
+   cuando:'Tendinitis, fascitis plantar, puntos de dolor muscular y lesiones que no mejoran con el tiempo.',
+   sesion:'Se aplica de forma localizada durante pocos minutos. Puede sentirse una molestia tolerable que el fisioterapeuta regula.'},
+  {n:'Sistema Super Inductivo', img:'', ic:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z" /></svg>',
+   que:'Estimulación electromagnética de alta intensidad que actúa sobre músculos y nervios sin contacto directo con la piel.',
+   cuando:'Dolor agudo o crónico, debilidad muscular y como apoyo en procesos de rehabilitación.',
+   sesion:'Se aplica sobre la ropa, sin agujas ni electrodos, mientras usted permanece sentado o acostado.'},
+  {n:'Terapia manual y masaje terapéutico', img:'', ic:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2" /> <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2" /> <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" /> <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" /></svg>',
+   que:'Técnicas manuales y masaje con fines terapéuticos, más allá de la relajación.',
+   cuando:'Contracturas, tensión cervical o lumbar y rigidez que limita el movimiento.',
+   sesion:'Puede disminuir temporalmente las molestias, dar más comodidad al moverse y complementar los ejercicios de rehabilitación.'},
+  {n:'Rehabilitación postquirúrgica', img:'img/eder.webp', ic:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /> <path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" /></svg>',
+   que:'Programa para recuperar movilidad, fuerza y funcionalidad después de una cirugía.',
+   cuando:'Cirugías de rodilla, hombro, columna, cadera y fracturas, entre otras, con la indicación de su médico.',
+   sesion:'Se combinan ejercicio terapéutico, terapia manual y equipos según la etapa de su recuperación.'},
+  {n:'Lesiones deportivas', img:'', ic:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /></svg>',
+   que:'Atención de esguinces, desgarros, falla muscular y sobrecargas en personas activas y deportistas.',
+   cuando:'Cuando una lesión le impide entrenar o el dolor aparece cada vez que retoma la actividad.',
+   sesion:'Valoración, tratamiento del dolor y un plan de ejercicios para volver a la actividad de forma segura.'}
+];
+
+const tabs = document.getElementById('tabs'), panel = document.getElementById('panel'), motivo = document.getElementById('motivo');
+TX.forEach((t, k) => {
+  const b = document.createElement('button'); b.setAttribute('role','tab');
+  b.innerHTML = `<span class="num">${String(k+1).padStart(2,'0')}</span>${t.n}${t.nuevo ? '<span class="new">Nuevo</span>' : ''}`;
+  b.onclick = () => show(k); tabs.appendChild(b);
+  motivo.add(new Option(t.n));
+});
+motivo.add(new Option('No estoy seguro, quiero una valoración'));
+function show(k){
+  const t = TX[k];
+  tabs.querySelectorAll('button').forEach((b,i) => { b.classList.toggle('on', i===k); b.setAttribute('aria-selected', i===k); });
+  panel.innerHTML = `<div class="media">${t.img ? `<img src="${t.img}" alt="${t.n}" loading="lazy">` : `<div class="ph">${t.ic}<span>${t.n}</span></div>`}</div>
+    <div class="body fade"><h3>${t.n}</h3><dl><div><dt>¿Qué es?</dt><dd>${t.que}</dd></div><div><dt>¿Cuándo se usa?</dt><dd>${t.cuando}</dd></div><div><dt>¿Cómo es la sesión?</dt><dd>${t.sesion}</dd></div></dl>
+    <a class="btn btn-blue" href="#cita" data-k="${k}"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /></svg> Solicitar cita para este tratamiento</a></div>`;
+  panel.querySelector('[data-k]').onclick = () => { motivo.value = t.n; };
+}
+show(0);
+
+// ¿Qué le molesta? → marca los tratamientos relacionados
+const match = document.getElementById('match');
+document.querySelectorAll('#sym button').forEach(b => b.onclick = () => {
+  const on = !b.classList.contains('on');
+  document.querySelectorAll('#sym button').forEach(x => x.classList.remove('on'));
+  tabs.querySelectorAll('button').forEach(x => x.classList.remove('hl'));
+  if (!on) { match.textContent = ''; return; }
+  b.classList.add('on');
+  const ids = b.dataset.tx.split(',').map(Number);
+  ids.forEach(i => tabs.children[i].classList.add('hl'));
+  match.innerHTML = 'Tratamientos relacionados: ' + ids.map(i => `<b>${TX[i].n}</b>`).join(', ') + '.';
+  show(ids[0]);
+});
+
+// Sedes
+const SEDES = {
+  grecia:{n:'Grecia', dir:'150 m este de la Gasolinera Sánchez Víquez, Grecia, Alajuela.', tel:'2444 1920', telh:'+50624441920',
+    horas:[['Lunes a viernes','7:00 a. m. – 7:00 p. m.'],['Sábado','8:00 a. m. – 12:00 m. d.'],['Domingo','Cerrado']],
+    map:'https://www.google.com/maps?q=10.0762136,-84.310778&z=17&output=embed',
+    link:'https://www.google.com/maps/place/PHYSIO+Terapia+F%C3%ADsica+Grecia/@10.0762136,-84.310778,17z'},
+  sanramon:{n:'San Ramón', dir:'150 m sur de Plaza La Sabana, San Ramón, Alajuela.', tel:'2100 1602', telh:'+50621001602',
+    horas:[['Horario','Consultar por teléfono']],
+    map:'https://www.google.com/maps?q=Plaza+La+Sabana+San+Ram%C3%B3n+Alajuela&z=16&output=embed',
+    link:'https://www.google.com/maps/search/Plaza+La+Sabana+San+Ram%C3%B3n+Alajuela'}
+};
+function sede(id){
+  const s = SEDES[id];
+  document.querySelectorAll('#switch button').forEach(b => b.classList.toggle('on', b.dataset.s === id));
+  document.getElementById('sede').innerHTML = `<div class="sede-card fade"><h3>${s.n}</h3>
+    <div class="row"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg><span>${s.dir}</span></div>
+    <div class="row"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg><a href="tel:${s.telh}">${s.tel}</a></div>
+    <table>${s.horas.map(h => `<tr><td>${h[0]}</td><td>${h[1]}</td></tr>`).join('')}</table>
+    <div class="acts"><a class="btn btn-white" href="${s.link}" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11" /></svg> Cómo llegar</a><a class="btn btn-soft" href="#cita" data-sede="${s.n}">Agendar en ${s.n}</a></div></div>
+    <div class="map"><iframe title="Mapa de la sede ${s.n}" loading="lazy" src="${s.map}"></iframe></div>`;
+  document.querySelector('[data-sede]').onclick = () => { document.querySelector(`input[name=sede][value="${s.n}"]`).checked = true; };
+}
+document.querySelectorAll('#switch button').forEach(b => b.onclick = () => sede(b.dataset.s));
+sede('grecia');
+
+// Formulario → WhatsApp
+document.getElementById('form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  if (!f.get('nombre')) { e.target.nombre.focus(); return; }
+  const msg = ['Hola, quisiera solicitar una cita en Physio Terapia Física.', `Nombre: ${f.get('nombre')}`, `Sede: ${f.get('sede')}`,
+    `Motivo: ${f.get('motivo')}`, `Prefiero ${f.get('horario')}.`, f.get('nota') && `Detalle: ${f.get('nota')}`].filter(Boolean).join('\n');
+  window.open(wa(msg), '_blank');
+});
+document.querySelectorAll('[data-wa]').forEach(a => { a.href = wa(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
+
+// Menú, encabezado y animaciones
+const nav = document.getElementById('nav'), burger = document.getElementById('burger');
+burger.onclick = () => { const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); };
+nav.querySelectorAll('a').forEach(a => a.onclick = () => nav.classList.remove('open'));
+addEventListener('scroll', () => document.getElementById('top').classList.toggle('scrolled', scrollY > 10), {passive:true});
+document.getElementById('y').textContent = new Date().getFullYear();
+const io = new IntersectionObserver((es) => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), {threshold:.12});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

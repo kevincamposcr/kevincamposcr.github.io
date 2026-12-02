@@ -128,7 +128,7 @@ input,select,textarea{font-family:"Barlow";font-size:1rem;background:var(--coal)
 input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-offset:-1px}
 textarea{min-height:84px;resize:vertical}
 .pick{display:flex;gap:8px;flex-wrap:wrap}
-.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;left:0}
 .pick label{flex-direction:row;display:inline-flex;align-items:center;gap:.5em;border:1px solid var(--line);padding:10px 14px;cursor:pointer;color:#fff;font-size:.95rem}
 .pick input:checked+label{background:#fff;color:var(--black)}
 form .btn{grid-column:1/-1;padding:1.05em}

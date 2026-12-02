@@ -24,7 +24,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:"Manrope",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.6}
+body{overflow-x:clip;font-family:"Manrope",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.6}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 .i{width:1.15em;height:1.15em;flex:none}
@@ -185,7 +185,7 @@ input,select,textarea{font:inherit;font-size:1rem;border:1px solid var(--line);b
 input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px;background:#fff}
 textarea{min-height:90px;resize:vertical}
 .opts{display:flex;gap:8px;flex-wrap:wrap}
-.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;left:0}
 .opts label{display:inline-flex;align-items:center;gap:.45em;border:1px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer;font-weight:600;font-size:.92rem}
 .opts input:checked+label{background:var(--ink);color:#fff;border-color:var(--ink)}
 .lbl{font-size:.85rem;font-weight:700;margin-bottom:8px}
@@ -443,10 +443,10 @@ const SEDES = {
     horas:[['Lunes a viernes','7:00 a. m. – 7:00 p. m.'],['Sábado','8:00 a. m. – 12:00 m. d.'],['Domingo','Cerrado']],
     map:'https://www.google.com/maps?q=10.0762136,-84.310778&z=17&output=embed',
     link:'https://www.google.com/maps/place/PHYSIO+Terapia+F%C3%ADsica+Grecia/@10.0762136,-84.310778,17z'},
-  sanramon:{n:'San Ramón', dir:'150 m sur de Plaza La Sabana, San Ramón, Alajuela.', tel:'2100 1602', telh:'+50621001602',
-    horas:[['Horario','Consultar por teléfono']],
-    map:'https://www.google.com/maps?q=Plaza+La+Sabana+San+Ram%C3%B3n+Alajuela&z=16&output=embed',
-    link:'https://www.google.com/maps/search/Plaza+La+Sabana+San+Ram%C3%B3n+Alajuela'}
+  sanramon:{n:'San Ramón', dir:'Calle 12, entre avenidas 5 y 7, contiguo a Uniformes Trimón, San Ramón, Alajuela.', tel:'2100 1602', telh:'+50621001602',
+    horas:[['Lunes a viernes','7:00 a. m. – 5:30 p. m.'],['Sábado','8:00 a. m. – 12:00 m. d.'],['Domingo','Cerrado']],
+    map:'https://www.google.com/maps?q=PHYSIO+Terapia+F%C3%ADsica+San+Ram%C3%B3n&z=17&output=embed',
+    link:'https://www.google.com/maps/search/PHYSIO+Terapia+F%C3%ADsica+San+Ram%C3%B3n'}
 };
 function sede(id){
   const s = SEDES[id];

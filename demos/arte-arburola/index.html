@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Arte Arburola · Cabañas de madera prefabricadas · Grecia, Costa Rica</title>
+<title>Propuesta de diseño · Arte Arburola · Cabañas de madera prefabricadas · Grecia, Costa Rica</title>
 <meta name="description" content="Cabañas prefabricadas de madera, kits de paneles y proyectos llave en mano. Fabricamos en Grecia e instalamos en todo Costa Rica. También casitas infantiles y trabajos en madera bajo encargo.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#13241f">
@@ -52,7 +52,7 @@ section{scroll-margin-top:84px}
 .link:hover{color:var(--ink)}
 
 /* Encabezado */
-.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s var(--ease),box-shadow .35s,color .35s;color:#fff}
+.top{position:fixed;inset:var(--dn,0px) 0 auto;z-index:50;transition:background .35s var(--ease),box-shadow .35s,color .35s;color:#fff}
 .top .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
 .top.solid{background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(10px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:780;font-size:1.08rem;letter-spacing:-.01em}
@@ -64,7 +64,7 @@ section{scroll-margin-top:84px}
 .top .btn{padding:11px 18px;font-size:.93rem}
 .menu-btn{display:none;background:none;border:1.5px solid currentColor;border-radius:999px;width:44px;height:44px;align-items:center;justify-content:center;cursor:pointer}
 @media (max-width:960px){
-  .nav{position:fixed;inset:76px 0 auto;flex-direction:column;gap:0;background:#fff;color:var(--ink);padding:8px 20px 20px;box-shadow:0 18px 30px -10px rgba(19,36,31,.25);transform:translateY(-8px);opacity:0;pointer-events:none;transition:.3s var(--ease)}
+  .nav{position:fixed;inset:calc(76px + var(--dn,0px)) 0 auto;flex-direction:column;gap:0;background:#fff;color:var(--ink);padding:8px 20px 20px;box-shadow:0 18px 30px -10px rgba(19,36,31,.25);transform:translateY(-8px);opacity:0;pointer-events:none;transition:.3s var(--ease)}
   .nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:1.05rem}
   .nav.open{opacity:1;transform:none;pointer-events:auto}
   .menu-btn{display:inline-flex}
@@ -268,9 +268,20 @@ footer .cta{margin-top:24px}
   footer{padding-bottom:110px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Aviso de propuesta (demo) */
+.demo-note{background:#121417;color:#d9dde2;font-size:13.5px;line-height:1.4;position:relative;z-index:70}
+.demo-in{max-width:1240px;margin:auto;padding:8px 20px;display:flex;gap:8px;align-items:center;justify-content:center;text-align:center}
+.demo-note b{color:#fff;font-weight:700}
+.demo-note .i{width:16px;height:16px;flex:none;opacity:.8}
+.dn-short{display:none}
+@media (max-width:680px){.dn-long{display:none}.dn-short{display:inline}}
+.demo-wa{display:flex;gap:8px;align-items:flex-start;font-size:.84rem;line-height:1.45;opacity:.9;margin:2px 0 0;grid-column:1/-1;text-align:left}
+.demo-wa .i{width:16px;height:16px;flex:none;margin-top:2px}
 </style>
 </head>
 <body>
+<div class="demo-note" role="note"><div class="demo-in"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></svg><span><b>Propuesta de diseño</b> para Arte Arburola, preparada por Kevin Campos Vega. <span class="dn-long">No es la página oficial: los datos salen de sus redes públicas y se confirman antes de publicar.</span><span class="dn-short">No es la página oficial.</span></span></div></div>
 
 <header class="top" id="top">
   <div class="wrap bar">
@@ -588,7 +599,7 @@ footer .cta{margin-top:24px}
       </div>
       <label class="check full"><input type="checkbox" name="pendiente"> Ya tenía una cotización pendiente con Arte Arburola</label>
       <button class="btn btn-teal full" type="submit"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c.3-.6.8-.6 1.1-.1l.6 1.3c.1.3 0 .6-.2.8l-.4.4c.5 1 1.4 1.9 2.4 2.4l.4-.4c.2-.2.5-.3.8-.2l1.3.6c.5.2.5.8-.1 1.1-1.8 1-5.6-1.6-6.1-4.6"/></svg> Enviar cotización por WhatsApp</button>
-      <p class="fine full">Se abre WhatsApp con su mensaje. No se envía nada hasta que usted lo confirme.</p>
+      <p class="demo-wa"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></svg><span>Demostración: este mensaje llega al número de prueba de Kevin Campos Vega. En la versión final llegará al WhatsApp de Arte Arburola (8551 3099).</span></p>
     </form>
   </div>
 </section>
@@ -625,7 +636,7 @@ footer .cta{margin-top:24px}
         <ul><li><a href="tel:+50685513099">8551 3099</a></li><li><a href="mailto:arte.arburola@gmail.com">arte.arburola@gmail.com</a></li><li><a href="https://www.facebook.com/arte.arburola" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/arte_arburola/" target="_blank" rel="noopener">Instagram</a></li><li>Grecia, Alajuela</li></ul>
       </div>
     </div>
-    <div class="credit"><span>© <span id="y">2026</span> Arte Arburola · Grecia, Costa Rica</span><span>Diseñado por <a href="https://kevincamposcr.github.io" target="_blank" rel="noopener">Kevin Campos Vega</a></span></div>
+    <div class="credit"><span>© <span id="y">2026</span> Arte Arburola · Grecia, Costa Rica</span><span>Propuesta de diseño por <a href="https://kevincamposcr.github.io" target="_blank" rel="noopener">Kevin Campos Vega</a></span></div>
   </div>
 </footer>
 
@@ -642,12 +653,14 @@ document.getElementById('y').textContent = new Date().getFullYear();
 
 // Encabezado sólido al bajar y barra móvil
 const hdr = document.getElementById('top'), dock = document.getElementById('dock');
+const dn = document.querySelector('.demo-note');
 const onScroll = () => {
   const y = scrollY;
+  document.documentElement.style.setProperty('--dn', Math.max(0, dn.getBoundingClientRect().bottom) + 'px');
   hdr.classList.toggle('solid', y > 40);
   dock.classList.toggle('show', y > innerHeight * .7);
 };
-addEventListener('scroll', onScroll, {passive:true}); onScroll();
+addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize', onScroll); onScroll();
 
 // Menú móvil
 const nav = document.getElementById('nav'), menuBtn = document.getElementById('menuBtn');

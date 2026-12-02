@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clínica Veterinaria Dra. Melissa Alfaro · Sarchí Norte</title>
+<meta name="description" content="Consulta, cirugía, vacunación, peluquería canina y felina, microchips y farmacia en Sarchí Norte, contiguo a la Cruz Roja. Dra. Melissa Alfaro L., CMV 1509.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c7a72">
+<link rel="icon" href="img/silueta.webp">
+<link rel="preload" href="fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/karla.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Young Serif";src:url(fonts/young-serif.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Karla";src:url(fonts/karla.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{
+  --teal:#1c7a72; --teal-d:#135e57; --teal-l:#5fb8ac; --ink:#1a1f1e; --ink-2:#3d4846; --muted:#5b6765;
+  --mint:#eaf5f2; --mint-2:#d6ebe5; --blush:#f8e6e2; --bg:#fff; --line:rgba(26,31,30,.12);
+  --r:28px; --ease:cubic-bezier(.16,1,.3,1); --wrap:min(1180px,100% - 40px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{font-family:"Karla",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:18px;line-height:1.6;overflow-x:clip}
+::selection{background:var(--teal);color:#fff}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+.i{width:1.15em;height:1.15em;flex:none}
+.wrap{width:var(--wrap);margin-inline:auto}
+h1,h2,h3,.serif{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(2rem,3.8vw,3rem)}
+h3{font-size:1.4rem;line-height:1.25}
+p{text-wrap:pretty}
+.lead{font-size:1.14rem;color:var(--ink-2);max-width:56ch;margin-top:16px}
+section{scroll-margin-top:96px}
+.sec{padding:clamp(72px,9vw,116px) 0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;border-radius:999px;padding:15px 24px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .25s var(--ease),transform .25s var(--ease),border-color .25s,color .25s;white-space:nowrap;line-height:1.1;font-size:1rem}
+.btn:active{transform:scale(.97)}
+.btn-teal{background:var(--teal);color:#fff}.btn-teal:hover{background:var(--teal-d)}
+.btn-ink{background:var(--ink);color:#fff}.btn-ink:hover{background:#000}
+.btn-line{border-color:var(--line);background:#fff;color:var(--ink)}.btn-line:hover{border-color:var(--teal);color:var(--teal-d)}
+.btn-white{background:#fff;color:var(--teal-d)}.btn-white:hover{background:var(--mint)}
+
+header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.top.sh{border-color:var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:84px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:40px;height:auto}
+.brand b{display:block;font-family:"Young Serif",serif;font-weight:400;font-size:1.12rem;line-height:1.1;color:var(--teal-d)}
+.brand span{font-size:.82rem;color:var(--muted)}
+.nav{display:flex;gap:26px;font-weight:600;font-size:.98rem}
+.nav a{text-decoration:none;color:var(--ink-2);padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--teal-d);border-color:var(--teal)}
+.bar .btn{padding:12px 20px}
+.menu-btn{display:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:#fff;align-items:center;justify-content:center;cursor:pointer}
+@media (max-width:980px){
+  .nav{position:absolute;top:84px;left:0;right:0;flex-direction:column;gap:0;background:#fff;padding:6px 20px 18px;border-bottom:1px solid var(--line);display:none}
+  .nav.open{display:flex}.nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:1.05rem}
+  .menu-btn{display:inline-flex}.bar .btn{display:none}
+}
+
+/* Hero */
+.hero{padding:clamp(36px,6vw,80px) 0 0}
+.hero .top-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:end}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.6rem);color:var(--ink)}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .side .lead{margin-top:0}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.status{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.95rem;margin-top:18px;color:var(--ink-2)}
+.dot{width:10px;height:10px;border-radius:50%;background:#9aa5a3}
+.status.open .dot{background:#23a35b;box-shadow:0 0 0 4px rgba(35,163,91,.16)}
+.strip{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:14px;margin-top:clamp(36px,5vw,56px)}
+.strip figure{border-radius:var(--r);overflow:hidden;position:relative;height:clamp(260px,34vw,440px);background:var(--mint)}
+.strip img{width:100%;height:100%;object-fit:cover}
+.strip figure:first-child img{object-position:50% 30%}
+.strip figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.92);border-radius:999px;padding:7px 14px;font-size:.86rem;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--mint);border-radius:999px;padding:9px 16px;font-weight:600;font-size:.94rem;color:var(--teal-d)}
+.chip .i{width:1.05em;height:1.05em}
+.stars{display:inline-flex;color:#e9a23b}.stars .i{fill:currentColor;width:1em;height:1em}
+.hero .rise{animation:rise .9s var(--ease) both}
+.hero .side.rise{animation-delay:.1s}
+.strip figure{animation:rise 1s var(--ease) both}
+.strip figure:nth-child(2){animation-delay:.1s}.strip figure:nth-child(3){animation-delay:.2s}
+@keyframes rise{from{transform:translateY(18px);opacity:.001}}
+@media (max-width:900px){.hero .top-row{grid-template-columns:1fr;align-items:start}}
+@media (max-width:640px){.strip{grid-template-columns:1fr 1fr}.strip figure:first-child{grid-column:1/-1}.strip figure{height:220px}.strip figure:first-child{height:300px}.hero .acts .btn{flex:1 1 100%}}
+
+/* Microchip */
+.chipbar{background:var(--teal);color:#fff;border-radius:var(--r);padding:clamp(26px,4vw,44px);display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
+.chipbar .ic{width:72px;height:72px;border-radius:22px;background:rgba(255,255,255,.14);display:grid;place-items:center}
+.chipbar .ic .i{width:34px;height:34px}
+.chipbar h2{font-size:clamp(1.5rem,2.6vw,2.1rem)}
+.chipbar p{color:#fff;margin-top:8px;max-width:62ch}
+@media (max-width:860px){.chipbar{grid-template-columns:1fr}.chipbar .ic{width:60px;height:60px}}
+
+/* Servicios */
+.svc-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,72px);margin-top:40px;border-top:1px solid var(--line)}
+.svc li{list-style:none;display:grid;grid-template-columns:48px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.svc .ic{width:48px;height:48px;border-radius:50%;background:var(--mint);display:grid;place-items:center;color:var(--teal-d)}
+.svc h3{font-size:1.35rem}
+.svc p{color:var(--ink-2);font-size:1rem;margin-top:4px}
+@media (max-width:760px){.svc{grid-template-columns:1fr}}
+
+/* Peluquería */
+.groom{background:var(--blush)}
+.groom .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+.groom .pics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.groom .pics img{border-radius:22px;aspect-ratio:3/4;object-fit:cover;width:100%}
+.groom .pics img:last-child{margin-top:56px}
+.days{display:flex;gap:10px;margin-top:22px}
+.day{background:#fff;border-radius:18px;padding:14px 20px;text-align:center;min-width:120px}
+.day b{display:block;font-family:"Young Serif",serif;font-weight:400;font-size:1.35rem;color:var(--teal-d)}
+.day span{font-size:.85rem;color:var(--muted)}
+.groom ul{list-style:none;margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}
+.groom li{display:flex;gap:10px;align-items:flex-start}
+.groom li .i{color:var(--teal);margin-top:.25em}
+.groom .btn{margin-top:28px}
+@media (max-width:900px){.groom .wrap{grid-template-columns:1fr}}
+@media (max-width:520px){.groom ul{grid-template-columns:1fr}}
+
+/* Equipo */
+.team{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,6vw,80px);align-items:center}
+.team .ph{position:relative}
+.team .ph img{border-radius:var(--r);width:100%;aspect-ratio:1.1/1;object-fit:cover}
+.team .ph .sil{position:absolute;right:-18px;bottom:-26px;width:110px;background:#fff;border-radius:24px;padding:16px;box-shadow:0 20px 40px -24px rgba(26,31,30,.4)}
+.team blockquote{font-family:"Young Serif",serif;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.25;color:var(--teal-d);margin-top:18px}
+.team .who{margin-top:24px;display:grid;gap:6px;color:var(--ink-2)}
+.team .who b{color:var(--ink);font-size:1.1rem}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-width:900px){.team{grid-template-columns:1fr}.team .ph .sil{right:12px}}
+
+/* Opiniones */
+.rv{background:var(--mint)}
+.rv-top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.score{display:flex;align-items:center;gap:14px}
+.score b{font-family:"Young Serif",serif;font-weight:400;font-size:3.4rem;line-height:1;color:var(--teal-d)}
+.score .stars .i{width:1.25em;height:1.25em}
+.score small{display:block;color:var(--ink-2)}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.q{background:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.q p{font-size:1.06rem}
+.q footer{margin-top:auto;font-weight:700;font-size:.95rem}
+.q footer span{display:block;font-weight:500;color:var(--muted);font-size:.85rem}
+.pets{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:40px}
+.pets img{border-radius:20px;aspect-ratio:1/1;object-fit:cover;width:100%}
+@media (max-width:900px){.quotes{grid-template-columns:1fr}}
+@media (max-width:640px){.pets{grid-template-columns:repeat(3,1fr)}.pets img:nth-child(n+4){display:none}}
+
+/* Cita */
+.book{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,80px);align-items:start}
+.hours{margin-top:26px;border-top:1px solid var(--line)}
+.hours div{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.hours div span:last-child{font-weight:700;white-space:nowrap}
+.hours div.today span{color:var(--teal-d);font-weight:800}
+.info{margin-top:22px;display:grid;gap:12px}
+.info a,.info p{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink-2)}
+.info .i{color:var(--teal);margin-top:.25em}
+.info a:hover{color:var(--teal-d)}
+form{background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:clamp(22px,4vw,36px);display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.full{grid-column:1/-1}
+.lbl{display:block;font-size:.92rem;font-weight:700;margin-bottom:8px}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;background:#fff;font-size:1rem;transition:border-color .2s,box-shadow .2s}
+input::placeholder,textarea::placeholder{color:#636e6c}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(28,122,114,.14)}
+textarea{min-height:96px;resize:vertical}
+.err{color:#b3261e;font-size:.86rem;margin-top:6px;display:none}
+.invalid .err{display:block}.invalid input{border-color:#b3261e}
+form .btn{width:100%;padding:17px}
+.fine{font-size:.85rem;color:var(--muted);text-align:center}
+.map{margin-top:clamp(48px,6vw,72px);border-radius:var(--r);overflow:hidden;height:360px;background:var(--mint)}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.map-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+@media (max-width:900px){.book{grid-template-columns:1fr}}
+@media (max-width:560px){form{grid-template-columns:1fr}}
+
+.site-foot{background:var(--ink);color:rgba(255,255,255,.78);padding:64px 0 calc(28px + env(safe-area-inset-bottom))}
+.site-foot .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px}
+.site-foot .brand b{color:#fff}.site-foot .brand span{color:rgba(255,255,255,.65)}
+.site-foot .brand img{filter:invert(1)}
+.site-foot h4{color:#fff;margin-bottom:12px;font-family:"Young Serif",serif;font-weight:400}
+.site-foot ul{list-style:none;display:grid;gap:8px}
+.site-foot a{text-decoration:none}.site-foot a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.credit{margin-top:48px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.86rem;color:rgba(255,255,255,.62)}
+.credit a{color:#fff}
+@media (max-width:820px){.site-foot .cols{grid-template-columns:1fr}}
+
+.dock{display:none}
+@media (max-width:720px){
+  .dock{display:flex;gap:8px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);padding:8px;border-radius:999px;box-shadow:0 16px 34px -14px rgba(26,31,30,.45);border:1px solid var(--line)}
+  .dock a{flex:1;padding:13px 10px;font-size:.95rem}
+  .site-foot{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#inicio"><img src="img/silueta.webp" alt="" width="311" height="356"><span><b>Dra. Melissa Alfaro</b><span>Clínica veterinaria · Sarchí Norte</span></span></a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#peluqueria">Peluquería</a>
+      <a href="#microchip">Microchip</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#cita">Horario</a>
+    </nav>
+    <a class="btn btn-teal" href="#cita"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c.3-.6.8-.6 1.1-.1l.6 1.3c.1.3 0 .6-.2.8l-.4.4c.5 1 1.4 1.9 2.4 2.4l.4-.4c.2-.2.5-.3.8-.2l1.3.6c.5.2.5.8-.1 1.1-1.8 1-5.6-1.6-6.1-4.6"/></svg> Agendar cita</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></svg></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="top-row">
+      <h1 class="rise">La veterinaria de confianza de <em>Sarchí Norte.</em></h1>
+      <div class="side rise">
+        <p class="lead">Consulta, cirugía, vacunas, peluquería y farmacia con la Dra. Melissa Alfaro y su equipo, contiguo a la Cruz Roja.</p>
+        <div class="acts">
+          <a class="btn btn-teal" href="#cita"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c.3-.6.8-.6 1.1-.1l.6 1.3c.1.3 0 .6-.2.8l-.4.4c.5 1 1.4 1.9 2.4 2.4l.4-.4c.2-.2.5-.3.8-.2l1.3.6c.5.2.5.8-.1 1.1-1.8 1-5.6-1.6-6.1-4.6"/></svg> Agendar por WhatsApp</a>
+          <a class="btn btn-line" href="tel:+50624542401"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg> 2454 2401</a>
+        </div>
+        <div class="status" id="status"><span class="dot"></span><span id="stTxt">Horario de atención</span></div>
+      </div>
+    </div>
+    <div class="strip">
+      <figure><img src="img/equipo-golden.webp" alt="Integrante del equipo de la clínica abrazando a un golden retriever" width="1000" height="1106" fetchpriority="high"></figure>
+      <figure><img src="img/consulta-frenchie.webp" alt="Bulldog francés en la mesa de consulta de la clínica" width="900" height="984"><figcaption>En consulta</figcaption></figure>
+      <figure><img src="img/gatito.webp" alt="Gatito anaranjado envuelto en una cobija" width="800" height="1066"></figure>
+    </div>
+    <div class="chips">
+      <span class="chip"><span class="stars" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg></span> 4,8 en Google · 53 opiniones</span>
+      <span class="chip"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /> <path d="m16 9-5.5 5.5L8 12" /></svg> Colegio de Médicos Veterinarios · CMV 1509</span>
+      <span class="chip"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg> 100 % la recomiendan en Facebook</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="servicios">
+  <div class="wrap">
+    <div class="svc-head">
+      <h2>Lo que hacemos por su mascota.</h2>
+      <p class="lead" style="margin-top:0">Medicina, prevención y cuidado diario en un solo lugar, con la doctora de siempre.</p>
+    </div>
+    <ul class="svc">
+      <li><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2" /> <path d="M5 2v2" /> <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" /> <path d="M8 15a6 6 0 0 0 12 0v-3" /> <circle cx="20" cy="10" r="2" /></svg></span><div><h3>Consulta médica</h3><p>Revisión, diagnóstico y tratamiento para perros y gatos.</p></div></li>
+      <li><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /> <path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" /></svg></span><div><h3>Cirugía general</h3><p>Castraciones de perros y gatos y otras cirugías.</p></div></li>
+      <li><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 2 4 4" /> <path d="m17 7 3-3" /> <path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5" /> <path d="m9 11 4 4" /> <path d="m5 19-3 3" /> <path d="m14 4 6 6" /></svg></span><div><h3>Vacunación y desparasitación</h3><p>Planes para cachorros y adultos. Las vacunas al día evitan enfermedades como el parvovirus.</p></div></li>
+      <li><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></svg></span><div><h3>Profilaxis dental</h3><p>Limpieza que elimina el sarro y la placa y previene la enfermedad periodontal.</p></div></li>
+      <li><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18h8" /> <path d="M3 22h18" /> <path d="M14 22a7 7 0 1 0 0-14h-1" /> <path d="M9 14h2" /> <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /> <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></svg></span><div><h3>Laboratorio</h3><p>Hemogramas y exámenes para un diagnóstico más preciso.</p></div></li>
+      <li><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></svg></span><div><h3>Trámites de exportación</h3><p>Le acompañamos en cada paso para que su mascota viaje segura y sin estrés.</p></div></li>
+      <li><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z" /> <path d="m8.5 8.5 7 7" /></svg></span><div><h3>Farmacia, alimentos y accesorios</h3><p>Medicamentos, desparasitantes, alimento y artículos para su mascota.</p></div></li>
+      <li><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /> <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /></svg></span><div><h3>Placas de identificación</h3><p>Grabadas a láser, con diseños personalizados y entrega inmediata.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="microchip">
+  <div class="wrap">
+    <div class="chipbar">
+      <span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v2" /> <path d="M12 2v2" /> <path d="M17 20v2" /> <path d="M17 2v2" /> <path d="M2 12h2" /> <path d="M2 17h2" /> <path d="M2 7h2" /> <path d="M20 12h2" /> <path d="M20 17h2" /> <path d="M20 7h2" /> <path d="M7 20v2" /> <path d="M7 2v2" /> <rect x="4" y="4" width="16" height="16" rx="2" /> <rect x="8" y="8" width="8" height="8" rx="1" /></svg></span>
+      <div>
+        <h2>El microchip será obligatorio desde el 25 de febrero de 2027.</h2>
+        <p>Aplica a todos los perros y gatos que entren, salgan o transiten por Costa Rica. En la clínica tenemos microchips que cumplen con la normativa.</p>
+      </div>
+      <a class="btn btn-white" href="#cita" data-svc="Microchip"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /></svg> Colocar microchip</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec groom" id="peluqueria" style="margin-top:clamp(72px,9vw,116px)">
+  <div class="wrap">
+    <div class="pics">
+      <img src="img/bano-gato.webp" alt="Gato persa blanco en una tina verde a la hora del baño" loading="lazy" width="800" height="906">
+      <img src="img/cliente-theo.webp" alt="Cliente sonriendo con su perrito con pañoleta azul" loading="lazy" width="800" height="875">
+    </div>
+    <div>
+      <h2>Peluquería canina y felina.</h2>
+      <p class="lead">Baños, cortes y atención especial para que su mascota luzca limpia, feliz y saludable. Atendemos con cita previa.</p>
+      <div class="days"><div class="day"><b>Miércoles</b><span>con cita</span></div><div class="day"><b>Sábados</b><span>con cita</span></div></div>
+      <ul>
+        <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> Baño y corte de pelo</li>
+        <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> Corte de uñas</li>
+        <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> Limpieza de oídos y ojos</li>
+        <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> Corte higiénico</li>
+      </ul>
+      <a class="btn btn-ink" href="#cita" data-svc="Peluquería"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3" /> <path d="M8.12 8.12 12 12" /> <path d="M20 4 8.12 15.88" /> <circle cx="6" cy="18" r="3" /> <path d="M14.8 14.8 20 20" /></svg> Reservar peluquería</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="equipo">
+  <div class="wrap team">
+    <div class="ph">
+      <img src="img/equipo.webp" alt="Equipo de la Clínica Veterinaria Dra. Melissa Alfaro en uniforme" loading="lazy" width="784" height="716">
+      <img class="sil" src="img/silueta.webp" alt="" width="311" height="356">
+    </div>
+    <div>
+      <h2>La doctora y su equipo.</h2>
+      <div class="who">
+        <b>Dra. Melissa Alfaro L.</b>
+        <span>Médica veterinaria · Colegio de Médicos Veterinarios, CMV 1509</span>
+      </div>
+      <p class="lead">Atención cercana y explicaciones claras en cada procedimiento, en la misma esquina de Sarchí Norte desde hace años.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec rv" id="opiniones">
+  <div class="wrap">
+    <div class="rv-top">
+      <h2>Lo que dicen sus clientes.</h2>
+      <div class="score"><b>4,8</b><div><span class="stars" aria-label="4,8 de 5 estrellas"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg></span><small>53 opiniones en Google</small></div></div>
+    </div>
+    <div class="quotes">
+      <div class="q"><p>“La doctora es súper atenta y súper clara con todos los procedimientos, se preocupa bastante por los animales y hace que se sientan chineados.”</p><footer>Katherine Esquivel Loría<span>Opinión en Google</span></footer></div>
+      <div class="q"><p>“Es un lugar muy ordenado, limpio y de excelente trato a las personas y a los animalitos. Recomendado al 100 %.”</p><footer>Ricardo Garro<span>Opinión en Google</span></footer></div>
+      <div class="q"><p>“Excelente atención con mis perritas. Recomendada.”</p><footer>Roxana Sancho<span>Opinión en Google</span></footer></div>
+    </div>
+    <div class="pets" aria-label="Pacientes de la clínica">
+      <img src="img/gato-naranja.webp" alt="Gato anaranjado junto a su comedero" loading="lazy" width="800" height="853">
+      <img src="img/sharpei.webp" alt="Shar pei sentado en la clínica" loading="lazy" width="800" height="853">
+      <img src="img/persa.webp" alt="Gato persa blanco sobre el capó de un carro" loading="lazy" width="800" height="746">
+      <img src="img/perrito.webp" alt="Perrito café acostado en una cama" loading="lazy" width="800" height="1067">
+      <img src="img/tienda-pug.webp" alt="Pug en brazos de su dueña dentro de la tienda de la clínica" loading="lazy" width="1100" height="825">
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cita">
+  <div class="wrap book">
+    <div>
+      <h2>Agende su cita.</h2>
+      <p class="lead">Complete los datos y se abre WhatsApp con el mensaje listo. También puede llamar al 2454 2401.</p>
+      <div class="hours" id="hours">
+        <div data-d="1,2,3,4,5"><span>Lunes a viernes</span><span>8:00&nbsp;a.&nbsp;m. – 5:30&nbsp;p.&nbsp;m.</span></div>
+        <div data-d="6"><span>Sábado</span><span>8:00&nbsp;a.&nbsp;m. – 4:00&nbsp;p.&nbsp;m.</span></div>
+        <div data-d="0"><span>Domingo</span><span>Cerrado</span></div>
+      </div>
+      <div class="info">
+        <p><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg> <span>Contiguo a la Cruz Roja, local esquinero, frente a Pinturas Sur. Sarchí Norte, Alajuela.</span></p>
+        <a href="tel:+50624542401"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg> 2454 2401</a>
+        <a href="#cita"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c.3-.6.8-.6 1.1-.1l.6 1.3c.1.3 0 .6-.2.8l-.4.4c.5 1 1.4 1.9 2.4 2.4l.4-.4c.2-.2.5-.3.8-.2l1.3.6c.5.2.5.8-.1 1.1-1.8 1-5.6-1.6-6.1-4.6"/></svg> WhatsApp 8514 6517</a>
+        <a href="mailto:meli-alfa@hotmail.com"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></svg> meli-alfa@hotmail.com</a>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <div class="field"><label class="lbl" for="nombre">Su nombre</label><input id="nombre" name="nombre" autocomplete="name" placeholder="Nombre y apellido"><p class="err">Escriba su nombre.</p></div>
+      <div class="field"><label class="lbl" for="mascota">Mascota</label><input id="mascota" name="mascota" placeholder="Nombre y especie, ej.: Mochi, perro"></div>
+      <div class="field"><label class="lbl" for="servicio">Servicio</label>
+        <select id="servicio" name="servicio"><option>Consulta</option><option>Vacunas y desparasitación</option><option>Castración</option><option>Peluquería</option><option>Microchip</option><option>Placa de identificación</option><option>Trámites de exportación</option><option>Limpieza dental</option><option>Otro</option></select></div>
+      <div class="field"><label class="lbl" for="dia">Día preferido</label>
+        <select id="dia" name="dia"><option>Lo antes posible</option><option>Entre semana</option><option>Miércoles</option><option>Sábado</option></select></div>
+      <div class="full"><label class="lbl" for="detalle">Detalles (opcional)</label><textarea id="detalle" name="detalle" placeholder="Edad, raza, síntomas o el diseño de la placa…"></textarea></div>
+      <button class="btn btn-teal full" type="submit"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c.3-.6.8-.6 1.1-.1l.6 1.3c.1.3 0 .6-.2.8l-.4.4c.5 1 1.4 1.9 2.4 2.4l.4-.4c.2-.2.5-.3.8-.2l1.3.6c.5.2.5.8-.1 1.1-1.8 1-5.6-1.6-6.1-4.6"/></svg> Enviar por WhatsApp</button>
+      <p class="fine full">Se abre WhatsApp con su mensaje. No se envía nada hasta que usted lo confirme.</p>
+    </form>
+  </div>
+  <div class="wrap">
+    <div class="map"><iframe title="Mapa de la clínica en Sarchí Norte" loading="lazy" src="https://www.google.com/maps?q=10.0910851,-84.3481909&z=17&output=embed"></iframe></div>
+    <div class="map-acts">
+      <a class="btn btn-teal" href="https://www.google.com/maps/search/?api=1&query=10.0910851,-84.3481909" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11" /></svg> Google Maps</a>
+      <a class="btn btn-line" href="https://waze.com/ul?ll=10.0910851,-84.3481909&navigate=yes" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /> <circle cx="7" cy="17" r="2" /> <path d="M9 17h6" /> <circle cx="17" cy="17" r="2" /></svg> Waze</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="#inicio"><img src="img/silueta.webp" alt="" width="311" height="356"><span><b>Dra. Melissa Alfaro L.</b><span>Clínica veterinaria · CMV 1509</span></span></a>
+        <p style="margin-top:16px;max-width:42ch">Clínica veterinaria enfocada en animales de compañía. Contiguo a la Cruz Roja, Sarchí Norte.</p>
+      </div>
+      <div><h4>Contacto</h4><ul><li><a href="tel:+50624542401">2454 2401</a></li><li><a href="#cita">WhatsApp 8514 6517</a></li><li><a href="mailto:meli-alfa@hotmail.com">meli-alfa@hotmail.com</a></li><li><a href="https://www.facebook.com/clinicaveterinariadra.melissaalfaro" target="_blank" rel="noopener">Facebook</a></li></ul></div>
+      <div><h4>Horario</h4><ul><li>Lunes a viernes 8:00&nbsp;a.&nbsp;m. – 5:30&nbsp;p.&nbsp;m.</li><li>Sábado 8:00&nbsp;a.&nbsp;m. – 4:00&nbsp;p.&nbsp;m.</li><li>Peluquería: miércoles y sábados</li></ul></div>
+    </div>
+    <div class="credit"><span>© <span id="y">2026</span> Clínica Veterinaria Dra. Melissa Alfaro · Sarchí, Alajuela</span><span>Diseñado por <a href="https://kevincamposcr.github.io" target="_blank" rel="noopener">Kevin Campos Vega</a></span></div>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Acciones rápidas">
+  <a class="btn btn-teal" href="#cita"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c.3-.6.8-.6 1.1-.1l.6 1.3c.1.3 0 .6-.2.8l-.4.4c.5 1 1.4 1.9 2.4 2.4l.4-.4c.2-.2.5-.3.8-.2l1.3.6c.5.2.5.8-.1 1.1-1.8 1-5.6-1.6-6.1-4.6"/></svg> Agendar</a>
+  <a class="btn btn-line" href="tel:+50624542401"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg> Llamar</a>
+</nav>
+
+<script>
+// Número de prueba para la demo; al publicar se usa el WhatsApp de la clínica (50685146517).
+const WHATSAPP = '50670323812';
+document.getElementById('y').textContent = new Date().getFullYear();
+
+const HORAS = {1:[480,1050],2:[480,1050],3:[480,1050],4:[480,1050],5:[480,1050],6:[480,960],0:null};
+const fmt = (m) => { const h = Math.floor(m/60), mm = m%60, h12 = ((h+11)%12)+1; return `${h12}:${String(mm).padStart(2,'0')}\u00a0${h<12?'a.\u00a0m.':'p.\u00a0m.'}`; };
+function estado(){
+  const now = new Date(new Date().toLocaleString('en-US',{timeZone:'America/Costa_Rica'}));
+  const d = now.getDay(), m = now.getHours()*60 + now.getMinutes(), h = HORAS[d];
+  const open = h && m >= h[0] && m < h[1];
+  let txt;
+  if (open) txt = `Abierto ahora · cierra a las ${fmt(h[1])}`;
+  else if (h && m < h[0]) txt = `Cerrado · abre hoy a las ${fmt(h[0])}`;
+  else { let k=1, n=(d+1)%7; while(!HORAS[n]){k++; n=(d+k)%7;} txt = `Cerrado · abre ${k===1?'mañana':'el lunes'} a las ${fmt(HORAS[n][0])}`; }
+  document.getElementById('status').classList.toggle('open', !!open); document.getElementById('stTxt').textContent = txt;
+  document.querySelectorAll('#hours div').forEach(r => r.classList.toggle('today', r.dataset.d.split(',').includes(String(d))));
+}
+estado(); setInterval(estado, 60000);
+
+const hdr = document.getElementById('top');
+addEventListener('scroll', () => hdr.classList.toggle('sh', scrollY > 10), {passive:true});
+const nav = document.getElementById('nav'), mb = document.getElementById('menuBtn');
+mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); mb.setAttribute('aria-expanded', false); }));
+
+document.querySelectorAll('[data-svc]').forEach(a => a.addEventListener('click', () => {
+  const s = document.getElementById('servicio'); const o = [...s.options].find(x => x.text === a.dataset.svc); if (o) s.value = o.value;
+  if (a.dataset.svc === 'Peluquería') document.getElementById('dia').value = 'Miércoles';
+}));
+
+document.getElementById('form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target), n = String(f.get('nombre')||'').trim();
+  const fld = document.getElementById('nombre').closest('.field');
+  fld.classList.toggle('invalid', !n);
+  if (!n) { document.getElementById('nombre').focus(); return; }
+  const masc = String(f.get('mascota')||'').trim();
+  const msg = [
+    `Hola, Dra. Melissa. Soy ${n}.`,
+    `Quisiera una cita de ${f.get('servicio').toLowerCase()}${masc ? ' para ' + masc : ''}.`,
+    `Día preferido: ${f.get('dia').toLowerCase()}.`,
+    String(f.get('detalle')||'').trim() ? `Detalles: ${f.get('detalle').trim()}` : ''
+  ].filter(Boolean).join('\n');
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+});
+document.getElementById('nombre').addEventListener('input', e => e.target.closest('.field').classList.remove('invalid'));
+</script>
+</body>
+</html>

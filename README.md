@@ -21,6 +21,10 @@ Sitio en línea: **https://kevincamposcr.github.io**
 | `demos/physio-grecia/` | Propuesta a medida para Physio Terapia Física (Grecia y San Ramón): tratamientos explicados, buscador por molestia, dos sedes y solicitud de cita (no aparece en el portafolio) |
 | `demos/moto-repuestos-rg/` | Propuesta a medida para Moto Repuestos RG (Grecia): catálogo por categorías sin carrito, consulta de precio y cotización por WhatsApp (no aparece en el portafolio) |
 | `demos/mi-lavanderia-grecia/` | Propuesta a medida para Mi Lavandería (Grecia): servicios, calculadora de autoservicio, paso a paso y cotización para negocios (no aparece en el portafolio) |
+| `demos/arte-arburola/` | Propuesta a medida para Arte Arburola (Grecia): catálogo de cabañas con precios de referencia, casitas infantiles, galería de obras y cotización por WhatsApp (no aparece en el portafolio) |
+| `demos/pet-ville-palmares/` | Propuesta a medida para Clínica Veterinaria Pet Ville (Palmares): servicios, exóticos, hotel, equipo, horario en vivo y cita por WhatsApp (no aparece en el portafolio) |
+| `demos/dr-maroto-naranjo/` | Propuesta a medida para Clínica Veterinaria Dr. Maroto (Naranjo): emergencias, diagnóstico, odontología, estética con antes y después, y cita por WhatsApp (no aparece en el portafolio) |
+| `demos/dra-melissa-alfaro-sarchi/` | Propuesta a medida para Clínica Veterinaria Dra. Melissa Alfaro (Sarchí): servicios, microchip, peluquería, equipo y cita por WhatsApp (no aparece en el portafolio) |
 
 > Los negocios de las demos son ficticios y se usan solo para mostrar el trabajo.
 > Las fotos son de [Pexels](https://www.pexels.com) (licencia libre) y están guardadas dentro de cada demo, en su carpeta `img/`.

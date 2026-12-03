@@ -169,13 +169,16 @@ dialog .x{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radiu
 .visit .row b{display:block}
 .visit .row span{color:var(--ink-2)}
 .visit h2{margin-bottom:26px}
-.mapbox{border-radius:var(--r);overflow:hidden;min-height:420px;background:var(--stone-2);position:relative}
-.mapbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.locpanel{border-radius:var(--r);overflow:hidden;min-height:420px;background:var(--stone-2);position:relative}
+.locpanel>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.loccard{position:absolute;left:20px;right:20px;bottom:20px;max-width:380px;background:var(--stone);border-radius:var(--r);padding:22px 24px;display:grid;gap:10px;justify-items:start}
+.loccard b{font-size:1.1rem}
+.loccard span{color:var(--ink-2)}
 .notice{display:flex;gap:14px;align-items:flex-start;background:var(--ink);color:#fff;border-radius:var(--r);padding:22px 24px;margin-top:28px}
 .notice .i{color:var(--brass);width:24px;height:24px;margin-top:2px}
 .notice b{display:block;font-weight:700}
 .notice span{color:rgba(255,255,255,.8);font-size:.95rem}
-@media (max-width:880px){.visit{grid-template-columns:1fr}.mapbox{min-height:320px}}
+@media (max-width:880px){.visit{grid-template-columns:1fr}.locpanel{min-height:380px}}
 
 /* Cotizador */
 .quote-sec{background:var(--stone-2)}
@@ -400,11 +403,17 @@ footer .cta{margin-top:24px}
       <h2>Nuestro taller en El Tejar.</h2>
       <div class="row"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg><div><b>El Tejar, Cartago</b><span>Frente al Hotel Las Cuadras, a mano derecha, calle de lastre.</span></div></div>
       <div class="row"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></svg><div><b>Lunes a viernes</b><span>7:30&nbsp;a.&nbsp;m. a 4:00&nbsp;p.&nbsp;m. Sábado y domingo cerrado.</span></div></div>
-      <div class="row"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11" /></svg><div><b><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Millwork+FPC+El+Tejar+El+Guarco" target="_blank" rel="noopener">Abrir en Google Maps</a></b><span>Para indicaciones exactas hasta el taller</span></div></div>
       <div class="row"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg><div><b>8872 8844</b><span>WhatsApp y llamadas</span></div></div>
       <div class="notice"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m14 13-4 4" /> <path d="m10 13 4 4" /></svg><div><b>Cierre de fin de año</b><span>Estaremos cerrados a partir del 20 de diciembre y regresaremos el 6 de enero. Si quiere iniciar el año con su proyecto en marcha, escríbanos antes.</span></div></div>
     </div>
-    <div class="mapbox"><iframe title="Mapa de Millwork FPC en El Tejar, Cartago" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=El+Tejar,+El+Guarco,+Cartago,+Costa+Rica&amp;z=14&amp;output=embed"></iframe></div>
+    <div class="locpanel">
+      <img src="img/p-cocina-nogal.webp" alt="Cocina en madera de nogal fabricada por Millwork FPC" loading="lazy" width="1080" height="1080">
+      <div class="loccard">
+        <b>¿Cómo llegar al taller?</b>
+        <span>Escríbanos y le enviamos la ubicación exacta y las indicaciones para llegar.</span>
+        <a class="btn btn-wood" id="wa-ubicacion" href="#cotizar" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c.3-.6.8-.6 1.1-.1l.6 1.3c.1.3 0 .6-.2.8l-.4.4c.5 1 1.4 1.9 2.4 2.4l.4-.4c.2-.2.5-.3.8-.2l1.3.6c.5.2.5.8-.1 1.1-1.8 1-5.6-1.6-6.1-4.6"/></svg> Pedir ubicación</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -510,6 +519,7 @@ footer .cta{margin-top:24px}
 const WHATSAPP = '50670323812';
 const wa = (t) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 document.getElementById('y').textContent = new Date().getFullYear();
+document.getElementById('wa-ubicacion').href = wa('Hola, vi la página de Millwork FPC. ¿Me pueden enviar la ubicación exacta del taller?');
 
 // Barra móvil al bajar
 const dock = document.getElementById('dock');

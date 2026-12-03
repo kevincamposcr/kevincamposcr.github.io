@@ -26,6 +26,8 @@ Sitio en línea: **https://kevincamposcr.github.io**
 | `demos/dr-maroto-naranjo/` | Propuesta a medida para Clínica Veterinaria Dr. Maroto (Naranjo): emergencias, diagnóstico, odontología, estética con antes y después, y cita por WhatsApp (no aparece en el portafolio) |
 | `demos/dra-melissa-alfaro-sarchi/` | Propuesta a medida para Clínica Veterinaria Dra. Melissa Alfaro (Sarchí): servicios, microchip, peluquería, equipo y cita por WhatsApp (no aparece en el portafolio) |
 | `demos/millwork-fpc-el-tejar/` | Propuesta a medida para Millwork FPC (El Tejar, Cartago): muebles a la medida, proyectos reales, materiales, horario y cotización por WhatsApp (no aparece en el portafolio) |
+| `demos/muebleria-richard-guapiles/` | Propuesta a medida para Mueblería Richard (Guápiles, Limón): cocinas, baños, puertas, oficinas, galería con visor y cotización por WhatsApp (no aparece en el portafolio) |
+| `demos/muebleria-hermanos-barboza-san-rafael/` | Propuesta a medida para Mueblería Hermanos Barboza (San Rafael de Heredia): muebles en madera y metal, galería con filtros, proceso y cotización por WhatsApp (no aparece en el portafolio) |
 
 > Los negocios de las demos son ficticios y se usan solo para mostrar el trabajo.
 > Las fotos son de [Pexels](https://www.pexels.com) (licencia libre) y están guardadas dentro de cada demo, en su carpeta `img/`.

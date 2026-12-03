@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mueblería Hermanos Barboza | Muebles personalizados en Heredia</title>
+<meta name="description" content="Mueblería Hermanos Barboza en San Rafael de Heredia: muebles personalizados en madera y metal, cocinas, camas, libreros, mesas y proyectos a la medida. Cotice por WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a1a10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232a1a10'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Georgia,serif' text-anchor='middle' fill='%23d9a35c'%3EHB%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Young Serif";src:url(fonts/young-serif.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Figtree";src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{
+  --paper:#f3e9d6; --paper-2:#ebdec5; --cream:#faf4e8; --teak:#2a1a10; --walnut:#4a2e1c; --muted:#6e5a47;
+  --clay:#a64a22; --clay-d:#85381a; --gold:#d9a35c; --line:rgba(42,26,16,.18);
+  --r:14px; --ease:cubic-bezier(.16,1,.3,1); --wrap:min(1220px,100% - 40px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{font-family:"Figtree",system-ui,sans-serif;font-size:17px;line-height:1.62;color:var(--teak);background:var(--paper);overflow-x:clip}
+::selection{background:var(--clay);color:#fff}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2.5px solid var(--clay);outline-offset:3px;border-radius:4px}
+.i{width:1.15em;height:1.15em;flex:none}
+.wrap{width:var(--wrap);margin-inline:auto}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(2.55rem,6.4vw,5rem)}
+h2{font-size:clamp(2rem,4.2vw,3.3rem)}
+h3{font-size:1.35rem;line-height:1.2}
+.lead{font-size:1.1rem;color:var(--walnut);max-width:56ch}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--clay-d);margin-bottom:16px}
+section{scroll-margin-top:80px}
+.sec{padding:clamp(70px,9vw,120px) 0}
+.sec-head{max-width:720px;margin-bottom:44px}
+.sec-head p{margin-top:16px;color:var(--walnut)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;border-radius:999px;padding:16px 28px;font-weight:700;font-size:.97rem;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .25s var(--ease),color .25s,border-color .25s,transform .25s var(--ease);white-space:nowrap;line-height:1.1}
+.btn:active{transform:scale(.98)}
+.btn-clay{background:var(--clay);color:#fff}.btn-clay:hover{background:var(--clay-d)}
+.btn-teak{background:var(--teak);color:#fff}.btn-teak:hover{background:var(--walnut)}
+.btn-line{border-color:var(--teak);background:transparent}.btn-line:hover{background:var(--teak);color:var(--paper)}
+.btn-cream{background:var(--cream);color:var(--teak)}.btn-cream:hover{background:#fff}
+.btn-ghost{border-color:rgba(250,244,232,.55);color:var(--cream)}.btn-ghost:hover{background:rgba(250,244,232,.12);border-color:var(--cream)}
+
+/* Encabezado */
+.top{position:sticky;top:0;z-index:50;background:rgba(243,233,214,.95);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:74px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;line-height:1.1}
+.mark{width:46px;height:46px;border-radius:50%;background:var(--teak);color:var(--gold);display:grid;place-items:center;font-family:"Young Serif",serif;font-size:1.25rem;flex:none}
+.brand b{display:block;font-family:"Young Serif",serif;font-weight:400;font-size:1.12rem}
+.brand small{display:block;font-size:.74rem;font-weight:600;color:var(--muted);margin-top:3px}
+.nav{display:flex;gap:26px;font-weight:600;font-size:.95rem}
+.nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover{border-color:var(--clay)}
+.top .btn{padding:12px 20px;font-size:.88rem}
+.menu-btn{display:none;background:none;border:2px solid var(--teak);border-radius:50%;width:46px;height:46px;align-items:center;justify-content:center;cursor:pointer}
+@media (max-width:960px){
+  .nav{position:absolute;inset:74px 0 auto;flex-direction:column;gap:0;background:var(--paper);padding:6px 20px 18px;box-shadow:0 18px 30px -12px rgba(42,26,16,.35);transform:translateY(-8px);opacity:0;pointer-events:none;transition:.3s var(--ease)}
+  .nav a{padding:15px 0;border-bottom:1px solid var(--line);font-size:1.05rem}
+  .nav.open{opacity:1;transform:none;pointer-events:auto}
+  .menu-btn{display:inline-flex}
+  .top .bar>.btn{display:none}
+}
+
+/* Portada */
+.hero{padding:clamp(36px,5vw,72px) 0 clamp(60px,8vw,110px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1 em{font-style:normal;color:var(--clay)}
+.hero .sub{font-size:clamp(1.05rem,1.5vw,1.2rem);color:var(--walnut);max-width:46ch;margin-top:24px}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.hero .rise{animation:rise .9s var(--ease) both}
+.hero .rise:nth-child(2){animation-delay:.07s}.hero .rise:nth-child(3){animation-delay:.14s}
+@keyframes rise{from{transform:translateY(16px);opacity:.001}to{transform:none;opacity:1}}
+.mats-line{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:36px;font-weight:600;font-size:.95rem;color:var(--walnut)}
+.mats-line span{display:inline-flex;gap:8px;align-items:center}
+.mats-line .i{color:var(--clay)}
+.frame{position:relative}
+.frame .big{border-radius:var(--r);overflow:hidden;aspect-ratio:4/4.5;box-shadow:0 40px 70px -46px rgba(42,26,16,.7)}
+.frame .big img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.frame .small{position:absolute;left:-6%;bottom:-8%;width:44%;border-radius:var(--r);overflow:hidden;border:6px solid var(--paper);aspect-ratio:1/1;box-shadow:0 24px 40px -26px rgba(42,26,16,.65)}
+.frame .small img{width:100%;height:100%;object-fit:cover}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.frame{margin-bottom:6%}.frame .big{aspect-ratio:4/3.4}.frame .small{left:4%;width:38%}}
+@media (max-width:620px){.acts .btn{flex:1 1 100%}}
+
+/* Qué hacemos */
+.do{background:var(--cream)}
+.do-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.do-card{border-radius:var(--r);overflow:hidden;background:var(--paper);display:flex;flex-direction:column;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.do-card:hover{transform:translateY(-4px);box-shadow:0 26px 40px -28px rgba(42,26,16,.55)}
+.do-card .ph{aspect-ratio:4/3.2;overflow:hidden}
+.do-card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.do-card:hover .ph img{transform:scale(1.05)}
+.do-card .bd{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
+.do-card p{margin-top:8px;color:var(--walnut);font-size:.97rem}
+.do-card a{margin-top:auto;padding-top:18px;font-weight:700;text-decoration:none;display:inline-flex;gap:8px;align-items:center;color:var(--clay-d)}
+.do-card a:hover{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:1000px){.do-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.do-grid{grid-template-columns:1fr}}
+
+/* Personalización */
+.pers{background:var(--teak);color:var(--cream)}
+.pers .tag{color:var(--gold)}
+.pers-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,90px);align-items:center}
+.pers h2 em{font-style:normal;color:var(--gold)}
+.pers .lead{color:rgba(250,244,232,.82);margin-top:22px}
+.pers .acts{margin-top:32px}
+.pers-ph{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pers-ph figure{border-radius:var(--r);overflow:hidden;aspect-ratio:3/4}
+.pers-ph figure:nth-child(2){margin-top:44px}
+.pers-ph img{width:100%;height:100%;object-fit:cover}
+.pers-pts{list-style:none;margin-top:30px;display:grid;gap:14px}
+.pers-pts li{display:flex;gap:14px;align-items:flex-start}
+.pers-pts .i{width:24px;height:24px;color:var(--gold);margin-top:2px}
+.pers-pts b{display:block}
+.pers-pts span{color:rgba(250,244,232,.74);font-size:.96rem}
+@media (max-width:900px){.pers-grid{grid-template-columns:1fr}.pers-ph figure:nth-child(2){margin-top:30px}}
+
+/* Renovación */
+.reno-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(30px,6vw,88px);align-items:center}
+.reno-ph{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3.1}
+.reno-ph img{width:100%;height:100%;object-fit:cover}
+.reno-list{list-style:none;margin-top:26px;display:grid;gap:0;border-top:1px solid var(--line)}
+.reno-list li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.reno-list .i{width:24px;height:24px;color:var(--clay);margin-top:2px}
+.reno-list b{display:block}
+.reno-list span{color:var(--walnut);font-size:.96rem}
+.pend{display:inline-block;margin-top:22px;font-size:.8rem;font-weight:700;color:var(--muted);border:1.5px dashed var(--line);border-radius:999px;padding:5px 13px}
+@media (max-width:900px){.reno-grid{grid-template-columns:1fr}.reno-ph{order:-1}}
+
+/* Galería */
+.gal{background:var(--cream)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.chips button{border:2px solid var(--line);background:transparent;border-radius:999px;padding:9px 18px;font-weight:700;font-size:.92rem;cursor:pointer;transition:.2s}
+.chips button:hover{border-color:var(--teak)}
+.chips button[aria-pressed="true"]{background:var(--teak);border-color:var(--teak);color:var(--cream)}
+.cols{columns:3 280px;column-gap:14px}
+.cols button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:var(--paper-2);border-radius:var(--r);overflow:hidden;cursor:zoom-in;break-inside:avoid;position:relative}
+.cols button[hidden]{display:none}
+.cols img{width:100%;height:auto;transition:transform .9s var(--ease)}
+.cols button:hover img{transform:scale(1.03)}
+.cols span{position:absolute;left:10px;bottom:10px;background:rgba(42,26,16,.82);color:#fff;padding:5px 12px;border-radius:999px;font-size:.8rem;font-weight:600}
+dialog{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);max-height:92vh;margin:auto}
+dialog::backdrop{background:rgba(20,12,7,.93)}
+dialog img{max-height:80vh;width:auto;margin:auto;border-radius:10px}
+dialog p{color:#fff;text-align:center;margin-top:12px;font-size:.95rem}
+dialog .x,dialog .nv{position:fixed;width:48px;height:48px;border-radius:50%;border:0;background:var(--cream);color:var(--teak);display:grid;place-items:center;cursor:pointer}
+dialog .x{top:16px;right:16px}
+dialog .nv{top:50%;margin-top:-24px}.nv.p{left:14px}.nv.n{right:14px}
+.social{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px;align-items:center}
+.social p{color:var(--walnut)}
+
+/* Proceso */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;counter-reset:s}
+.step{background:var(--cream);border-radius:var(--r);padding:28px 24px 26px;position:relative}
+.step::before{counter-increment:s;content:counter(s);font-family:"Young Serif",serif;font-size:3.4rem;line-height:1;color:var(--clay);display:block;margin-bottom:14px}
+.step p{margin-top:8px;color:var(--walnut);font-size:.97rem}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}}
+
+/* Cotización */
+.quote-sec{background:var(--walnut);color:var(--cream)}
+.quote-sec .tag{color:var(--gold)}
+.quote{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:start}
+.quote .side p{margin-top:18px;color:rgba(250,244,232,.82)}
+.contact{list-style:none;margin-top:30px;border-top:1px solid rgba(250,244,232,.2)}
+.contact li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid rgba(250,244,232,.2);align-items:flex-start}
+.contact .i{width:22px;height:22px;color:var(--gold);margin-top:3px}
+.contact b{display:block}
+.contact span,.contact a{color:rgba(250,244,232,.78)}
+form{background:var(--cream);color:var(--teak);border-radius:var(--r);padding:clamp(22px,4vw,38px);display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.full{grid-column:1/-1}
+label.l,.lbl{display:block;font-size:.86rem;font-weight:700;margin-bottom:7px}
+label.l small{font-weight:500;color:var(--muted)}
+input,select,textarea{width:100%;border:2px solid var(--line);border-radius:10px;padding:13px 14px;background:#fff;transition:border-color .2s,box-shadow .2s;font-size:1rem}
+input::placeholder,textarea::placeholder{color:#7d6a58}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--clay);box-shadow:0 0 0 4px rgba(180,83,42,.18)}
+textarea{min-height:104px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.opts label{border:2px solid var(--line);border-radius:999px;padding:9px 16px;font-size:.92rem;font-weight:600;cursor:pointer;transition:.2s;background:#fff}
+.opts input:checked+label{background:var(--teak);border-color:var(--teak);color:var(--cream)}
+.opts input:focus-visible+label{outline:2.5px solid var(--clay);outline-offset:2px}
+.err{color:#b3261e;font-size:.85rem;margin-top:6px;display:none}
+.invalid .err{display:block}
+.invalid input,.invalid select{border-color:#b3261e}
+form .btn{width:100%;padding:18px}
+.demo-wa{display:flex;gap:8px;align-items:flex-start;font-size:.84rem;line-height:1.45;color:var(--muted);grid-column:1/-1}
+.demo-wa .i{width:16px;height:16px;margin-top:2px}
+@media (max-width:880px){.quote{grid-template-columns:1fr}}
+@media (max-width:560px){form{grid-template-columns:1fr}}
+
+/* Pie */
+footer{background:var(--teak);color:rgba(250,244,232,.78);padding:70px 0 calc(32px + env(safe-area-inset-bottom))}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+footer .brand{color:var(--cream)}footer .brand small{color:rgba(250,244,232,.6)}
+footer .mark{background:var(--gold);color:var(--teak)}
+footer h4{color:var(--cream);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:9px}
+footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+footer .cta{margin-top:24px}
+.credit{margin-top:54px;padding-top:22px;border-top:1px solid rgba(250,244,232,.16);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.86rem;color:rgba(250,244,232,.62)}
+.credit a{color:var(--cream)}
+@media (max-width:820px){.foot{grid-template-columns:1fr}}
+
+.dock{display:none}
+@media (max-width:720px){
+  .dock{display:flex;gap:10px;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;background:rgba(42,26,16,.96);backdrop-filter:blur(10px);padding:8px;border-radius:999px;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .45s var(--ease)}
+  .dock.show{transform:none}
+  .dock a{flex:1;padding:14px 12px;font-size:.92rem}
+  footer{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.demo-note{background:#160d07;color:#e2d8c8;font-size:13.5px;line-height:1.4;position:relative;z-index:70}
+.demo-in{max-width:1220px;margin:auto;padding:8px 20px;display:flex;gap:8px;align-items:center;justify-content:center;text-align:center}
+.demo-note b{color:#fff}
+.demo-note .i{width:16px;height:16px;opacity:.8}
+.dn-short{display:none}
+@media (max-width:680px){.dn-long{display:none}.dn-short{display:inline}}
+</style>
+</head>
+<body>
+<div class="demo-note" role="note"><div class="demo-in"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></svg><span><b>Propuesta de diseño</b> para Mueblería Hermanos Barboza, preparada por Kevin Campos Vega. <span class="dn-long">No es la página oficial: los datos salen de sus redes públicas y se confirman antes de publicar.</span><span class="dn-short">No es la página oficial.</span></span></div></div>
+
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#inicio"><span class="mark" aria-hidden="true">HB</span><span><b>Hermanos Barboza</b><small>Mueblería · San Rafael de Heredia</small></span></a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#que-hacemos">Qué hacemos</a>
+      <a href="#a-su-medida">A su medida</a>
+      <a href="#galeria">Galería</a>
+      <a href="#proceso">Cómo trabajamos</a>
+      <a href="#cotizar">Contacto</a>
+    </nav>
+    <a class="btn btn-clay" href="#cotizar"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c.3-.6.8-.6 1.1-.1l.6 1.3c.1.3 0 .6-.2.8l-.4.4c.5 1 1.4 1.9 2.4 2.4l.4-.4c.2-.2.5-.3.8-.2l1.3.6c.5.2.5.8-.1 1.1-1.8 1-5.6-1.6-6.1-4.6"/></svg> Cotizar</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></svg></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 class="rise">Tu espacio merece <em>muebles únicos.</em></h1>
+      <p class="sub rise">Fabricamos muebles personalizados en madera y metal: camas, mesas, libreros, cocinas y todo lo que imaginés para tu casa.</p>
+      <div class="acts rise">
+        <a class="btn btn-clay" id="wa-hero" href="#cotizar" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c.3-.6.8-.6 1.1-.1l.6 1.3c.1.3 0 .6-.2.8l-.4.4c.5 1 1.4 1.9 2.4 2.4l.4-.4c.2-.2.5-.3.8-.2l1.3.6c.5.2.5.8-.1 1.1-1.8 1-5.6-1.6-6.1-4.6"/></svg> Cotizar por WhatsApp</a>
+        <a class="btn btn-line" href="#galeria">Ver trabajos <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
+      </div>
+      <div class="mats-line">
+        <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z" /> <path d="M7 16v6" /> <path d="M13 19v3" /> <path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5" /></svg> Madera</span>
+        <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9" /> <path d="m18 15 4-4" /> <path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5" /></svg> Metal</span>
+        <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" /> <path d="m14.5 12.5 2-2" /> <path d="m11.5 9.5 2-2" /> <path d="m8.5 6.5 2-2" /> <path d="m17.5 15.5 2-2" /></svg> Hecho a su medida</span>
+      </div>
+    </div>
+    <div class="frame">
+      <div class="big"><img src="img/hero-mesa-borde-vivo.webp" alt="Mesa de centro de madera con borde natural sobre base metálica, en una sala con piso de madera" width="1900" height="1425" fetchpriority="high"></div>
+      <div class="small"><img src="img/escritorio-borde-vivo.webp" alt="Escritorio de madera de teca con borde natural" width="1400" height="1050"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec do" id="que-hacemos">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Muebles en madera y metal, hechos con calma.</h2>
+      <p>Estas son algunas de las cosas que fabricamos. Si lo que imaginás no está acá, también lo conversamos.</p>
+    </div>
+    <div class="do-grid">
+      <article class="do-card"><div class="ph"><img src="img/cama-teca-cabecera.webp" alt="Cama de madera con cabecera de tablas en tonos naturales" loading="lazy" width="1400" height="1050"></div><div class="bd"><h3>Camas y dormitorio</h3><p>Camas de madera con cabecera, estructura y detalles según el cuarto.</p><a href="#cotizar" data-wa="Cama o mueble de dormitorio">Cotizar <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></div></article>
+      <article class="do-card"><div class="ph"><img src="img/cocina-gris-azul.webp" alt="Cocina con gabinetes gris azulado y barra de madera" loading="lazy" width="1500" height="1125"></div><div class="bd"><h3>Cocinas y barras</h3><p>Gabinetes, islas y barras combinando madera con otros acabados.</p><a href="#cotizar" data-wa="Cocina o barra">Cotizar <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></div></article>
+      <article class="do-card"><div class="ph"><img src="img/escritorio-teca.webp" alt="Escritorio de madera con gavetero y patas delgadas" loading="lazy" width="1400" height="1050"></div><div class="bd"><h3>Mesas y escritorios</h3><p>Mesas, escritorios y piezas con el borde natural de la madera.</p><a href="#cotizar" data-wa="Mesa o escritorio">Cotizar <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></div></article>
+      <article class="do-card"><div class="ph"><img src="img/librero-madera-clara.webp" alt="Librero de madera de pared completa con repisas de distintos tamaños" loading="lazy" width="1100" height="825"></div><div class="bd"><h3>Libreros y estantes</h3><p>Libreros a la medida de la pared, abiertos o con fondo de color.</p><a href="#cotizar" data-wa="Librero o estante">Cotizar <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></div></article>
+      <article class="do-card"><div class="ph"><img src="img/mueble-tv-sala.webp" alt="Mueble de sala para televisión con repisas y listones de madera" loading="lazy" width="1400" height="1050"></div><div class="bd"><h3>Muebles de sala</h3><p>Centros de entretenimiento, vitrinas y muebles para ordenar la sala.</p><a href="#cotizar" data-wa="Mueble de sala">Cotizar <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></div></article>
+      <article class="do-card"><div class="ph"><img src="img/terraza-teca-baranda.webp" alt="Terraza de madera con baranda de tablones" loading="lazy" width="1400" height="1050"></div><div class="bd"><h3>Terrazas y exteriores</h3><p>Pisos, barandas y barras de madera para terrazas y áreas abiertas.</p><a href="#cotizar" data-wa="Terraza o exterior">Cotizar <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec pers" id="a-su-medida">
+  <div class="wrap pers-grid">
+    <div>
+      <h2>Lo imaginás, lo conversamos y <em>lo hacemos posible.</em></h2>
+      <p class="lead">Cada mueble nace de una conversación: cómo vivís, cuánto espacio tenés y qué te gusta. A partir de ahí lo diseñamos y lo fabricamos.</p>
+      <ul class="pers-pts">
+        <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg><div><b>Contanos tu idea</b><span>Con una foto, un dibujo o simples medidas es suficiente para empezar.</span></div></li>
+        <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" /> <path d="m14.5 12.5 2-2" /> <path d="m11.5 9.5 2-2" /> <path d="m8.5 6.5 2-2" /> <path d="m17.5 15.5 2-2" /></svg><div><b>Hecho para tu espacio</b><span>Medidas, madera y acabado se definen contigo.</span></div></li>
+        <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z" /> <path d="M7 16v6" /> <path d="M13 19v3" /> <path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5" /></svg><div><b>Madera y metal</b><span>Combinamos materiales para que la pieza sea resistente y bonita.</span></div></li>
+      </ul>
+      <div class="acts"><a class="btn btn-clay" id="wa-pers" href="#cotizar" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c.3-.6.8-.6 1.1-.1l.6 1.3c.1.3 0 .6-.2.8l-.4.4c.5 1 1.4 1.9 2.4 2.4l.4-.4c.2-.2.5-.3.8-.2l1.3.6c.5.2.5.8-.1 1.1-1.8 1-5.6-1.6-6.1-4.6"/></svg> Hablemos de tu mueble</a></div>
+    </div>
+    <div class="pers-ph">
+      <figure><img src="img/cama-borde-vivo.webp" alt="Cama de madera con cabecera de borde natural y repisa lateral" loading="lazy" width="1400" height="1050" style="object-position:30% 50%"></figure>
+      <figure><img src="img/librero-oscuro.webp" alt="Librero alto de madera oscura con espacios de distintos tamaños" loading="lazy" width="825" height="1100"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="renovacion">
+  <div class="wrap reno-grid">
+    <div>
+      <h2>Dale una segunda vida a tus muebles.</h2>
+      <p class="lead" style="margin-top:18px">Si ya tenés un mueble que querés conservar, se puede evaluar su renovación o cambiar el acabado.</p>
+      <ul class="reno-list">
+        <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.622 17.897-10.68-2.913" /> <path d="M18.376 2.622a1 1 0 1 1 3.002 3.002L17.36 9.643a.5.5 0 0 0 0 .707l.944.944a2.41 2.41 0 0 1 0 3.408l-.944.944a.5.5 0 0 1-.707 0L8.354 7.348a.5.5 0 0 1 0-.707l.944-.944a2.41 2.41 0 0 1 3.408 0l.944.944a.5.5 0 0 0 .707 0z" /> <path d="M9 8c-1.804 2.71-3.97 3.46-6.583 3.948a.507.507 0 0 0-.302.819l7.32 8.883a1 1 0 0 0 1.185.204C12.735 20.405 16 16.792 16 15" /></svg><div><b>Renovación de acabados</b><span>Cambiar el color o el barniz de piezas existentes.</span></div></li>
+        <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3" /> <path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /> <path d="M5 18v2" /> <path d="M19 18v2" /></svg><div><b>Tapicería</b><span>Asientos, bancas y respaldos tapizados.</span></div></li>
+        <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></svg><div><b>Reparación</b><span>Arreglo de piezas que ya no funcionan como antes.</span></div></li>
+      </ul>
+      <span class="pend">Servicios por confirmar con el negocio</span>
+    </div>
+    <div class="reno-ph"><img src="img/mesa-comedor-banca.webp" alt="Mesa de madera con bancas y respaldo tapizado en una sala" loading="lazy" width="1400" height="1050"></div>
+  </div>
+</section>
+
+<section class="sec gal" id="galeria">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Trabajos que hemos hecho.</h2>
+      <p>Fotos reales de trabajos de Hermanos Barboza. Filtrá por tipo de mueble y tocá una foto para verla grande.</p>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por tipo">
+      <button type="button" data-f="todo" aria-pressed="true">Todo</button>
+      <button type="button" data-f="cocinas" aria-pressed="false">Cocinas</button>
+      <button type="button" data-f="camas" aria-pressed="false">Camas</button>
+      <button type="button" data-f="mesas" aria-pressed="false">Mesas y escritorios</button>
+      <button type="button" data-f="libreros" aria-pressed="false">Libreros y muebles</button>
+      <button type="button" data-f="exterior" aria-pressed="false">Exteriores</button>
+    </div>
+    <div class="cols" id="cols">
+      <button type="button" data-c="mesas" data-cap="Mesa de centro con borde natural"><img src="img/hero-mesa-borde-vivo.webp" alt="Mesa de centro de madera con borde natural en una sala" loading="lazy" width="1900" height="1425"><span>Mesa de centro</span></button>
+      <button type="button" data-c="cocinas" data-cap="Cocina con gabinetes gris azulado y barra de madera"><img src="img/cocina-gris-azul.webp" alt="Cocina con gabinetes gris azulado y barra de madera" loading="lazy" width="1500" height="1125"><span>Cocina</span></button>
+      <button type="button" data-c="libreros" data-cap="Librero alto de madera oscura"><img src="img/librero-oscuro.webp" alt="Librero alto de madera oscura" loading="lazy" width="825" height="1100"><span>Librero</span></button>
+      <button type="button" data-c="camas" data-cap="Cama de madera con cabecera de borde natural"><img src="img/cama-borde-vivo.webp" alt="Cama de madera con cabecera de borde natural" loading="lazy" width="1400" height="1050"><span>Cama</span></button>
+      <button type="button" data-c="exterior" data-cap="Barra exterior con tope de madera y base de piedra"><img src="img/barra-exterior-piedra.webp" alt="Barra exterior con tope de madera, base de piedra y banquetas" loading="lazy" width="1500" height="1125"><span>Barra exterior</span></button>
+      <button type="button" data-c="mesas" data-cap="Escritorio con borde natural"><img src="img/escritorio-borde-vivo.webp" alt="Escritorio de teca con borde natural" loading="lazy" width="1400" height="1050"><span>Escritorio</span></button>
+      <button type="button" data-c="cocinas" data-cap="Cocina clara con vigas a la vista y isla"><img src="img/cocina-vigas.webp" alt="Cocina con isla y banquetas bajo un techo con vigas de madera" loading="lazy" width="1500" height="1125"><span>Cocina con isla</span></button>
+      <button type="button" data-c="libreros" data-cap="Vitrina para vinos en madera"><img src="img/vitrina-vinos.webp" alt="Vitrina alta de madera con vidrio para botellas" loading="lazy" width="825" height="1100"><span>Vitrina</span></button>
+      <button type="button" data-c="camas" data-cap="Cama de teca vista de lado"><img src="img/cama-teca-base.webp" alt="Cama de madera de teca con listones" loading="lazy" width="1400" height="1050"><span>Cama de teca</span></button>
+      <button type="button" data-c="libreros" data-cap="Librero de pared completa en madera clara"><img src="img/librero-madera-clara.webp" alt="Librero de pared completa en madera clara" loading="lazy" width="1100" height="825"><span>Librero de pared</span></button>
+      <button type="button" data-c="cocinas" data-cap="Cocina color crema con isla"><img src="img/cocina-crema-isla.webp" alt="Cocina color crema con isla y encimera blanca" loading="lazy" width="1400" height="1050"><span>Cocina crema</span></button>
+      <button type="button" data-c="exterior" data-cap="Mueble de lavatorio exterior en teca"><img src="img/lavatorio-exterior-teca.webp" alt="Mueble de madera con fregadero y encimera gris en un área exterior" loading="lazy" width="1400" height="1050"><span>Área exterior</span></button>
+      <button type="button" data-c="libreros" data-cap="Librero oscuro con espacios abiertos"><img src="img/librero-oscuro-2.webp" alt="Librero oscuro con espacios abiertos de varios tamaños" loading="lazy" width="825" height="1100"><span>Librero</span></button>
+      <button type="button" data-c="camas" data-cap="Cama con gavetas"><img src="img/cama-con-gavetas.webp" alt="Cama oscura con gavetas en la base" loading="lazy" width="1400" height="1050"><span>Cama con gavetas</span></button>
+      <button type="button" data-c="libreros" data-cap="Mueble de sala para televisión"><img src="img/mueble-tv-sala.webp" alt="Mueble de sala con repisas y listones para televisión" loading="lazy" width="1400" height="1050"><span>Mueble de sala</span></button>
+      <button type="button" data-c="cocinas" data-cap="Cocina con gabinetes de madera clara"><img src="img/cocina-madera-clara.webp" alt="Cocina con gabinetes de madera clara y encimera negra" loading="lazy" width="1400" height="1050"><span>Cocina</span></button>
+      <button type="button" data-c="exterior" data-cap="Terraza de madera con baranda"><img src="img/terraza-teca-baranda.webp" alt="Terraza de madera con baranda de tablones" loading="lazy" width="1400" height="1050"><span>Terraza</span></button>
+      <button type="button" data-c="camas" data-cap="Cama de teca con colchón"><img src="img/cama-teca-colchon.webp" alt="Cama de teca con colchón y cabecera de madera" loading="lazy" width="1400" height="1050"><span>Cama</span></button>
+      <button type="button" data-c="exterior" data-cap="Barra exterior en teca"><img src="img/barra-exterior-teca.webp" alt="Barra y cocina exterior con tope de teca" loading="lazy" width="1400" height="1050"><span>Cocina exterior</span></button>
+      <button type="button" data-c="libreros" data-cap="Marco de puerta en madera"><img src="img/marco-puerta-madera.webp" alt="Marco de puerta de madera oscura que da a un comedor" loading="lazy" width="825" height="1100"><span>Marco de puerta</span></button>
+      <button type="button" data-c="cocinas" data-cap="Detalle de isla de cocina color crema"><img src="img/isla-crema-detalle.webp" alt="Isla de cocina color crema con gavetas y herrajes dorados" loading="lazy" width="1400" height="1050"><span>Isla</span></button>
+    </div>
+    <div class="social">
+      <p>Más trabajos en su página de Facebook, “Muebleria Hermanos Barboza”.</p>
+    </div>
+  </div>
+</section>
+<dialog id="lb" aria-label="Foto ampliada"><button class="x" type="button" aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button><button class="nv p" type="button" aria-label="Foto anterior"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></button><button class="nv n" type="button" aria-label="Foto siguiente"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button><img src="img/hero-mesa-borde-vivo.webp" alt="" width="1900" height="1425"><p></p></dialog>
+
+<section class="sec" id="proceso">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Cuatro pasos, de la idea al mueble.</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Conversamos</h3><p>Nos escribís por WhatsApp y nos contás qué necesitás, con fotos o medidas si las tenés.</p></div>
+      <div class="step"><h3>Lo diseñamos</h3><p>Definimos juntos el tipo de mueble, la madera, el metal y el acabado.</p></div>
+      <div class="step"><h3>Lo fabricamos</h3><p>Cada pieza se construye con atención al detalle y a la medida de tu espacio.</p></div>
+      <div class="step"><h3>Lo recibís</h3><p>Coordinamos la entrega para que el mueble quede listo en su lugar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec quote-sec" id="cotizar">
+  <div class="wrap quote">
+    <div class="side">
+      <h2>Contanos qué mueble querés.</h2>
+      <p>Completá los datos y se abre WhatsApp con el mensaje listo. Si tenés fotos o medidas, mandalas en la conversación para cotizar más rápido.</p>
+      <ul class="contact">
+        <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg><div><b>San Rafael de Heredia</b><span>La ubicación exacta se confirma por WhatsApp.</span></div></li>
+        <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg><div><b>8355 0383</b><span>WhatsApp y llamadas</span></div></li>
+        <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/></svg><div><b>Facebook</b><span>Muebleria Hermanos Barboza</span></div></li>
+      </ul>
+    </div>
+    <form id="form" novalidate>
+      <div class="field">
+        <label class="l" for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" autocomplete="name" placeholder="Tu nombre" required>
+        <p class="err">Escribí tu nombre para poder atenderte.</p>
+      </div>
+      <div class="field">
+        <label class="l" for="tel">Teléfono</label>
+        <input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej.: 8888 8888" required>
+        <p class="err">Escribí un teléfono de contacto.</p>
+      </div>
+      <div class="full">
+        <span class="lbl">Tipo de trabajo</span>
+        <div class="opts">
+          <input type="radio" name="trabajo" id="t1" value="Mueble nuevo a la medida" checked><label for="t1">Mueble nuevo</label>
+          <input type="radio" name="trabajo" id="t2" value="Renovación de un mueble"><label for="t2">Renovación</label>
+          <input type="radio" name="trabajo" id="t3" value="Tapicería"><label for="t3">Tapicería</label>
+          <input type="radio" name="trabajo" id="t4" value="Otro trabajo"><label for="t4">Otro</label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="l" for="tipo">¿Qué mueble?</label>
+        <select id="tipo" name="tipo">
+          <option>Cama o mueble de dormitorio</option>
+          <option>Cocina o barra</option>
+          <option>Mesa o escritorio</option>
+          <option>Librero o estante</option>
+          <option>Mueble de sala</option>
+          <option>Terraza o exterior</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="l" for="lugar">Ubicación</label>
+        <input id="lugar" name="lugar" placeholder="Ej.: San Rafael, Heredia" required>
+        <p class="err">Indicá dónde sería el trabajo.</p>
+      </div>
+      <div class="full">
+        <label class="l" for="detalle">Descripción</label>
+        <textarea id="detalle" name="detalle" placeholder="Medidas aproximadas, madera, colores o estilo que te gusta…"></textarea>
+      </div>
+      <button class="btn btn-clay full" type="submit"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c.3-.6.8-.6 1.1-.1l.6 1.3c.1.3 0 .6-.2.8l-.4.4c.5 1 1.4 1.9 2.4 2.4l.4-.4c.2-.2.5-.3.8-.2l1.3.6c.5.2.5.8-.1 1.1-1.8 1-5.6-1.6-6.1-4.6"/></svg> Enviar por WhatsApp</button>
+      <p class="demo-wa"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></svg><span>Demostración: este mensaje llega al número de prueba de Kevin Campos Vega. En la versión final llegará al WhatsApp de Mueblería Hermanos Barboza (8355 0383).</span></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#inicio"><span class="mark" aria-hidden="true">HB</span><span><b>Hermanos Barboza</b><small>Mueblería · San Rafael de Heredia</small></span></a>
+        <p style="margin-top:18px;max-width:42ch">Muebles personalizados en madera y metal, fabricados a la medida de tu espacio.</p>
+        <a class="btn btn-clay cta" href="#cotizar"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c.3-.6.8-.6 1.1-.1l.6 1.3c.1.3 0 .6-.2.8l-.4.4c.5 1 1.4 1.9 2.4 2.4l.4-.4c.2-.2.5-.3.8-.2l1.3.6c.5.2.5.8-.1 1.1-1.8 1-5.6-1.6-6.1-4.6"/></svg> Cotizar por WhatsApp</a>
+      </div>
+      <div>
+        <h4>Secciones</h4>
+        <ul><li><a href="#que-hacemos">Qué hacemos</a></li><li><a href="#a-su-medida">A su medida</a></li><li><a href="#galeria">Galería</a></li><li><a href="#proceso">Cómo trabajamos</a></li></ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul><li><a href="tel:+50683550383">8355 0383</a></li><li>Facebook: Muebleria Hermanos Barboza</li><li>San Rafael de Heredia</li></ul>
+      </div>
+    </div>
+    <div class="credit"><span>© <span id="y">2026</span> Mueblería Hermanos Barboza · San Rafael de Heredia</span><span>Propuesta de diseño por <a href="https://kevincamposcr.github.io" target="_blank" rel="noopener">Kevin Campos Vega</a></span></div>
+  </div>
+</footer>
+
+<nav class="dock" id="dock" aria-label="Acciones rápidas">
+  <a class="btn btn-clay" href="#cotizar"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c.3-.6.8-.6 1.1-.1l.6 1.3c.1.3 0 .6-.2.8l-.4.4c.5 1 1.4 1.9 2.4 2.4l.4-.4c.2-.2.5-.3.8-.2l1.3.6c.5.2.5.8-.1 1.1-1.8 1-5.6-1.6-6.1-4.6"/></svg> Cotizar</a>
+  <a class="btn btn-ghost" href="#galeria">Galería</a>
+</nav>
+
+<script>
+// Número de prueba para la demo (Kevin). Al publicar, cambiar por el WhatsApp del negocio: 50683550383.
+const WHATSAPP = '50670323812';
+const NEGOCIO = 'Mueblería Hermanos Barboza';
+const wa = (t) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+document.getElementById('y').textContent = new Date().getFullYear();
+document.getElementById('wa-hero').href = wa(`Hola, vi la página de ${NEGOCIO}. Quisiera cotizar un mueble.`);
+document.getElementById('wa-pers').href = wa(`Hola, ${NEGOCIO}. Tengo una idea para un mueble personalizado y me gustaría conversarla.`);
+
+const dock = document.getElementById('dock');
+const onScroll = () => dock.classList.toggle('show', scrollY > innerHeight * .7);
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+const nav = document.getElementById('nav'), menuBtn = document.getElementById('menuBtn');
+menuBtn.addEventListener('click', () => { const o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); });
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); }));
+
+// Tarjetas: preseleccionan el mueble en el formulario
+document.querySelectorAll('[data-wa]').forEach(a => a.addEventListener('click', () => {
+  const sel = document.getElementById('tipo');
+  const opt = [...sel.options].find(o => o.text === a.dataset.wa);
+  if (opt) sel.value = opt.value;
+  setTimeout(() => document.getElementById('nombre').focus({preventScroll:true}), 600);
+}));
+
+// Galería: filtros y visor
+const all = [...document.querySelectorAll('#cols button')];
+const chips = document.querySelectorAll('#chips button');
+chips.forEach(c => c.addEventListener('click', () => {
+  chips.forEach(x => x.setAttribute('aria-pressed', x === c));
+  all.forEach(b => { b.hidden = c.dataset.f !== 'todo' && b.dataset.c !== c.dataset.f; });
+}));
+const lb = document.getElementById('lb');
+let cur = 0;
+const vis = () => all.filter(b => !b.hidden);
+const show = (n) => {
+  const v = vis(); cur = (n + v.length) % v.length;
+  const img = v[cur].querySelector('img'), big = lb.querySelector('img');
+  big.src = img.currentSrc || img.src; big.alt = img.alt;
+  lb.querySelector('p').textContent = v[cur].dataset.cap;
+};
+all.forEach(b => b.addEventListener('click', () => { show(vis().indexOf(b)); lb.showModal(); }));
+lb.querySelector('.x').addEventListener('click', () => lb.close());
+lb.querySelector('.p').addEventListener('click', () => show(cur - 1));
+lb.querySelector('.n').addEventListener('click', () => show(cur + 1));
+lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+
+// Formulario → WhatsApp
+document.getElementById('form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  let ok = true;
+  ['nombre','tel','lugar'].forEach(n => {
+    const el = document.getElementById(n), field = el.closest('.field');
+    const bad = !String(f.get(n) || '').trim();
+    field.classList.toggle('invalid', bad);
+    if (bad && ok) { el.focus(); ok = false; }
+  });
+  if (!ok) return;
+  const msg = [
+    `Hola, ${NEGOCIO}. Soy ${f.get('nombre').trim()}.`,
+    `Trabajo: ${f.get('trabajo')}.`,
+    `Mueble: ${f.get('tipo')}.`,
+    `Ubicación: ${f.get('lugar').trim()}.`,
+    `Mi teléfono: ${f.get('tel').trim()}.`,
+    f.get('detalle').trim() ? `Descripción: ${f.get('detalle').trim()}` : ''
+  ].filter(Boolean).join('\n');
+  window.open(wa(msg), '_blank', 'noopener');
+});
+document.querySelectorAll('#form input, #form select').forEach(el => el.addEventListener('input', () => el.closest('.field')?.classList.remove('invalid')));
+</script>
+</body>
+</html>

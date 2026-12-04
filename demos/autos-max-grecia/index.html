@@ -226,6 +226,9 @@ footer a{color:#fff}
 .sbox.c3{grid-template-columns:repeat(3,1fr) auto}
 @media (max-width:1040px){.sbox.c3,.sbox.c4{grid-template-columns:1fr 1fr}.sbox.c3 .f:first-child{grid-column:1/-1}}
 .rotulo b.ask{white-space:normal}
+.destacado.sq{width:min(100%,500px);margin-left:auto}
+.destacado.sq figure{aspect-ratio:1/1}
+@media (max-width:1040px){.destacado.sq{margin:0 auto}}
 .rotulo .rb{margin-top:12px;display:inline-flex;align-items:center;gap:8px;font:700 14px var(--sans);background:var(--ink);color:#fff;padding:9px 14px;border-radius:8px;text-decoration:none}
 @media (max-width:620px){.rotulo{width:64%}.rotulo b{font-size:24px}.rotulo b.ask{font-size:20px}}
 .hero h1{font-size:clamp(40px,4.8vw,72px)}
@@ -272,7 +275,7 @@ footer a{color:#fff}
     <p>Carros usados en Altos de Peralta, Grecia, con garantía por escrito y financiamiento propio o externo. Recibimos su vehículo.</p>
     <div class="ctas"><a href="#catalogo" class="btn btn-a">Ver los carros</a><a href="#" class="btn btn-l" data-demo="Hola Autos Max, estoy buscando un carro y quisiera que me ayuden a encontrarlo.\n\n• Tipo de carro: ...\n• Presupuesto: ..."><svg class="i"><use href="#i-wa"/></svg>Consultar por WhatsApp</a></div>
   </div>
-  <div class="destacado">
+  <div class="destacado sq">
     <figure><picture><source media="(max-width: 700px)" srcset="img/fachada-640.webp"><img src="img/fachada.webp" alt="Local de Autos Max Grecia" fetchpriority="high"></picture></figure>
     <span class="lbl">Nuestro local</span>
     <div class="rotulo"><small>Visítenos</small><b class="ask">Altos de Peralta</b><span>400 m oeste del condominio El Canal, Grecia</span><br><a class="rb" href="#ubicacion">Cómo llegar</a></div>

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autos Usados BH · Carros usados con financiamiento directo en Grecia</title>
+<meta name="description" content="Carros usados en Grecia con financiamiento directo para asalariados, pensionados y trabajadores independientes. Recibimos su vehículo. (Propuesta de diseño, no es la página oficial.)">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d1d3d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d1d3d'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-weight='900' font-size='24' fill='%23e31b2b'%3EBH%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/geologica.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Autos Usados BH · plantilla Autos del Valle adaptada a su identidad */
+@font-face{font-family:"Geologica";src:url(fonts/geologica.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geologica";src:url(fonts/geologica-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+20A0-20AB,U+20AD-20C0,U+1E00-1EFF}
+@font-face{font-family:"Onest";src:url(fonts/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Onest";src:url(fonts/onest-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+20A0-20AB,U+20AD-20C0,U+1E00-1EFF}
+:root{
+  --asfalto:#0d1d3d; --asfalto2:#16284f; --asfalto3:#223662; --gris:#f1f1ee; --gris2:#e4e4df; --blanco:#fff;
+  --ink:#16181b; --mut:#5c6068; --line:#dcdcd6; --amarillo:#e31b2b; --amarillo2:#c41322; --on-acc:#ffffff; --wa:#1f9d55;
+  --as-rgb:13,29,61; --acc-rgb:227,27,43;
+  --disp:"Geologica",system-ui,sans-serif; --sans:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{font:400 16px/1.6 var(--sans);background:var(--gris);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+::selection{background:var(--amarillo);color:var(--on-acc)}
+:focus-visible{outline:2px solid var(--amarillo2);outline-offset:3px}
+.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:-.035em;line-height:.98}
+.num{font-variant-numeric:tabular-nums}
+
+.demo-badge{background:#0b0c0e;color:#adb1b8;font-size:12.5px;text-align:center;padding:7px 14px}
+.demo-badge a{color:#fff;text-underline-offset:3px}
+
+header{position:sticky;top:0;z-index:30;background:rgba(var(--as-rgb),.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 21px/1 var(--disp);letter-spacing:-.03em}
+.logo i{width:38px;height:30px;background:var(--amarillo);color:var(--on-acc);border-radius:4px;display:grid;place-items:center;font:900 13px var(--disp);font-style:normal;transform:rotate(-6deg)}
+.nav ul{display:flex;gap:26px;list-style:none;font-size:14.5px;font-weight:500}
+.nav ul a{text-decoration:none;color:#c3c6cc;transition:color .2s}.nav ul a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 22px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;transition:background .2s,transform .5s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn-a{background:var(--amarillo);color:var(--on-acc)}.btn-a:hover{background:var(--amarillo2)}
+.btn-n{background:var(--ink);color:#fff}
+.btn-l{border:1.5px solid currentColor}
+.btn-wa{background:var(--wa);color:#fff}
+.nav .btn{min-height:42px;padding:0 16px}
+
+/* portada: el carro de la semana */
+.hero{background:var(--asfalto);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:repeating-linear-gradient(90deg,transparent 0 150px,rgba(var(--acc-rgb),.55) 150px 156px);transform:skewX(-30deg);transform-origin:bottom;opacity:.35;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(48px,6vw,88px) 0 clamp(110px,12vw,150px)}
+.hero h1{font-size:clamp(46px,6vw,90px)}
+.hero p{color:#c7cad0;font-size:clamp(16px,1.5vw,18.5px);max-width:42ch;margin-top:20px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.destacado{position:relative}
+.destacado figure{border-radius:16px;overflow:hidden;aspect-ratio:3/2;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.destacado img{width:100%;height:100%;object-fit:cover}
+.destacado .lbl{position:absolute;left:16px;top:16px;background:rgba(var(--as-rgb),.85);backdrop-filter:blur(6px);color:#fff;font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px}
+/* el rótulo del parabrisas */
+.rotulo{position:absolute;right:-10px;bottom:-34px;width:min(62%,300px);background:var(--amarillo);color:var(--on-acc);padding:16px 18px 18px;border-radius:6px;transform:rotate(-4deg);box-shadow:0 24px 40px -18px rgba(0,0,0,.65);font-family:var(--disp)}
+.rotulo::before{content:"";position:absolute;top:-8px;left:50%;width:70px;height:16px;background:rgba(255,255,255,.55);transform:translateX(-50%) rotate(2deg)}
+.rotulo small{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.rotulo b{display:block;font-size:clamp(30px,3.2vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1;margin:4px 0 6px;white-space:nowrap}
+.rotulo span{font:500 14px var(--sans)}
+.rotulo button{margin-top:12px;display:inline-flex;align-items:center;gap:8px;font:700 14px var(--sans);background:var(--ink);color:#fff;padding:9px 14px;border-radius:8px}
+
+/* buscador */
+.search{position:relative;z-index:5;margin-top:-62px}
+.sbox{background:var(--blanco);border-radius:16px;padding:14px;display:grid;grid-template-columns:repeat(4,1fr) auto;gap:10px;align-items:end;box-shadow:0 30px 60px -30px rgba(var(--as-rgb),.45)}
+.f label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0 0 6px 4px}
+.f select{width:100%;height:50px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;background:var(--gris);font-size:15.5px}
+.f select:focus{outline:none;border-color:var(--ink)}
+.sbox .btn{height:50px;min-height:0}
+.garantias{display:grid;grid-template-columns:repeat(4,1fr);margin-top:30px;border-top:1.5px solid var(--ink)}
+.garantias div{padding:16px 18px 0 0}
+.garantias b{display:block;font:700 18px/1.2 var(--disp);letter-spacing:-.02em}
+.garantias span{font-size:14px;color:var(--mut)}
+
+/* tipos y marcas */
+section{padding:clamp(64px,8vw,110px) 0}
+.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.cab h2{font-size:clamp(38px,4.8vw,68px)}
+.count{color:var(--mut);margin-top:10px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--blanco);font-weight:600;font-size:14.5px;transition:border-color .2s,background .2s,color .2s}
+.chip em{font-style:normal;font-size:12.5px;color:var(--mut);background:var(--gris);border-radius:999px;padding:1px 8px}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.on em{background:var(--amarillo);color:var(--on-acc)}
+.clear{display:none;font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;color:var(--mut);padding:0 8px}
+.clear.show{display:inline-flex;align-items:center}
+.sort{height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;background:var(--blanco);font-weight:600}
+.filtros{display:grid;gap:12px;margin-bottom:26px}
+
+/* catálogo */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.car{background:var(--blanco);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.car:hover{transform:translateY(-4px);box-shadow:0 28px 50px -30px rgba(var(--as-rgb),.45)}
+.car .ph{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--gris2);cursor:pointer}
+.car .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.car:hover .ph img{transform:scale(1.04)}
+.car .st{position:absolute;right:12px;bottom:12px;background:var(--amarillo);color:var(--on-acc);border-radius:5px;padding:7px 11px 8px;transform:rotate(-3deg);font:800 20px/1 var(--disp);letter-spacing:-.03em;box-shadow:0 10px 20px -10px rgba(0,0,0,.6);white-space:nowrap}
+.car .st small{display:block;font:700 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px}
+.tag{position:absolute;left:12px;top:12px;background:rgba(var(--as-rgb),.85);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+.tag.hot{background:#d6402b}
+.car .b{padding:18px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.car h3{font-size:23px;letter-spacing:-.03em}
+.car h3 small{display:block;font:500 14px var(--sans);letter-spacing:0;color:var(--mut);margin-top:5px}
+.specs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mut)}
+.specs span{display:inline-flex;align-items:center;gap:6px}
+.acc{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:auto}
+.acc .btn{min-height:46px;padding:0 14px;font-size:14.5px}
+.acc .ver{border:1.5px solid var(--line)}
+.acc .ver:hover{border-color:var(--ink)}
+.empty{grid-column:1/-1;text-align:center;padding:50px;color:var(--mut);background:var(--blanco);border-radius:16px}
+
+/* tranquilidad */
+.tranqui{background:var(--blanco)}
+.tq{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1.5px solid var(--ink)}
+.tq>div{padding:24px 24px 4px 0}
+.tq>div+div{padding-left:24px;border-left:1px solid var(--line)}
+.tq .i{width:30px;height:30px;stroke-width:1.5;margin-bottom:12px}
+.tq h3{font-size:22px}
+.tq p{color:var(--mut);margin-top:8px;font-size:15px}
+
+/* calculadora */
+.calc .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.calc h2{font-size:clamp(38px,4.8vw,68px)}
+.calc .lead{color:var(--mut);margin-top:16px;max-width:42ch;font-size:17px}
+.calc .note{font-size:13.5px;color:var(--mut);margin-top:14px}
+.cbox{background:var(--asfalto);color:#fff;border-radius:18px;padding:clamp(22px,3vw,34px)}
+.cbox .row{margin-bottom:22px}
+.cbox label{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#c3c6cc;margin-bottom:10px}
+.cbox label b{color:#fff;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;background:var(--asfalto3);outline-offset:6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--amarillo);border:4px solid var(--asfalto);box-shadow:0 0 0 1.5px var(--amarillo)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--amarillo);border:4px solid var(--asfalto)}
+.cbox input[type=number]{width:120px;height:44px;border-radius:8px;border:1.5px solid var(--asfalto3);background:var(--asfalto2);color:#fff;padding:0 12px;font-size:16px}
+.res{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;border-top:1px solid var(--asfalto3);padding-top:20px;flex-wrap:wrap}
+.res small{display:block;font-size:13px;color:#c3c6cc}
+.res b{font:800 clamp(38px,4.4vw,56px)/1 var(--disp);letter-spacing:-.04em;color:var(--amarillo)}
+
+/* vender */
+.vender{background:var(--amarillo);color:var(--on-acc)}
+.vender .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:clamp(36px,5vw,60px) 0}
+.vender h2{font-size:clamp(32px,3.8vw,52px)}
+.vender p{max-width:52ch;margin-top:8px;font-size:17px}
+
+/* ubicación */
+.ubi .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px)}
+.ubi h2{font-size:clamp(38px,4.8vw,68px)}
+.datos{border-top:1.5px solid var(--ink)}
+.datos>div{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.datos b{display:block}
+.datos span{color:var(--mut)}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+footer{background:var(--asfalto);color:#9da1a8;font-size:14px;padding:30px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:#fff}
+
+/* modales */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(10,11,12,.6);display:grid;place-items:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal.open{opacity:1;pointer-events:auto}
+.mb{position:relative;width:min(760px,100%);max-height:92svh;overflow:auto;background:var(--blanco);border-radius:18px;transform:translateY(16px);transition:transform .5s var(--ease)}
+.modal.open .mb{transform:none}
+.mb .ph{aspect-ratio:16/9;background:var(--gris2) center/cover}
+.mb .in{padding:24px;display:grid;grid-template-columns:1fr auto;gap:14px 24px;align-items:start}
+.mb h3{font-size:30px}
+.mb .sub{color:var(--mut)}
+.mb .price{color:var(--on-acc);font:800 32px/1 var(--disp);letter-spacing:-.04em;background:var(--amarillo);padding:8px 12px;border-radius:6px;transform:rotate(-2deg);white-space:nowrap}
+.tbl{grid-column:1/-1;width:100%;border-collapse:collapse}
+.tbl td{padding:11px 0;border-bottom:1px solid var(--line)}
+.tbl td:last-child{text-align:right;font-weight:600}
+.mb .btns{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.x{position:absolute;top:14px;right:14px;z-index:2;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.demo{width:min(520px,100%);background:var(--blanco);border-radius:18px;padding:28px;transform:translateY(16px);transition:transform .5s var(--ease)}
+.modal.open .demo{transform:none}
+.demo h3{font-size:32px;margin-bottom:8px}
+.demo p{color:var(--mut)}
+.bubble{white-space:pre-wrap;background:#dcf2d4;border-radius:14px 14px 14px 4px;padding:14px 16px;font-size:14.5px;margin:14px 0 18px}
+.wa-fab{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);transition:transform .5s var(--ease)}
+.wa-fab:hover{transform:scale(1.06)}
+.wa-fab .i{width:26px;height:26px}
+
+.rv{opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1040px){
+  .nav ul{display:none}
+  .hero .wrap{grid-template-columns:1fr}
+  .rotulo{right:8px}
+  .sbox{grid-template-columns:1fr 1fr}.sbox .btn{grid-column:1/-1}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tq{grid-template-columns:1fr 1fr}.tq>div:nth-child(3){border-left:0;padding-left:0}
+  .garantias{grid-template-columns:1fr 1fr}
+  .calc .wrap,.ubi .wrap{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .grid{grid-template-columns:1fr}
+  .tq{grid-template-columns:1fr}.tq>div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .rotulo{width:72%;bottom:-40px;padding:12px 14px 14px}
+  .search{margin-top:-46px}
+  .mb .in{grid-template-columns:1fr}.mb .btns{grid-template-columns:1fr}
+  .nav .btn{display:none}
+  .demo-badge .lg{display:none}
+  .ctas .btn{flex:1 1 auto}
+  .cab .sort{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* agregados para la propuesta */
+.demo-badge{background:#0b0c0e;color:#c9ccd1}
+.demo-badge b{color:#fff;font-weight:600}
+.logo i{min-width:38px;width:auto;padding:0 6px}
+.logo small{display:block;font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#9da1a8;margin-top:3px}
+.car .st.ask{font-size:15px;padding:8px 11px}
+.sbox.c3{grid-template-columns:repeat(3,1fr) auto}
+@media (max-width:1040px){.sbox.c3,.sbox.c4{grid-template-columns:1fr 1fr}.sbox.c3 .f:first-child{grid-column:1/-1}}
+.rotulo b.ask{white-space:normal}
+@media (max-width:620px){.rotulo{width:64%}.rotulo b{font-size:24px}.rotulo b.ask{font-size:20px}}
+.hero h1{font-size:clamp(40px,4.8vw,72px)}
+.rotulo b.ask{font-size:clamp(24px,2.4vw,32px)}
+.nos .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,70px);align-items:center}
+.nos h2{font-size:clamp(38px,4.8vw,68px)}
+.nos p{color:var(--mut);margin-top:16px;font-size:17px;max-width:52ch}
+.nos figure{border-radius:16px;overflow:hidden;aspect-ratio:3/2;background:var(--gris2)}
+.nos figure img{width:100%;height:100%;object-fit:cover}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:28px;border-top:1.5px solid var(--ink);padding-top:18px}
+.stats b{display:block;font:800 clamp(30px,3.4vw,44px)/1 var(--disp);letter-spacing:-.04em}
+.stats span{font-size:14px;color:var(--mut)}
+.nos.solo .wrap{grid-template-columns:1fr}
+.redes{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.redes a{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);text-decoration:none;font-weight:600;font-size:14px;background:var(--blanco)}
+.redes a:hover{border-color:var(--ink)}
+.datos a{color:inherit}
+.extras{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.extras span{font-size:13px;background:var(--gris);border-radius:999px;padding:4px 10px}
+.mb .note{grid-column:1/-1;font-size:13px;color:var(--mut)}
+@media (max-width:1040px){.nos .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-road" viewBox="0 0 24 24"><path d="M5 20 9 4M19 20 15 4M12 6v2M12 11v2M12 16v2"/></symbol>
+  <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M4 20V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v15M3 20h12M4 10h10M14 8h2l2 2v7a1.5 1.5 0 0 0 3 0V9l-3-3"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6 8v8M12 8v8M18 8v4H6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1-1.2 1.8.8-.4 1.7c-3.5.3-7.2-3.4-6.9-6.9l1.7-.4.8 1.8z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</svg>
+<div class="demo-badge"><b>Propuesta de diseño para Autos Usados BH</b><span class="lg"> · No es la página oficial: los datos y fotos salen de sus publicaciones públicas y se confirman antes de publicar</span> · Preparada por Kevin Campos Vega</div>
+
+<header><div class="wrap nav">
+  <a href="#" class="logo"><i aria-hidden="true">BH</i><span>Autos BH</span></a>
+  <ul><li><a href="#catalogo">Catálogo</a></li><li><a href="#cuota">Calcular cuota</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#vender">Parte de pago</a></li><li><a href="#ubicacion">Ubicación</a></li></ul>
+  <a href="#" class="btn btn-a" data-demo="Hola Autos BH, quisiera información sobre los carros disponibles.">Escríbanos</a>
+</div></header>
+
+<section class="hero" style="padding:0"><div class="wrap">
+  <div>
+    <h1>Su próximo vehículo le espera en Grecia.</h1>
+    <p>Financiamiento directo para asalariados, pensionados y trabajadores independientes. Recibimos su vehículo como parte de pago.</p>
+    <div class="ctas"><a href="#catalogo" class="btn btn-a">Ver los carros</a><a href="#" class="btn btn-l" data-demo="Hola Autos BH, estoy buscando un carro y quisiera que me ayuden a encontrarlo.\n\n• Tipo de carro: ...\n• Presupuesto: ..."><svg class="i"><use href="#i-wa"/></svg>Consultar por WhatsApp</a></div>
+  </div>
+  <div class="destacado">
+    <figure><picture><source media="(max-width: 700px)" srcset="img/fortuner-640.webp"><img src="img/fortuner.webp" alt="Toyota Fortuner 2024" fetchpriority="high"></picture></figure>
+    <span class="lbl">Recién publicado</span>
+    <div class="rotulo"><small>Se vende · Toyota Fortuner 2024</small><b class="num">₡23 500 000</b><span>60 000 km · Diésel · 4x4</span><br><button type="button" data-car="fortuner">Ver este carro</button></div>
+  </div>
+</div></section>
+
+<div class="wrap search">
+  <div class="sbox c3" role="search">
+    <div class="f"><label for="fTipo">Tipo</label><select id="fTipo"><option value="">Todos</option><option>Pickup</option><option>SUV</option><option>Sedán</option></select></div>
+    <div class="f"><label for="fMarca">Marca</label><select id="fMarca"><option value="">Todas</option></select></div>
+    <select id="fPrecio" hidden><option value=""></option></select>
+    <div class="f"><label for="fTrans">Transmisión</label><select id="fTrans"><option value="">Cualquiera</option><option>Automática</option><option>Manual</option></select></div>
+    <a href="#catalogo" class="btn btn-n">Buscar</a>
+  </div>
+  <div class="garantias"><div><b>Financiamiento directo</b><span>Con la agencia</span></div><div><b>Para todos</b><span>Asalariados, pensionados e independientes</span></div><div><b>Recibimos</b><span>Su carro como parte de pago</span></div><div><b>Versión americana</b><span>Opciones listas para inscribir</span></div></div>
+</div>
+
+<section id="catalogo"><div class="wrap">
+  <div class="cab"><div><h2>Vehículos disponibles</h2><div class="count" id="count"></div></div>
+    <select class="sort" id="sort" aria-label="Ordenar"><option value="rec">Más recientes</option><option value="an">Año: más nuevo</option></select></div>
+  <div class="filtros">
+    <div class="chips" id="types"></div>
+    <div class="chips" id="brands"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="tranqui"><div class="wrap">
+  <div class="cab rv"><h2>Por qué comprar en Autos BH</h2></div>
+  <div class="tq"><div class="rv"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg><h3>Financiamiento directo</h3><p>Planes para trabajadores independientes, asalariados y pensionados.</p></div><div class="rv"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg><h3>Recibimos su vehículo</h3><p>Su carro actual puede ser parte de pago del próximo.</p></div><div class="rv"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v6.5M4.2 16.5l5.6-3.2M19.8 16.5l-5.6-3.2"/></svg><h3>Variedad</h3><p>Pickups diésel y gasolina, SUV familiares, sedanes y deportivos.</p></div><div class="rv"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.4 3.6 5.2"/></svg><h3>Clientes de todo el país</h3><p>Familias de San José, San Carlos, Zarcero, Naranjo y Talamanca ya compraron aquí.</p></div></div>
+</div></section>
+
+<section class="calc" id="cuota"><div class="wrap">
+  <div class="rv">
+    <h2>Calcule su cuota mensual</h2>
+    <p class="lead">Mueva los valores y vea al instante una cuota de referencia. Después le explicamos el plan de financiamiento directo.</p>
+    <p class="note">Cálculo aproximado con cuota fija, solo como referencia. La tasa y las condiciones reales las define Autos BH según su perfil.</p>
+  </div>
+  <div class="cbox rv">
+    <div class="row"><label for="cPrecio">Precio del carro <b id="vPrecio"></b></label><input type="range" id="cPrecio" min="3000000" max="45000000" step="100000" value="23500000"></div>
+    <div class="row"><label for="cPrima">Prima <b id="vPrima"></b></label><input type="range" id="cPrima" min="0" max="60" step="5" value="20"></div>
+    <div class="row"><label for="cPlazo">Plazo <b id="vPlazo"></b></label><input type="range" id="cPlazo" min="12" max="96" step="12" value="60"></div>
+    <div class="row"><label for="cTasa">Tasa de interés anual (%)</label><input type="number" id="cTasa" min="1" max="30" step="0.5" value="11"></div>
+    <div class="res"><div><small>Cuota mensual aproximada</small><b id="cuotaOut" class="num">₡0</b></div><div style="text-align:right"><small>Monto a financiar</small><span id="finOut" class="num" style="font-weight:700"></span></div></div>
+  </div>
+</div></section>
+
+<section class="nos" id="nosotros"><div class="wrap">
+  <div class="rv"><h2>Autos BH, en Grecia</h2><p>En Autos BH tenemos el vehículo que su familia está buscando, con financiamiento directo y la posibilidad de recibir su carro.</p><p>Agradecemos la confianza de las familias que nos eligen cada año, de Grecia y de todo el país.</p><div class="stats"><div><b>6,6 mil</b><span>seguidores en Facebook</span></div><div><b>3 perfiles</b><span>de financiamiento: asalariados, pensionados e independientes</span></div></div></div>
+  <figure class="rv"><picture><source media="(max-width: 700px)" srcset="img/fachada-640.webp"><img src="img/fachada.webp" alt="Fachada de Autos BH en Grecia" loading="lazy" decoding="async"></picture></figure>
+</div></section>
+
+<div class="vender" id="vender"><div class="wrap">
+  <div><h2>¿Quiere dar su carro como parte de pago?</h2><p>Mándenos fotos y los datos por WhatsApp. Lo valoramos y se lo recibimos.</p></div>
+  <a href="#" class="btn btn-n" data-demo="Hola Autos BH, quisiera que valoren mi carro para darlo como parte de pago.\n\n• Marca y modelo: ...\n• Año: ...\n• Kilometraje: ...">Valorar mi carro</a>
+</div></div>
+
+<section class="ubi" id="ubicacion"><div class="wrap">
+  <div class="rv"><h2>Visítenos en Grecia</h2></div>
+  <div class="rv">
+    <div class="datos"><div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Dirección</b><span>Grecia, Alajuela (dirección exacta por confirmar con la agencia)</span></div></div><div><svg class="i"><use href="#i-wa"/></svg><div><b>WhatsApp</b><span>8699-8148</span></div></div><div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg><div><b>Teléfono</b><span>2444-3235 · 2494-9875</span></div></div><div><svg class="i"><use href="#i-cal"/></svg><div><b>Horario</b><span>Consulte el horario por WhatsApp</span></div></div></div>
+    <div class="links"><a class="btn btn-n" href="https://www.google.com/maps/search/?api=1&amp;query=Autos+BH+Grecia+Costa+Rica" target="_blank" rel="noopener">Google Maps</a><a class="btn btn-l" href="https://waze.com/ul?q=Autos+BH+Grecia+Costa+Rica" target="_blank" rel="noopener">Waze</a></div>
+    <div class="redes"><a href="https://www.facebook.com/AutosBH/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg>Facebook</a></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© Autos Usados BH · Fotos y datos de sus publicaciones en Facebook.</span><span>Propuesta de diseño por <a href="https://kevincamposcr.github.io/" target="_blank" rel="noopener">Kevin Campos Vega</a></span></div></footer>
+
+<a class="wa-fab" href="#" data-demo="Hola Autos BH, quisiera información sobre los carros disponibles." aria-label="Escribir por WhatsApp"><svg class="i"><use href="#i-wa"/></svg></a>
+
+<div class="modal" id="carModal"><div class="mb" role="dialog" aria-modal="true" aria-labelledby="mName">
+  <button class="x" data-close="carModal" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
+  <div class="ph" id="mPh"></div>
+  <div class="in">
+    <div><h3 id="mName"></h3><div class="sub" id="mSub"></div></div>
+    <div class="price num" id="mPrice"></div>
+    <table class="tbl" id="mTbl"></table>
+    <div class="extras" id="mEx"></div>
+    <div class="btns"><button class="btn btn-wa" id="mWa"><svg class="i"><use href="#i-wa"/></svg>Consultar por WhatsApp</button><a href="#cuota" class="btn btn-l" id="mCuota">Calcular la cuota</a></div>
+    <p class="note">Disponibilidad y precio sujetos a confirmación con la agencia.</p>
+  </div>
+</div></div>
+<div class="modal" id="demoModal"><div class="demo" role="dialog" aria-modal="true">
+  <h3>Así funciona</h3>
+  <p>En la página final, este mensaje le llega directo al WhatsApp de Autos BH:</p>
+  <div class="bubble" id="bubble"></div>
+  <p style="font-size:13.5px;margin-bottom:16px">En esta propuesta el botón no envía nada; el número de la agencia se conecta en la versión final.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-a" id="wantBtn" target="_blank" rel="noopener">Hablar con Kevin sobre esta página</a><button class="btn btn-l" data-close="demoModal">Cerrar</button></div>
+</div></div>
+
+<script>
+{
+/* ===== CONFIGURACIÓN ===== */
+const KEVIN_WA = "50670323812";
+const AGENCIA = "Autos BH";
+const HAS_CALC = true;
+/* Inventario: datos tomados de publicaciones públicas de la agencia. precio null = "Consulte el precio" */
+const CARS = [{"orden": 1, "id": "fortuner", "marca": "Toyota", "modelo": "Fortuner", "anio": 2024, "tipo": "SUV", "comb": "Diésel", "trans": "Automática", "tr": "4x4", "color": "Blanco", "precio": 23500000, "km": "60 000 km", "tag": "Recién publicado", "extras": ["Turbo diésel", "7 pasajeros"]}, {"orden": 2, "id": "tucson-2017", "marca": "Hyundai", "modelo": "Tucson", "anio": 2017, "tipo": "SUV", "comb": "Gasolina", "color": "Café", "extras": ["Versión americana", "Techo panorámico", "Radio de pantalla"], "precio": null}, {"orden": 3, "id": "sequoia", "marca": "Toyota", "modelo": "Sequoia", "anio": 2014, "tipo": "SUV", "trans": "Automática", "tr": "4x4", "color": "Gris", "precio": null}, {"orden": 4, "id": "tundra", "marca": "Toyota", "modelo": "Tundra", "anio": 2012, "tipo": "Pickup", "comb": "Gasolina", "trans": "Automática", "tr": "4x4", "color": "Blanco", "motor": "V8 5.7 L", "extras": ["Asientos de cuero calefactables", "Doble control de clima"], "precio": null}, {"orden": 5, "id": "hummer", "marca": "Hummer", "modelo": "H2 SUT", "anio": 2006, "tipo": "Pickup", "trans": "Automática", "tr": "4x4", "color": "Gris", "extras": ["Para inscribir"], "precio": null}, {"orden": 6, "id": "colorado", "marca": "Chevrolet", "modelo": "Colorado", "anio": 2020, "tipo": "Pickup", "tr": "4x4", "color": "Azul", "extras": ["Full extras"], "precio": null}, {"orden": 7, "id": "bmw", "marca": "BMW", "modelo": "328i", "anio": 2016, "tipo": "Sedán", "comb": "Gasolina", "trans": "Automática", "color": "Gris", "motor": "2.0 L TwinPower Turbo", "extras": ["Cuero", "Sensores de estacionamiento", "Pantalla multimedia"], "precio": null}, {"orden": 8, "id": "l200", "marca": "Mitsubishi", "modelo": "L200", "anio": 2016, "tipo": "Pickup", "trans": "Manual", "color": "Blanco", "precio": null}, {"orden": 9, "id": "santa-fe", "marca": "Hyundai", "modelo": "Santa Fe", "anio": 2014, "tipo": "SUV", "trans": "Automática", "color": "Blanco", "extras": ["Versión americana"], "precio": null}, {"orden": 10, "id": "yaris", "marca": "Toyota", "modelo": "Yaris", "anio": 2019, "tipo": "Sedán", "comb": "Gasolina", "trans": "Automática", "color": "Azul", "motor": "1.5 L VVT-i", "extras": ["Cámara de reversa", "Llave inteligente", "Radio de pantalla"], "precio": null}, {"orden": 11, "id": "montero", "marca": "Mitsubishi", "modelo": "Montero Sport", "anio": 2012, "tipo": "SUV", "comb": "Diésel", "trans": "Automática", "tr": "4x4", "color": "Azul", "motor": "3.2 L turbo diésel", "extras": ["7 pasajeros"], "precio": null}, {"orden": 12, "id": "d21", "marca": "Nissan", "modelo": "D21", "anio": 1997, "tipo": "Pickup", "comb": "Gasolina y gas", "trans": "Manual", "color": "Blanco", "precio": 3900000, "extras": ["Sistema de gas", "Aire acondicionado"]}];
+/* ========================= */
+const $ = id => document.getElementById(id);
+const miles = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+const fmt = n => n == null ? null : "₡" + miles(n);
+const img = (id, s) => `img/${id}${s ? "-640" : ""}.webp`;
+const nombre = c => `${c.marca} ${c.modelo} ${c.anio}`;
+const msgCar = c => `Hola ${AGENCIA}, me interesa el ${nombre(c)}${c.precio ? " de " + fmt(c.precio) : ""}. ¿Sigue disponible? ¿Me pueden mandar más fotos${c.precio ? "" : " y el precio"}?`;
+const tipos = ["Pickup","SUV","Sedán","Hatchback","Deportivo"].filter(t => CARS.some(c => c.tipo === t));
+
+[...new Set(CARS.map(c => c.marca))].sort().forEach(m => $("fMarca").insertAdjacentHTML("beforeend", `<option>${m}</option>`));
+function render(){
+  const t = $("fTipo").value, m = $("fMarca").value, p = +$("fPrecio").value || Infinity, tr = $("fTrans").value, s = $("sort").value;
+  let list = CARS.filter(c => (!t || c.tipo === t) && (!m || c.marca === m) && (p === Infinity || (c.precio != null && c.precio <= p)) && (!tr || c.trans === tr));
+  const pr = (c, d) => c.precio == null ? (d ? -1 : Infinity) : c.precio;
+  list.sort((a, b) => s === "pa" ? pr(a,0) - pr(b,0) : s === "pd" ? pr(b,1) - pr(a,1) : s === "an" ? b.anio - a.anio : a.orden - b.orden);
+  $("count").textContent = list.length + (list.length === 1 ? " vehículo publicado" : " vehículos publicados");
+  $("grid").innerHTML = list.length ? list.map(c => `
+   <article class="car">
+     <div class="ph" data-car="${c.id}" role="button" tabindex="0" aria-label="Ver detalles del ${nombre(c)}"><img src="${img(c.id, 1)}" alt="${nombre(c)}${c.color ? " " + c.color.toLowerCase() : ""}" loading="lazy">${c.tag ? `<span class="tag ${c.hot ? "hot" : ""}">${c.tag}</span>` : ""}<span class="st${c.precio ? "" : " ask"}"><small>${c.anio}</small>${c.precio ? fmt(c.precio) : "Consulte el precio"}</span></div>
+     <div class="b">
+       <h3>${c.marca} ${c.modelo}<small>${[c.tipo, c.color, c.tr].filter(Boolean).join(" · ")}</small></h3>
+       <div class="specs">${c.km ? `<span><svg class="i"><use href="#i-road"/></svg>${c.km}</span>` : ""}${c.comb ? `<span><svg class="i"><use href="#i-fuel"/></svg>${c.comb}</span>` : ""}${c.trans ? `<span><svg class="i"><use href="#i-gear"/></svg>${c.trans}</span>` : ""}</div>
+       <div class="acc"><button class="btn btn-wa" data-wa="${c.id}"><svg class="i"><use href="#i-wa"/></svg>Consultar</button><button class="btn ver" data-car="${c.id}">Detalles</button></div>
+     </div>
+   </article>`).join("") : `<div class="empty">No hay vehículos con esos filtros. Pruebe con otra combinación.</div>`;
+}
+["fTipo","fMarca","fPrecio","fTrans","sort"].forEach(id => $(id).addEventListener("change", () => { render(); syncChips(); }));
+const cnt = (k, v) => CARS.filter(c => c[k] === v).length;
+$("types").innerHTML = tipos.map(t => `<button class="chip" data-t="${t}">${t}<em>${cnt("tipo", t)}</em></button>`).join("");
+$("brands").innerHTML = [...new Set(CARS.map(c => c.marca))].sort().map(m => `<button class="chip" data-m="${m}">${m}<em>${cnt("marca", m)}</em></button>`).join("") + `<button class="clear" id="clearF">Quitar filtros</button>`;
+function syncChips(){
+  const t = $("fTipo").value, m = $("fMarca").value;
+  document.querySelectorAll("[data-t]").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  document.querySelectorAll("[data-m]").forEach(b => b.classList.toggle("on", b.dataset.m === m));
+  $("clearF").classList.toggle("show", !!(t || m || $("fPrecio").value || $("fTrans").value));
+}
+document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { $("fTipo").value = $("fTipo").value === b.dataset.t ? "" : b.dataset.t; render(); syncChips(); });
+document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { $("fMarca").value = $("fMarca").value === b.dataset.m ? "" : b.dataset.m; render(); syncChips(); });
+$("clearF").onclick = () => { ["fTipo","fMarca","fPrecio","fTrans"].forEach(id => $(id).value = ""); render(); syncChips(); };
+render(); syncChips();
+
+function openCar(id){
+  const c = CARS.find(x => x.id === id); if (!c) return;
+  $("mPh").style.backgroundImage = `url('${img(c.id)}')`;
+  $("mName").textContent = nombre(c);
+  $("mSub").textContent = [c.tipo, c.color].filter(Boolean).join(" · ");
+  $("mPrice").textContent = c.precio ? fmt(c.precio) : "Consulte el precio";
+  $("mTbl").innerHTML = [["Año",c.anio],["Kilometraje",c.km],["Combustible",c.comb],["Transmisión",c.trans],["Tracción",c.tr],["Motor",c.motor],["Color",c.color]].filter(r => r[1]).map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");
+  $("mEx").innerHTML = (c.extras || []).map(x => `<span>${x}</span>`).join("");
+  $("mWa").onclick = () => showDemo(msgCar(c));
+  $("mCuota").onclick = () => { if (HAS_CALC && c.precio) { $("cPrecio").value = c.precio; calc(); } closeM("carModal"); };
+  $("carModal").classList.add("open");
+}
+const closeM = id => $(id).classList.remove("open");
+function showDemo(msg){ $("bubble").textContent = msg; $("wantBtn").href = `https://wa.me/${KEVIN_WA}?text=${encodeURIComponent("Hola Kevin, vi la propuesta de página para " + AGENCIA + " y quisiera hablar sobre ella.")}`; $("demoModal").classList.add("open"); }
+document.addEventListener("click", e => {
+  const car = e.target.closest("[data-car]"), wa = e.target.closest("[data-wa]"), d = e.target.closest("[data-demo]"), x = e.target.closest("[data-close]");
+  if (wa) { showDemo(msgCar(CARS.find(c => c.id === wa.dataset.wa))); return; }
+  if (car) { openCar(car.dataset.car); return; }
+  if (d) { e.preventDefault(); showDemo(d.dataset.demo.replace(/\\n/g, "\n")); return; }
+  if (x) closeM(x.dataset.close);
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeM("carModal"); closeM("demoModal"); } if (e.key === "Enter" && e.target.matches(".ph[data-car]")) openCar(e.target.dataset.car); });
+document.querySelectorAll(".modal").forEach(m => m.addEventListener("click", e => { if (e.target === m) m.classList.remove("open"); }));
+
+function calc(){
+  if (!HAS_CALC) return;
+  const P = +$("cPrecio").value, pr = +$("cPrima").value, n = +$("cPlazo").value, r = (+$("cTasa").value || 0) / 100 / 12;
+  const fin = P * (1 - pr / 100), cuota = r ? fin * r / (1 - Math.pow(1 + r, -n)) : fin / n;
+  $("vPrecio").textContent = fmt(P); $("vPrima").textContent = pr + "% (" + fmt(P * pr / 100) + ")"; $("vPlazo").textContent = n + " meses (" + n / 12 + (n === 12 ? " año)" : " años)");
+  $("cuotaOut").textContent = fmt(cuota); $("finOut").textContent = fmt(fin);
+}
+if (HAS_CALC) { ["cPrecio","cPrima","cPlazo","cTasa"].forEach(id => $(id).addEventListener("input", calc)); calc(); }
+
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), {threshold:.12}) : null;
+document.querySelectorAll(".rv").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+}
+</script>
+</body>
+</html>

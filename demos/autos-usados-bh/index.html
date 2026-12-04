@@ -7,7 +7,7 @@
 <meta name="description" content="Carros usados en Grecia con financiamiento directo para asalariados, pensionados y trabajadores independientes. Recibimos su vehículo. (Propuesta de diseño, no es la página oficial.)">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0d1d3d">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d1d3d'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-weight='900' font-size='24' fill='%23e31b2b'%3EBH%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="img/logo-sm.webp"><link rel="alternate icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d1d3d'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-weight='900' font-size='24' fill='%23e31b2b'%3EBH%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/geologica.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -221,14 +221,21 @@ footer a{color:#fff}
 .demo-badge{background:#0b0c0e;color:#c9ccd1}
 .demo-badge b{color:#fff;font-weight:600}
 .logo i{min-width:38px;width:auto;padding:0 6px}
+.logo img{width:auto;display:block;border-radius:6px}
+.lpanel{border-radius:16px;aspect-ratio:3/2;display:grid;place-items:center;background:var(--lbg,var(--asfalto))}
+.lpanel img{max-width:72%;max-height:70%;width:auto;height:auto;border-radius:6px}
 .logo small{display:block;font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#9da1a8;margin-top:3px}
 .car .st.ask{font-size:15px;padding:8px 11px}
 .sbox.c3{grid-template-columns:repeat(3,1fr) auto}
 @media (max-width:1040px){.sbox.c3,.sbox.c4{grid-template-columns:1fr 1fr}.sbox.c3 .f:first-child{grid-column:1/-1}}
 .rotulo b.ask{white-space:normal}
-.destacado.sq{width:min(100%,500px);margin-left:auto}
-.destacado.sq figure{aspect-ratio:1/1}
-@media (max-width:1040px){.destacado.sq{margin:0 auto}}
+.destacado figure{aspect-ratio:var(--hr,3/2);position:relative}
+.destacado.brand figure picture img{filter:grayscale(.35) brightness(.42)}
+.bmark{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:5%;text-align:center;color:#fff;font-family:var(--disp);padding-bottom:8%}
+.bmark img{width:52%;height:auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6));border-radius:8px}
+.bmark small{font:800 clamp(26px,3.4vw,46px)/1 var(--disp);letter-spacing:.06em;font-style:italic}
+.bmark b{font:900 clamp(70px,9vw,130px)/.85 var(--disp);letter-spacing:-.03em;color:var(--amarillo);font-style:italic}
+.bmark span{font:800 clamp(20px,2.4vw,32px)/1 var(--disp);color:var(--amarillo);margin-top:4px;font-style:italic}
 .rotulo .rb{margin-top:12px;display:inline-flex;align-items:center;gap:8px;font:700 14px var(--sans);background:var(--ink);color:#fff;padding:9px 14px;border-radius:8px;text-decoration:none}
 @media (max-width:620px){.rotulo{width:64%}.rotulo b{font-size:24px}.rotulo b.ask{font-size:20px}}
 .hero h1{font-size:clamp(40px,4.8vw,72px)}
@@ -264,7 +271,7 @@ footer a{color:#fff}
 <div class="demo-badge"><b>Propuesta de diseño para Autos Usados BH</b><span class="lg"> · No es la página oficial: los datos y fotos salen de sus publicaciones públicas y se confirman antes de publicar</span> · Preparada por Kevin Campos Vega</div>
 
 <header><div class="wrap nav">
-  <a href="#" class="logo"><i aria-hidden="true">BH</i><span>Autos BH</span></a>
+  <a href="#" class="logo"><img src="img/logo-sm.webp" alt="Autos Usados BH" style="height:40px"></a>
   <ul><li><a href="#catalogo">Catálogo</a></li><li><a href="#cuota">Calcular cuota</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#vender">Parte de pago</a></li><li><a href="#ubicacion">Ubicación</a></li></ul>
   <a href="#" class="btn btn-a" data-demo="Hola Autos BH, quisiera información sobre los carros disponibles.">Escríbanos</a>
 </div></header>
@@ -323,9 +330,9 @@ footer a{color:#fff}
   </div>
 </div></section>
 
-<section class="nos solo" id="nosotros"><div class="wrap">
+<section class="nos" id="nosotros"><div class="wrap">
   <div class="rv"><h2>Autos BH, en Grecia</h2><p>En Autos BH tenemos el vehículo que su familia está buscando, con financiamiento directo y la posibilidad de recibir su carro.</p><p>Agradecemos la confianza de las familias que nos eligen cada año, de Grecia y de todo el país.</p><div class="stats"><div><b>6,6 mil</b><span>seguidores en Facebook</span></div><div><b>3 perfiles</b><span>de financiamiento: asalariados, pensionados e independientes</span></div></div></div>
-  
+  <div class="lpanel rv" style="--lbg:#123a8a"><img src="img/logo.webp" alt="Logo de Autos Usados BH" loading="lazy"></div>
 </div></section>
 
 <div class="vender" id="vender"><div class="wrap">

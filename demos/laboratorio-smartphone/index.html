@@ -144,13 +144,17 @@ h1 em{font-style:normal;color:var(--cyan)}
 .chip-photo img{width:100%;height:100%;object-fit:cover}
 .hero-photo{margin-bottom:34px}
 
-/* strip of devices */
-.devices{border-block:1px solid var(--line);background:var(--panel)}
-.devices .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
-.devices div{display:flex;align-items:center;gap:14px;padding:26px 22px;border-left:1px solid var(--line);font-family:var(--f-display);font-weight:600;font-size:1.25rem;letter-spacing:-.01em}
-.devices div:first-child{border-left:0;padding-left:0}
-.devices .ico{width:30px;height:30px;color:var(--cyan)}
-.devices span{display:block;font:400 .8rem var(--f-body);color:var(--muted);letter-spacing:0;margin-top:2px}
+/* servicios */
+.svc{padding-top:104px}
+.svc-list{list-style:none;padding:0;border-top:1px solid var(--line)}
+.svc-list a{display:grid;grid-template-columns:44px minmax(0,1.15fr) minmax(0,1fr) 52px;gap:28px;align-items:center;padding:38px 14px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .35s,padding .5s var(--ease)}
+.svc-list .s{width:34px;height:34px;color:var(--cyan)}
+.svc-list h3{font-size:clamp(1.55rem,2.8vw,2.35rem);line-height:1.04;transition:color .25s}
+.svc-list p{color:var(--muted);font-size:1.02rem}
+.svc-list .go{width:52px;height:52px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;transition:background .3s,color .3s,transform .5s var(--ease)}
+.svc-list a:hover{background:rgba(53,224,240,.06);padding-left:26px}
+.svc-list a:hover h3{color:var(--cyan)}
+.svc-list a:hover .go{background:var(--cyan);color:#021013;transform:translateX(-6px)}
 
 /* section heads */
 section{position:relative}
@@ -262,12 +266,12 @@ footer.site .legal b{color:var(--text)}
   .hero-photo{margin-top:44px}
   .frame{aspect-ratio:4/4.4}
   .tag.a{left:12px;bottom:18px}
-  .devices .wrap{grid-template-columns:1fr 1fr}
-  .devices div{border-left:0;padding-left:10px}
-  .devices div:nth-child(even){border-left:1px solid var(--line);padding-left:22px}
-  .devices div:nth-child(n+3){border-top:1px solid var(--line)}
   .pad{padding:84px 0}
   .sec-head h2,.sec-head p{grid-column:1/13}
+  .svc-list a{grid-template-columns:36px minmax(0,1fr) 44px;gap:8px 16px;padding:28px 6px}
+  .svc-list p{grid-column:2/3;grid-row:2}
+  .svc-list .go{grid-column:3;grid-row:1/3;width:44px;height:44px}
+  .svc-list a:hover{padding-left:10px}
   .picker,.readout{grid-column:1/13}
   .readout{padding:32px 26px;min-height:0}
   .sale .copy,.collage{grid-column:1/13}
@@ -281,9 +285,6 @@ footer.site .legal b{color:var(--text)}
   footer.site .brand,footer.site .legal{grid-column:1/13}
 }
 @media (max-width:520px){
-  .devices div{padding:20px 10px;gap:10px;font-size:1.02rem;min-width:0}
-  .devices .ico{width:24px;height:24px}
-  .devices span{font-size:.75rem}
   .brand img{transform:none}
   .wrap{width:min(1240px,100% - 36px)}
   .brand span.t{font-size:1rem}
@@ -316,6 +317,8 @@ footer.site .legal b{color:var(--text)}
     <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.2c3.6 4.2 6 7.2 6 10.3a6 6 0 01-12 0c0-3.1 2.4-6.1 6-10.3z"/><path d="M9.2 14a3 3 0 002.8 2.4"/></symbol>
     <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8.5M7 6.2a8 8 0 1010 0"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H9.5L5.5 19.8V16H4z"/><path d="M8.5 10.7h7"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.6 5.4a4.4 4.4 0 005.3 5.7l-.2-.2M14.6 5.4l2.6 2.6 2.7-2.6a4.4 4.4 0 00-5.3-1.1zM14 10.5L5 19.5a1.8 1.8 0 002.5 2.5l9-9"/></symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4.5 15v-3a7.5 7.5 0 0115 0v3"/><rect x="3.5" y="14" width="4" height="6" rx="1.8"/><rect x="16.5" y="14" width="4" height="6" rx="1.8"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-5.7 6.5-11A6.5 6.5 0 005.5 10c0 5.3 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
@@ -338,6 +341,7 @@ footer.site .legal b{color:var(--text)}
       <span class="t">Laboratorio Smartphone<small>San Pedro</small></span>
     </a>
     <ul>
+      <li><a href="#servicios">Servicios</a></li>
       <li><a href="#diagnostico">Reparaciones</a></li>
       <li><a href="#equipos">iPhone y Samsung</a></li>
       <li><a href="#opiniones">Opiniones</a></li>
@@ -372,14 +376,40 @@ footer.site .legal b{color:var(--text)}
   </div>
 </section>
 
-<div class="devices">
+<section class="svc pad" id="servicios">
   <div class="wrap">
-    <div><svg class="ico"><use href="#i-phone"/></svg><p>Smartphones<span>Reparación y venta</span></p></div>
-    <div><svg class="ico"><use href="#i-watch"/></svg><p>Smartwatches<span>Reparación</span></p></div>
-    <div><svg class="ico"><use href="#i-tablet"/></svg><p>Tablets<span>Reparación</span></p></div>
-    <div><svg class="ico"><use href="#i-store"/></svg><p>Accesorios y más<span>En el local</span></p></div>
+    <div class="sec-head rv">
+      <h2>Todo para su celular, en un solo lugar.</h2>
+      <p>Reparamos su equipo, le vendemos uno nuevo o recibimos el suyo como parte de pago. Y si solo necesita un accesorio, también lo encuentra aquí.</p>
+    </div>
+    <ul class="svc-list rv">
+      <li><a href="#diagnostico">
+        <svg class="ico s"><use href="#i-wrench"/></svg>
+        <h3>Reparación de celulares, smartwatches y tablets</h3>
+        <p>Pantallas, baterías, puertos de carga y más. Reparación inmediata en el local.</p>
+        <span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span>
+      </a></li>
+      <li><a href="#equipos">
+        <svg class="ico s"><use href="#i-phone"/></svg>
+        <h3>Venta de iPhone, Samsung y más</h3>
+        <p>Equipos nuevos disponibles en el local. Escríbanos y le confirmamos modelos y colores.</p>
+        <span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span>
+      </a></li>
+      <li><a href="#equipos">
+        <svg class="ico s"><use href="#i-swap"/></svg>
+        <h3>Cambio de equipo y Trade In</h3>
+        <p>Traiga el celular que tiene, se lo valoramos y estrene uno nuevo pagando solo la diferencia.</p>
+        <span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span>
+      </a></li>
+      <li><a href="#visitenos">
+        <svg class="ico s"><use href="#i-headset"/></svg>
+        <h3>Accesorios para celulares</h3>
+        <p>Fundas, láminas, AirPods y otros accesorios para su equipo, listos para llevar.</p>
+        <span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span>
+      </a></li>
+    </ul>
   </div>
-</div>
+</section>
 
 <section class="lab pad" id="diagnostico">
   <div class="wrap">

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio Smartphone | Reparación de celulares en San Pedro, Mall San Pedro</title>
+<meta name="description" content="Reparación inmediata de celulares, smartwatches y tablets en San Pedro. Venta de iPhone y Samsung, Trade In. Mall San Pedro, primer piso detrás del Banco Nacional y Claro. Escriba por WhatsApp.">
+<meta name="theme-color" content="#04090b">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Laboratorio Smartphone | Reparación de celulares en San Pedro">
+<meta property="og:description" content="Su celular en manos de expertos. Mall San Pedro, primer piso.">
+<meta property="og:image" content="img/logo.jpg">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/logo-lg.jpg" as="image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Laboratorio Smartphone",
+  "description": "Reparación de celulares, smartwatches y tablets. Venta de iPhone y Samsung.",
+  "telephone": "+50661243559",
+  "email": "laboratoriosmartphone27@gmail.com",
+  "image": "img/logo.jpg",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Mall San Pedro, primer piso, detrás del Banco Nacional y Claro",
+    "addressLocality": "San Pedro, Montes de Oca",
+    "addressRegion": "San José",
+    "addressCountry": "CR"
+  },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+    "opens": "10:00",
+    "closes": "19:00"
+  }],
+  "sameAs": [
+    "https://www.facebook.com/reparaciondecelularesinstantaneas/",
+    "https://www.instagram.com/laboratorio_smartphonecr/"
+  ]
+}
+</script>
+<style>
+@font-face{font-family:"Bricolage";src:url(fonts/display.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Onest";src:url(fonts/body.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(fonts/mono.woff2) format("woff2");font-weight:400;font-display:swap}
+
+:root{
+  --ink:#04090b;
+  --ink-2:#09141772;
+  --panel:#0b1619;
+  --line:rgba(140,232,244,.16);
+  --text:#e9f5f7;
+  --muted:#93adb3;
+  --cyan:#35e0f0;
+  --cyan-deep:#2bd6ea;
+  --lab:#e8f2f3;
+  --lab-ink:#071a1e;
+  --lab-muted:#47646a;
+  --wa:#25d366;
+  --r:22px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --f-display:"Bricolage","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Onest",system-ui,sans-serif;
+  --f-mono:"Geist Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--text);font:400 1.0625rem/1.6 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.22em}
+button{font:inherit;color:inherit;cursor:pointer}
+::selection{background:var(--cyan);color:#021013}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.lab :focus-visible{outline-color:#0a6f7c}
+html{scrollbar-color:#1b3a41 var(--ink)}
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:var(--ink)}::-webkit-scrollbar-thumb{background:#1b3a41;border-radius:8px;border:2px solid var(--ink)}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.mono{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+.ico{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ico.fill{fill:currentColor;stroke:none}
+
+/* demo strip */
+.demo{background:#0d1d21;border-bottom:1px solid var(--line);color:var(--muted);font-size:.8125rem;text-align:center;padding:8px 16px;line-height:1.4}
+.demo b{color:var(--text);font-weight:600}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(4,9,11,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--f-display);font-weight:700;font-size:1.12rem;letter-spacing:-.01em;line-height:1.05}
+.brand{overflow:visible}.brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 40%;transform:scale(1.0)}
+.brand small{display:block;font:400 .72rem var(--f-mono);letter-spacing:.14em;color:var(--cyan);text-transform:uppercase;margin-top:3px}
+.nav ul{display:flex;gap:26px;list-style:none;padding:0;margin:0 0 0 auto}
+.nav ul a{text-decoration:none;color:var(--muted);font-size:.95rem;transition:color .2s}
+.nav ul a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--cyan);color:#021013;font-weight:600;font-size:1rem;text-decoration:none;border:0;transition:transform .35s var(--ease),background .2s}
+.btn:hover{background:#6ff0fb;transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn.wa{background:var(--wa);color:#04170b}
+.btn.wa:hover{background:#4be883}
+.btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:hover{background:rgba(53,224,240,.08);box-shadow:inset 0 0 0 1px var(--cyan)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.nav .btn{min-height:42px;padding:0 18px;font-size:.92rem}
+
+/* hero */
+.hero{position:relative;padding:72px 0 88px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  linear-gradient(var(--line) 1px,transparent 1px) 0 0/64px 64px,
+  linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/64px 64px;
+  opacity:.35;mask-image:radial-gradient(120% 90% at 20% 30%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(120% 90% at 20% 30%,#000 10%,transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:end}
+.hero-copy{grid-column:1/8;padding-bottom:12px}
+.status{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);margin-bottom:34px}
+.dot{width:9px;height:9px;border-radius:50%;background:#6c8489}
+.status.open .dot{background:var(--wa);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 9px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:.98;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(3.1rem,8.2vw,6rem);font-variation-settings:"wdth" 100}
+h1 em{font-style:normal;color:var(--cyan)}
+.hero-copy p.lead{font-size:clamp(1.1rem,1.6vw,1.3rem);color:var(--muted);max-width:34em;margin:30px 0 38px}
+.hero-copy p.lead strong{color:var(--text);font-weight:500}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px}
+.hero-photo{grid-column:8/13;position:relative;margin-bottom:-8px}
+.frame{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4.1;background:var(--panel);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px var(--line)}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.frame::after{content:"";position:absolute;left:0;right:0;top:0;height:42%;background:linear-gradient(to bottom,rgba(53,224,240,0),rgba(53,224,240,.28));border-bottom:2px solid var(--cyan);transform:translateY(-110%);animation:scan 2.2s .5s var(--ease) 1 forwards;pointer-events:none}
+@keyframes scan{0%{transform:translateY(-110%);opacity:1}85%{opacity:1}100%{transform:translateY(240%);opacity:0}}
+.tag{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;background:rgba(4,9,11,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px var(--line);color:var(--text)}
+.tag .ico{color:var(--cyan)}
+.tag.a{left:-22px;bottom:40px;z-index:3}
+.tag.b{right:16px;top:18px}
+.corner{position:absolute;width:22px;height:22px;border:2px solid var(--cyan);opacity:.9}
+.corner.tl{left:14px;top:14px;border-right:0;border-bottom:0}
+.corner.br{right:14px;bottom:14px;border-left:0;border-top:0}
+
+.frame.sign{background:#000;aspect-ratio:1/1.2;display:grid;justify-items:center;align-items:start;padding-top:5%}
+.frame.sign .logo-big{width:82%;height:auto;object-fit:contain;position:relative;z-index:1}
+.frame.sign .ring{position:absolute;left:5%;top:2.5%;width:90%;height:auto;aspect-ratio:1;color:var(--cyan);opacity:.55;animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.frame.sign::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 42% at 50% 36%,rgba(43,214,234,.2),transparent 70%)}
+.chip-photo{position:absolute;right:-14px;bottom:-34px;width:34%;aspect-ratio:3/4;border-radius:18px;overflow:hidden;box-shadow:0 30px 50px -18px #000,0 0 0 4px var(--ink),0 0 0 5px var(--line);z-index:3}
+.chip-photo img{width:100%;height:100%;object-fit:cover}
+.hero-photo{margin-bottom:34px}
+
+/* strip of devices */
+.devices{border-block:1px solid var(--line);background:var(--panel)}
+.devices .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.devices div{display:flex;align-items:center;gap:14px;padding:26px 22px;border-left:1px solid var(--line);font-family:var(--f-display);font-weight:600;font-size:1.25rem;letter-spacing:-.01em}
+.devices div:first-child{border-left:0;padding-left:0}
+.devices .ico{width:30px;height:30px;color:var(--cyan)}
+.devices span{display:block;font:400 .8rem var(--f-body);color:var(--muted);letter-spacing:0;margin-top:2px}
+
+/* section heads */
+section{position:relative}
+.pad{padding:120px 0}
+.sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end;margin-bottom:56px}
+.sec-head h2{grid-column:1/8;font-size:clamp(2.4rem,5.4vw,4.4rem)}
+.sec-head p{grid-column:9/13;color:var(--muted);font-size:1.05rem}
+
+/* diagnostico (light) */
+.lab{background:var(--lab);color:var(--lab-ink)}
+.lab .sec-head p{color:var(--lab-muted)}
+.lab ::selection{background:#0a6f7c;color:#fff}
+.bench{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.picker{grid-column:1/6;display:flex;flex-direction:column;border-top:1px solid rgba(7,26,30,.18)}
+.picker button{display:flex;align-items:center;gap:16px;text-align:left;padding:20px 8px;background:transparent;border:0;border-bottom:1px solid rgba(7,26,30,.18);font-family:var(--f-display);font-weight:600;font-size:1.4rem;letter-spacing:-.02em;color:var(--lab-muted);transition:color .25s,padding .4s var(--ease),background .25s}
+.picker button .ico{width:28px;height:28px}
+.picker button .arr{margin-left:auto;opacity:0;transform:translateX(-8px);transition:.4s var(--ease)}
+.picker button:hover{color:var(--lab-ink)}
+.picker button[aria-selected="true"]{color:var(--lab-ink);padding-left:22px;background:rgba(10,111,124,.08)}
+.picker button[aria-selected="true"] .arr{opacity:1;transform:none}
+.readout{grid-column:7/13;background:var(--lab-ink);color:var(--text);border-radius:var(--r);padding:44px;position:relative;overflow:hidden;min-height:430px;display:flex;flex-direction:column}
+.readout::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/40px 40px;opacity:.4;mask-image:linear-gradient(135deg,transparent 40%,#000);-webkit-mask-image:linear-gradient(135deg,transparent 40%,#000);pointer-events:none}
+.readout>*{position:relative}
+.readout .mono{color:var(--cyan)}
+.readout h3{font-size:clamp(2rem,3.4vw,2.8rem);margin:14px 0 16px}
+.readout p{color:var(--muted);max-width:30em}
+.checks{list-style:none;padding:0;margin:26px 0 auto;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;align-items:flex-start;color:var(--text)}
+.checks .ico{color:var(--cyan);margin-top:.18em}
+.readout .btn{margin-top:36px;align-self:flex-start}
+.readout .swap{animation:swap .55s var(--ease)}
+@keyframes swap{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* venta */
+.sale .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:center}
+.sale .copy{grid-column:1/6}
+.sale h2{font-size:clamp(2.4rem,5vw,4.2rem);margin-bottom:26px}
+.sale h2 em{font-style:normal;color:var(--cyan)}
+.sale .copy>p{color:var(--muted);margin-bottom:32px}
+.steps{list-style:none;padding:0;margin:0 0 38px;display:grid;gap:0;border-top:1px solid var(--line)}
+.steps li{display:flex;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);font-family:var(--f-display);font-weight:600;font-size:1.25rem;letter-spacing:-.015em}
+.steps .ico{width:26px;height:26px;color:var(--cyan)}
+.collage{grid-column:7/13;position:relative;height:640px}
+.collage figure{position:absolute;border-radius:var(--r);overflow:hidden;box-shadow:0 40px 70px -30px #000,0 0 0 1px var(--line)}
+.collage img{width:100%;height:100%;object-fit:cover}
+.collage .c1{left:0;top:0;width:62%;height:78%}
+.collage .c2{right:0;bottom:0;width:52%;height:58%}
+
+/* opiniones (drenched) */
+.proof{background:var(--cyan-deep);color:#031115}
+.proof ::selection{background:#031115;color:var(--cyan)}
+.proof .big{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end;margin-bottom:64px}
+.proof h2{grid-column:1/9;font-size:clamp(2.6rem,6.4vw,5.4rem)}
+.proof .big p{grid-column:9/13;font-weight:500;color:#06353d}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(3,17,21,.3)}
+.quotes blockquote{padding:34px 32px 8px 0;margin-right:32px;border-right:1px solid rgba(3,17,21,.3);display:flex;flex-direction:column;gap:26px}
+.quotes blockquote:last-child{border-right:0;margin-right:0}
+.quotes q{quotes:none;font-family:var(--f-display);font-weight:600;font-size:1.32rem;line-height:1.28;letter-spacing:-.015em}
+.quotes footer{margin-top:auto;display:flex;flex-direction:column;gap:2px;font-size:.92rem;color:#06353d;padding-bottom:6px}
+.quotes footer b{color:#031115;font-weight:600}
+.stars{display:flex;gap:3px;color:#031115}
+.stars .ico{width:18px;height:18px}
+.proof .src{margin-top:40px;display:flex;flex-wrap:wrap;gap:12px 32px;color:#06353d;font-size:.95rem}
+.proof .src a{font-weight:600;color:#031115}
+
+/* ubicacion */
+.visit .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.info{grid-column:1/6;display:flex;flex-direction:column}
+.info h2{font-size:clamp(2.4rem,5vw,4.2rem);margin-bottom:34px}
+.rows{list-style:none;padding:0;margin:0 0 36px;border-top:1px solid var(--line)}
+.rows li{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+.rows .ico{width:24px;height:24px;color:var(--cyan);margin-top:2px}
+.rows b{display:block;font-family:var(--f-display);font-weight:600;font-size:1.15rem;letter-spacing:-.01em}
+.rows span{color:var(--muted);font-size:.98rem}
+.rows a{color:var(--text)}
+.map{grid-column:6/13;position:relative;display:block;border-radius:var(--r);overflow:hidden;min-height:540px;box-shadow:0 0 0 1px var(--line);background:var(--panel);text-decoration:none}
+.map .grid-bg{position:absolute;inset:0;background:radial-gradient(50% 40% at 50% 38%,rgba(53,224,240,.18),transparent 70%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/56px 56px,var(--panel);transition:transform 1.2s var(--ease)}
+.map:hover .grid-bg{transform:scale(1.04)}
+.map .pin{top:38%;left:50%;margin:-27px 0 0 -27px;animation:pulse2 2.6s infinite}
+@keyframes pulse2{0%{box-shadow:0 0 0 0 rgba(53,224,240,.5)}70%{box-shadow:0 0 0 22px rgba(53,224,240,0)}100%{box-shadow:0 0 0 0 rgba(53,224,240,0)}}
+.map .pin{position:absolute;z-index:2;width:54px;height:54px;border-radius:50%;background:var(--cyan);color:#021013;display:grid;place-items:center}
+.map .pin .ico{width:26px;height:26px}
+.map .card{position:absolute;z-index:2;left:28px;right:28px;bottom:28px;display:flex;flex-direction:column;gap:6px;color:var(--text)}
+.map .card b{font-family:var(--f-display);font-size:clamp(1.8rem,3vw,2.5rem);letter-spacing:-.03em;line-height:1}
+.map .card>span{color:var(--muted)}
+.map .card em{font-style:normal;color:var(--cyan);display:inline-flex;align-items:center;gap:8px;margin-top:10px}
+
+/* footer */
+footer.site{border-top:1px solid var(--line);padding:56px 0 40px}
+footer.site .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}
+footer.site .brand{grid-column:1/6}
+footer.site .legal{grid-column:7/13;color:var(--muted);font-size:.92rem}
+footer.site .legal p+p{margin-top:10px}
+footer.site .legal b{color:var(--text)}
+
+.float-wa{position:fixed;right:20px;bottom:20px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--wa);color:#04170b;display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(0,0,0,.7);transition:transform .35s var(--ease)}
+.float-wa:hover{transform:scale(1.08)}
+.float-wa .ico{width:30px;height:30px}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .nav ul{display:none}
+  .nav .btn{margin-left:auto}
+  .hero{padding:44px 0 64px}
+  .hero-copy,.hero-photo{grid-column:1/13}
+  .hero-photo{margin-top:44px}
+  .frame{aspect-ratio:4/4.4}
+  .tag.a{left:12px;bottom:18px}
+  .devices .wrap{grid-template-columns:1fr 1fr}
+  .devices div{border-left:0;padding-left:10px}
+  .devices div:nth-child(even){border-left:1px solid var(--line);padding-left:22px}
+  .devices div:nth-child(n+3){border-top:1px solid var(--line)}
+  .pad{padding:84px 0}
+  .sec-head h2,.sec-head p{grid-column:1/13}
+  .picker,.readout{grid-column:1/13}
+  .readout{padding:32px 26px;min-height:0}
+  .sale .copy,.collage{grid-column:1/13}
+  .collage{height:520px;margin-top:40px}
+  .proof h2,.proof .big p{grid-column:1/13}
+  .quotes{grid-template-columns:1fr}
+  .quotes blockquote{border-right:0;margin-right:0;border-bottom:1px solid rgba(3,17,21,.3);padding:28px 0}
+  .quotes blockquote:last-child{border-bottom:0}
+  .info,.map{grid-column:1/13}
+  .map{min-height:420px}
+  footer.site .brand,footer.site .legal{grid-column:1/13}
+}
+@media (max-width:520px){
+  .devices div{padding:20px 10px;gap:10px;font-size:1.02rem;min-width:0}
+  .devices .ico{width:24px;height:24px}
+  .devices span{font-size:.75rem}
+  .brand img{transform:none}
+  .wrap{width:min(1240px,100% - 36px)}
+  .brand span.t{font-size:1rem}
+  .nav .wrap{gap:12px}
+  .nav .btn span{display:none}
+  .nav .btn{padding:0 14px}
+  .cta-row .btn{width:100%;justify-content:center}
+  .collage{height:440px}
+  .picker button{font-size:1.2rem;padding:18px 6px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+  .frame::after{display:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+    <symbol id="i-watch" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="3"/><path d="M9 6.5l.6-3.5h4.8l.6 3.5M9 17.5l.6 3.5h4.8l.6-3.5M12 10v2.2l1.5 1"/></symbol>
+    <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M10.5 17.5h3"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9.5l1.4-5h13.2l1.4 5M4 9.5c0 1.4 1 2.4 2.2 2.4s2.2-1 2.2-2.4c0 1.4 1 2.4 2.2 2.4h.8c1.2 0 2.2-1 2.2-2.4 0 1.4 1 2.4 2.2 2.4S20 10.9 20 9.5M5.5 12v7.5h13V12M10 19.5v-4h4v4"/></symbol>
+    <symbol id="i-screen" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M9 7l3 3-2 2.5 3 3.2"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24"><rect x="3" y="7.5" width="16" height="9" rx="2.2"/><path d="M21.5 10.5v3M11.2 9.6l-2 2.7h3l-2 2.5"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v4.5M15 3v4.5M6.5 7.5h11v3.2a5.5 5.5 0 01-11 0V7.5zM12 16.2V21"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.2c3.6 4.2 6 7.2 6 10.3a6 6 0 01-12 0c0-3.1 2.4-6.1 6-10.3z"/><path d="M9.2 14a3 3 0 002.8 2.4"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8.5M7 6.2a8 8 0 1010 0"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H9.5L5.5 19.8V16H4z"/><path d="M8.5 10.7h7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-5.7 6.5-11A6.5 6.5 0 005.5 10c0 5.3 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="M3.5 7.5l8.5 6 8.5-6"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.6 6.8 19.4l1-5.9L3.5 9.4l5.9-.8z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 21v-8h2.7l.5-3.2H14V7.9c0-.9.4-1.6 1.7-1.6h1.6V3.5c-.3 0-1.3-.2-2.4-.2-2.5 0-4 1.5-4 4.1v2.4H8v3.2h2.9v8z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 00-8.5 14.9L2 22l5.3-1.4A9.9 9.9 0 1012.04 2zm0 1.8a8.1 8.1 0 11-4.2 15l-.3-.2-3.1.8.8-3-.2-.3a8.1 8.1 0 017-12.3zm-3 3.7c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.7-.4l-1.8-.9c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.9-.4-1.8-.9-2.6-1.8-.6-.7-1-1.4-1.1-1.7-.1-.2 0-.4.1-.5l.4-.5c.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-2c-.2-.5-.4-.4-.6-.4z"/></symbol>
+  </defs>
+</svg>
+
+<div class="demo"><b>Propuesta de demostración</b> preparada por Kodeva para Laboratorio Smartphone. Contenido tomado de sus redes públicas; el WhatsApp se conecta al número real del negocio en la versión final.</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Laboratorio Smartphone, inicio">
+      <img src="img/logo.jpg" alt="" width="44" height="44">
+      <span class="t">Laboratorio Smartphone<small>San Pedro</small></span>
+    </a>
+    <ul>
+      <li><a href="#diagnostico">Reparaciones</a></li>
+      <li><a href="#equipos">iPhone y Samsung</a></li>
+      <li><a href="#opiniones">Opiniones</a></li>
+      <li><a href="#visitenos">Cómo llegar</a></li>
+    </ul>
+    <a class="btn wa" data-wa="Hola, buenas. Vi su página y quisiera consultar por un equipo." href="#" target="_blank" rel="noopener"><svg class="ico fill"><use href="#i-wa"/></svg><span>Escribir por WhatsApp</span></a>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="status mono" id="status"><i class="dot"></i><span id="status-text">Mall San Pedro · Primer piso</span></div>
+      <h1>Su celular, en manos de <em>expertos.</em></h1>
+      <p class="lead"><strong>Reparación inmediata</strong> de celulares, smartwatches y tablets, más venta de iPhone y Samsung. En el primer piso del Mall San Pedro, detrás del Banco Nacional y Claro.</p>
+      <div class="cta-row">
+        <a class="btn wa" data-wa="Hola, buenas. Necesito ayuda con mi equipo." href="#" target="_blank" rel="noopener"><svg class="ico fill"><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
+        <a class="btn ghost" href="#diagnostico">Ver qué reparamos <svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="frame sign">
+        <img class="logo-big" src="img/logo-lg.jpg" alt="Logo de Laboratorio Smartphone" width="1080" height="1080" fetchpriority="high">
+        <svg class="ring" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="196" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 9" stroke-linecap="round"/></svg>
+        <i class="corner tl"></i><i class="corner br"></i>
+        <div class="tag b mono"><svg class="ico"><use href="#i-pin"/></svg>Mall San Pedro</div>
+      </div>
+      <figure class="chip-photo"><img src="img/iphone.jpg" alt="iPhone nuevo en su caja frente a un árbol de Navidad iluminado" width="1000" height="1315"></figure>
+      <div class="tag a mono"><svg class="ico"><use href="#i-clock"/></svg>Reparación inmediata</div>
+    </div>
+  </div>
+</section>
+
+<div class="devices">
+  <div class="wrap">
+    <div><svg class="ico"><use href="#i-phone"/></svg><p>Smartphones<span>Reparación y venta</span></p></div>
+    <div><svg class="ico"><use href="#i-watch"/></svg><p>Smartwatches<span>Reparación</span></p></div>
+    <div><svg class="ico"><use href="#i-tablet"/></svg><p>Tablets<span>Reparación</span></p></div>
+    <div><svg class="ico"><use href="#i-store"/></svg><p>Accesorios y más<span>En el local</span></p></div>
+  </div>
+</div>
+
+<section class="lab pad" id="diagnostico">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>¿Qué le pasa a su equipo?</h2>
+      <p>Escoja el problema y escríbanos con el modelo. Le decimos el siguiente paso por WhatsApp, sin tener que ir primero al local.</p>
+    </div>
+    <div class="bench rv">
+      <div class="picker" role="tablist" aria-label="Tipo de problema">
+        <button role="tab" aria-selected="true" aria-controls="readout" data-k="pantalla"><svg class="ico"><use href="#i-screen"/></svg>Pantalla rota o sin imagen<svg class="ico arr"><use href="#i-arrow"/></svg></button>
+        <button role="tab" aria-selected="false" aria-controls="readout" data-k="bateria"><svg class="ico"><use href="#i-battery"/></svg>La batería no dura<svg class="ico arr"><use href="#i-arrow"/></svg></button>
+        <button role="tab" aria-selected="false" aria-controls="readout" data-k="carga"><svg class="ico"><use href="#i-plug"/></svg>No carga<svg class="ico arr"><use href="#i-arrow"/></svg></button>
+        <button role="tab" aria-selected="false" aria-controls="readout" data-k="agua"><svg class="ico"><use href="#i-drop"/></svg>Se mojó<svg class="ico arr"><use href="#i-arrow"/></svg></button>
+        <button role="tab" aria-selected="false" aria-controls="readout" data-k="enciende"><svg class="ico"><use href="#i-power"/></svg>No enciende o anda lento<svg class="ico arr"><use href="#i-arrow"/></svg></button>
+        <button role="tab" aria-selected="false" aria-controls="readout" data-k="otro"><svg class="ico"><use href="#i-chat"/></svg>Otro problema<svg class="ico arr"><use href="#i-arrow"/></svg></button>
+      </div>
+      <div class="readout" id="readout" role="tabpanel" aria-live="polite">
+        <div class="mono" id="r-kicker"></div>
+        <h3 id="r-title"></h3>
+        <p id="r-text"></p>
+        <ul class="checks" id="r-list"></ul>
+        <a class="btn wa" id="r-cta" href="#" target="_blank" rel="noopener"><svg class="ico fill"><use href="#i-wa"/></svg>Consultar por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sale pad" id="equipos">
+  <div class="wrap">
+    <div class="grid">
+      <div class="copy rv">
+        <h2>Estrene iPhone pagando solo <em>la diferencia.</em></h2>
+        <p>Traiga el equipo que tiene, se lo valoramos y se lleva uno nuevo. También tenemos Samsung y más marcas disponibles en el local.</p>
+        <ul class="steps">
+          <li><svg class="ico"><use href="#i-phone"/></svg>Traiga su iPhone actual</li>
+          <li><svg class="ico"><use href="#i-swap"/></svg>Se lo valoramos en el momento</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Estrene uno nuevo y pague la diferencia</li>
+        </ul>
+        <a class="btn wa" data-wa="Hola, buenas. Quisiera cotizar un Trade In de mi iPhone." href="#" target="_blank" rel="noopener"><svg class="ico fill"><use href="#i-wa"/></svg>Cotizar mi Trade In</a>
+      </div>
+      <div class="collage rv" aria-hidden="false">
+        <figure class="c1"><img src="img/iphone.jpg" alt="iPhone nuevo en su caja sostenido frente a un árbol de Navidad iluminado" loading="lazy" width="1000" height="1315"></figure>
+        <figure class="c2"><img src="img/caja.jpg" alt="Caja sellada de iPhone sobre el mostrador del local" loading="lazy" width="1000" height="1138"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proof pad" id="opiniones">
+  <div class="wrap">
+    <div class="big rv">
+      <h2>49 opiniones. El 100% los recomienda.</h2>
+      <p>Lo dicen quienes ya les llevaron su equipo. Opiniones públicas de su página de Facebook.</p>
+    </div>
+    <div class="quotes rv">
+      <blockquote>
+        <div class="stars" aria-label="5 estrellas"><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg></div>
+        <q>Los mejores siempre nos tratan de la mejor manera y nos solucionan mis problemas tecnológicos. Más de cuatro años de ser sus clientes.</q>
+        <footer><b>Regi ST</b><span>Septiembre de 2026</span></footer>
+      </blockquote>
+      <blockquote>
+        <div class="stars" aria-label="5 estrellas"><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg></div>
+        <q>Me quebré la pantalla de mi Samsung S23 Ultra y me dieron un súper buen precio. Viajé desde La Fortuna de San Carlos hasta San José y valió la pena.</q>
+        <footer><b>Eli Castro</b><span>Septiembre de 2026</span></footer>
+      </blockquote>
+      <blockquote>
+        <div class="stars" aria-label="5 estrellas"><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg></div>
+        <q>La atención al cliente es 10/10 y los equipos están a un súper precio. Si usted está en busca de un buen servicio, es su mejor opción.</q>
+        <footer><b>Maria Jose Gonzalez Piedra</b><span>Abril</span></footer>
+      </blockquote>
+    </div>
+    <div class="src">
+      <span>7.1 mil seguidores en Facebook</span><span>8 mil seguidores en Instagram</span>
+      <a href="https://www.facebook.com/reparaciondecelularesinstantaneas/reviews" target="_blank" rel="noopener">Ver todas las opiniones</a>
+    </div>
+  </div>
+</section>
+
+<section class="visit pad" id="visitenos">
+  <div class="wrap">
+    <div class="grid">
+      <div class="info rv">
+        <h2>Véngase al Mall San Pedro.</h2>
+        <ul class="rows">
+          <li><svg class="ico"><use href="#i-pin"/></svg><div><b>Primer piso, detrás del Banco Nacional y Claro</b><span>Mall San Pedro, San Pedro de Montes de Oca, San José</span></div></li>
+          <li><svg class="ico"><use href="#i-clock"/></svg><div><b>Lunes a domingo, de 10:00 a. m. a 7:00 p. m.</b><span>En fechas especiales puede variar; confirme por WhatsApp.</span></div></li>
+          <li><svg class="ico"><use href="#i-wa"/></svg><div><b>WhatsApp 6124 3559</b><span>Respuesta directa, sin pasar por comentarios de redes.</span></div></li>
+          <li><svg class="ico"><use href="#i-mail"/></svg><div><b><a href="mailto:laboratoriosmartphone27@gmail.com">laboratoriosmartphone27@gmail.com</a></b><span>Para consultas por correo</span></div></li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn wa" data-wa="Hola, buenas. Quisiera consultar por un equipo." href="#" target="_blank" rel="noopener"><svg class="ico fill"><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
+          <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Mall+San+Pedro+Costa+Rica" target="_blank" rel="noopener"><svg class="ico"><use href="#i-pin"/></svg>Abrir en Maps</a>
+        </div>
+      </div>
+      <a class="map rv" href="https://www.google.com/maps/search/?api=1&query=Mall+San+Pedro+Costa+Rica" target="_blank" rel="noopener" aria-label="Abrir la ubicación del Mall San Pedro en Google Maps">
+        <i class="grid-bg"></i>
+        <span class="pin"><svg class="ico"><use href="#i-pin"/></svg></span>
+        <span class="card"><b>Mall San Pedro</b><span>Primer piso, detrás del Banco Nacional y Claro</span><em class="mono">Cómo llegar <svg class="ico"><use href="#i-arrow"/></svg></em></span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="img/logo.jpg" alt="" width="44" height="44"><span class="t">Laboratorio Smartphone<small>Más que un celular, entregamos confianza</small></span></a>
+    <div class="legal">
+      <p><b>Propuesta de demostración.</b> Esta página fue diseñada por Kodeva como muestra para Laboratorio Smartphone, con información y fotos de sus redes públicas. No es el sitio oficial publicado.</p>
+      <p><a href="https://www.facebook.com/reparaciondecelularesinstantaneas/" target="_blank" rel="noopener">Facebook</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/laboratorio_smartphonecr/" target="_blank" rel="noopener">Instagram</a></p>
+    </div>
+  </div>
+</footer>
+
+<a class="float-wa" data-wa="Hola, buenas. Quisiera hacer una consulta." href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg class="ico fill"><use href="#i-wa"/></svg></a>
+
+<script>
+document.documentElement.classList.add('js');
+const NUM='50661243559';
+const wa=t=>'https://wa.me/'+NUM+'?text='+encodeURIComponent(t);
+document.querySelectorAll('[data-wa]').forEach(a=>a.href=wa(a.dataset.wa));
+
+const D={
+  pantalla:{k:'Pantalla',t:'Pantalla quebrada, manchada o sin imagen',p:'Es la reparación que más nos consultan. Cuéntenos el modelo y envíenos una foto del daño para orientarlo antes de venir.',l:['Estado del táctil y de la imagen','Si el daño llegó a otras partes del equipo','Opciones de repuesto disponibles para su modelo'],m:'Hola, buenas. Se me dañó la pantalla de mi celular. Modelo: '},
+  bateria:{k:'Batería',t:'La batería se descarga rápido o se hincha',p:'Un celular que se apaga con carga o calienta de más suele pedir cambio de batería. Revisamos antes de recomendarle algo.',l:['Salud real de la batería','Si hay hinchazón u otro daño','Cambio de batería para su modelo'],m:'Hola, buenas. La batería de mi celular dura muy poco. Modelo: '},
+  carga:{k:'Carga',t:'El equipo no carga o carga a ratos',p:'Muchas veces es suciedad o desgaste en el puerto, no el celular completo. Se revisa primero lo más simple.',l:['Puerto de carga y cable','Limpieza o cambio de pieza','Que el equipo cargue de forma estable'],m:'Hola, buenas. Mi celular no carga bien. Modelo: '},
+  agua:{k:'Líquidos',t:'Se mojó o cayó en agua',p:'Con humedad cada hora cuenta. Apáguelo, no lo cargue y escríbanos para decirle cómo proceder.',l:['Revisión de la humedad interna','Limpieza de la tarjeta','Qué piezas quedaron afectadas'],m:'Hola, buenas. Mi celular se mojó. Modelo: '},
+  enciende:{k:'Sistema',t:'No enciende, se reinicia o está lento',p:'Puede ser el software o una pieza. Lo revisamos y le decimos de qué se trata antes de cualquier cambio.',l:['Diagnóstico del equipo','Software y actualización','Respaldo de su información cuando aplique'],m:'Hola, buenas. Mi celular no enciende o anda muy lento. Modelo: '},
+  otro:{k:'Consulta',t:'Cuéntenos qué pasa con su equipo',p:'Smartphones, smartwatches, tablets y más. Si no está en la lista, escríbanos y le decimos si lo podemos revisar.',l:['Celulares, smartwatches y tablets','Consulta sin compromiso por chat','Visita al local cuando le quede cómodo'],m:'Hola, buenas. Tengo un problema con mi equipo: '}
+};
+const $=id=>document.getElementById(id);
+function show(key,animate){
+  const d=D[key];
+  $('r-kicker').textContent=d.k;$('r-title').textContent=d.t;$('r-text').textContent=d.p;
+  $('r-list').innerHTML=d.l.map(x=>'<li><svg class="ico"><use href="#i-check"/></svg><span>'+x+'</span></li>').join('');
+  $('r-cta').href=wa(d.m);
+  if(animate){const r=$('readout');[...r.children].forEach(c=>{c.classList.remove('swap');void c.offsetWidth;c.classList.add('swap')})}
+}
+const tabs=[...document.querySelectorAll('.picker button')];
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===b));show(b.dataset.k,true)}));
+tabs.forEach((b,i)=>b.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const n=tabs[(i+(e.key==='ArrowDown'?1:tabs.length-1))%tabs.length];n.focus();n.click()}
+}));
+show('pantalla',false);
+
+// horario: lunes a domingo 10:00 a 19:00, hora de Costa Rica
+(function(){
+  const now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Costa_Rica'}));
+  const m=now.getHours()*60+now.getMinutes();
+  const open=m>=600&&m<1140;
+  const s=$('status');
+  if(open){s.classList.add('open');$('status-text').textContent='Abierto ahora · Mall San Pedro, 1er piso'}
+  else{$('status-text').textContent=''+(m>=1140?'Cerrado ahora · Abre mañana a las 10:00 a. m.':'Cerrado ahora · Abre a las 10:00 a. m.')+''}
+})();
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

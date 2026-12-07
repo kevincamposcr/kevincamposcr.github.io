@@ -271,13 +271,13 @@ footer.site .legal b{color:var(--text)}
 @media (max-width:980px){
   .nav>.wrap>.btn.wa{display:none}
   .menu-btn{display:grid}
-  .menu-panel{display:block;position:absolute;left:0;right:0;top:100%;background:#04090b;border-bottom:1px solid var(--line);padding:6px 0 22px;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .3s var(--ease),transform .3s var(--ease),visibility 0s .3s}
+  .menu-panel{display:block;position:absolute;left:0;right:0;top:100%;background:#04090b;border-bottom:1px solid var(--line);padding:0 0 4px;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .3s var(--ease),transform .3s var(--ease),visibility 0s .3s}
   .menu-panel.open{visibility:visible;opacity:1;transform:none;transition:opacity .3s var(--ease),transform .3s var(--ease)}
   .nav .menu-panel .wrap{display:block;height:auto}
   .nav .menu-panel ul{display:block;list-style:none;margin:0;padding:0;gap:0}
+  .menu-panel li:last-child a{border-bottom:0}
   .menu-panel li a{display:flex;align-items:center;justify-content:space-between;padding:17px 2px;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none;font-family:var(--f-display);font-weight:600;font-size:1.15rem}
   .menu-panel li a .ico{width:20px;height:20px;color:var(--cyan)}
-  .menu-panel .btn{width:100%;justify-content:center;margin-top:20px}
 }
 
 @media (max-width:980px){
@@ -380,7 +380,6 @@ footer.site .legal b{color:var(--text)}
         <li><a href="#opiniones">Opiniones<svg class="ico"><use href="#i-arrow"/></svg></a></li>
         <li><a href="#visitenos">Cómo llegar<svg class="ico"><use href="#i-arrow"/></svg></a></li>
       </ul>
-      <a class="btn wa" data-wa="Hola, buenas. Vi su página y quisiera consultar por un equipo." href="#" target="_blank" rel="noopener"><svg class="ico fill"><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
     </div>
   </nav>
 </header>

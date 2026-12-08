@@ -80,16 +80,16 @@ section{padding:64px 0}
 .piece[hidden]{display:none}
 
 /* lightbox */
-dialog{border:0;padding:0;border-radius:18px;max-width:min(960px,94vw);width:100%;background:var(--paper);color:var(--ink);overflow:hidden}
+dialog{margin:auto;position:fixed;inset:0;height:fit-content;max-height:92vh;border:0;padding:0;border-radius:18px;max-width:min(960px,94vw);width:100%;background:var(--paper);color:var(--ink);overflow:hidden}
 dialog::backdrop{background:rgba(24,12,6,.72)}
 .lb{display:grid}
 .lb .im{background:#1a0d06;display:grid;place-items:center;max-height:62vh}
 .lb .im img{max-height:62vh;width:auto;max-width:100%;object-fit:contain}
-.lb .tx{padding:22px 24px 26px;overflow:auto;max-height:36vh}
+.lb .tx{padding:22px 24px 26px;overflow:auto;max-height:34vh}
 .lb h3{font-size:2rem;color:var(--walnut);margin-bottom:6px}
 .lb ul{margin:10px 0 14px;padding-left:1.1em;color:var(--mute);font-size:.95rem}
 .lb .med{font-size:.9rem;font-weight:600;margin-bottom:16px}
-.lb .x{position:absolute;right:12px;top:12px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,250,242,.92);cursor:pointer;display:grid;place-items:center;font-size:1.3rem}
+dialog .x{z-index:2;position:absolute;right:12px;top:12px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,250,242,.92);cursor:pointer;display:grid;place-items:center;font-size:1.3rem}
 
 /* hechos a medida */
 .custom{background:var(--ink);color:#f2e6d3}

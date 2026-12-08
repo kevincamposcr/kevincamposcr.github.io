@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vidrio Centro Grecia | Vidrio templado, aluminio y espejos</title>
+<meta name="description" content="Vidrio Centro Grecia: más de 30 años instalando vidrio templado y aluminio. Puertas de baño, barandales, ventanería, espejos y fachadas comerciales. Instalamos en todo el país.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#eef2ef">
+<link rel="icon" type="image/png" href="img/logo-vidrio-centro.png">
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* ===== Fuentes (alojadas en la carpeta fonts/, licencia OFL) ===== */
+@font-face{font-family:"Jost";src:url(fonts/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url(fonts/schibsted.woff2) format("woff2");font-weight:400 900;font-display:swap}
+
+/* ===== Colores y medidas: cambiar aquí cambia toda la página ===== */
+:root{
+  --ground:#eef2ef;      /* fondo: vidrio flotado claro */
+  --ground2:#e1e9e5;
+  --ink:#0f2622;         /* texto principal */
+  --mut:#3f5a54;         /* texto secundario */
+  --edge:#16463f;        /* verde del canto del vidrio (secciones oscuras) */
+  --edge2:#1f5a51;
+  --glint:#a9dccd;       /* brillo del canto */
+  --act:#f4a21a;         /* naranja del logo: solo para acciones */
+  --act2:#e08c00;
+  --onact:#1d1300;
+  --info:#1f78c1;        /* azul del logo: detalles informativos */
+  --line:#c9d6d0;
+  --fh:"Jost",system-ui,sans-serif;
+  --fb:"Schibsted Grotesk",system-ui,sans-serif;
+  --wrap:min(1320px,calc(100% - 40px));
+  --r:6px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:var(--edge2) var(--ground2);overflow-x:clip}
+body{font-family:var(--fb);font-size:17px;line-height:1.6;color:var(--ink);background:var(--ground);overflow-x:clip;caret-color:var(--act2)}
+::selection{background:var(--act);color:var(--onact)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2.5px solid var(--act);outline-offset:3px;border-radius:3px}
+h1,h2,h3{font-family:var(--fh);font-weight:600;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+p{text-wrap:pretty}
+.wrap{width:var(--wrap);margin-inline:auto}
+.i{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.i-fill{fill:currentColor;stroke:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+section{scroll-margin-top:84px}
+
+/* ===== Botones ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;padding:15px 24px;border-radius:var(--r);font-weight:700;font-size:.98rem;line-height:1.1;text-decoration:none;border:1.5px solid transparent;cursor:pointer;white-space:nowrap;transition:background .25s,border-color .25s,color .25s,transform .25s var(--ease),box-shadow .25s}
+.btn:active{transform:translateY(1px)}
+.btn-a{background:var(--act);color:var(--onact);box-shadow:0 10px 22px -12px rgba(224,140,0,.9)}
+.btn-a:hover{background:#ffb233}
+.btn-o{border-color:rgba(15,38,34,.28);background:rgba(255,255,255,.35)}
+.btn-o:hover{border-color:var(--ink);background:#fff}
+.btn-d{border-color:rgba(233,242,238,.35);color:#eaf3ef}
+.btn-d:hover{border-color:#eaf3ef;background:rgba(255,255,255,.06)}
+
+/* ===== Aviso de demostración ===== */
+.demo{background:var(--ink);color:#d9e8e2;font-size:.8rem;line-height:1.45;padding:8px 20px;text-align:center}
+.demo b{color:#fff;font-weight:600}
+
+/* ===== Encabezado ===== */
+.top{position:sticky;top:0;z-index:40;background:rgba(238,242,239,.86);backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.scrolled{border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:76px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.brand img{width:66px;height:auto}
+.brand span{font-family:var(--fh);font-weight:600;font-size:1.02rem;line-height:1.05;letter-spacing:-.01em}
+.brand small{display:block;font-family:var(--fb);font-weight:500;font-size:.72rem;color:var(--mut);letter-spacing:.01em;margin-top:3px}
+.nav{display:flex;gap:26px;margin-left:auto}
+.nav a{text-decoration:none;font-weight:500;font-size:.95rem;color:var(--mut);transition:color .2s}
+.nav a:hover{color:var(--ink)}
+.top-cta{display:flex;align-items:center;gap:16px}
+.tel{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;font-variant-numeric:tabular-nums}
+.top .btn{padding:12px 18px}
+.menu-b{display:none;margin-left:auto;background:none;border:1.5px solid var(--line);border-radius:var(--r);width:46px;height:46px;align-items:center;justify-content:center;cursor:pointer}
+.mnav{display:none}
+
+/* ===== Hero: el panel de vidrio sobre la pared de trabajos ===== */
+.hero{position:relative;padding:22px 0 0}
+.hero .wrap{position:relative}
+.wall{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;height:clamp(620px,calc(100svh - 140px),800px);background:var(--ground)}
+.wall figure{position:relative;overflow:hidden;border-radius:3px;background:var(--ground2)}
+.wall img{width:100%;height:100%;object-fit:cover}
+.wall figcaption{position:absolute;right:14px;bottom:14px;background:rgba(15,38,34,.72);color:#eef6f2;font-size:.78rem;font-weight:500;padding:6px 11px;border-radius:3px;backdrop-filter:blur(4px)}
+.wall figure:nth-child(2) img{object-position:70% 40%}
+.wall figure:first-child figcaption{display:none}
+.wall figure:nth-child(3) img{object-position:50% 50%}
+
+.pane{--pad:clamp(30px,3.4vw,52px);position:relative;border-radius:5px;
+  background:linear-gradient(135deg,rgba(246,251,249,.84),rgba(226,239,233,.76));
+  backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 0 0 1px rgba(47,143,126,.28),0 40px 80px -30px rgba(8,34,29,.55),0 6px 14px -6px rgba(8,34,29,.25),inset 0 1px 0 rgba(255,255,255,.95)}
+.pane::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:linear-gradient(112deg,transparent 0 36%,rgba(255,255,255,.38) 44%,transparent 52%)}
+/* Botones de acero inoxidable que sostienen el vidrio */
+.bolt{position:absolute;width:20px;height:20px;border-radius:50%;z-index:2;
+  background:radial-gradient(circle at 34% 30%,#ffffff 0,#e3e8e6 22%,#a9b3b0 58%,#6c7774 100%);
+  box-shadow:0 2px 3px rgba(0,0,0,.32),inset 0 -1px 1px rgba(0,0,0,.25),0 0 0 1px rgba(60,70,68,.35)}
+.bolt::after{content:"";position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f6f8f7,#9aa4a1)}
+.bolt.tl{top:16px;left:16px}.bolt.tr{top:16px;right:16px}.bolt.bl{bottom:16px;left:16px}.bolt.br{bottom:16px;right:16px}
+
+.hero .pane{position:absolute;left:clamp(20px,3.2vw,48px);top:50%;transform:translateY(-50%);width:min(620px,58%);padding:var(--pad) calc(var(--pad) + 6px);animation:install 1.1s var(--ease) both .15s}
+.hero .bolt{animation:tighten .7s var(--ease) both .75s}
+@keyframes install{from{transform:translateY(calc(-50% + 22px));box-shadow:0 0 0 1px rgba(47,143,126,.12),0 10px 20px -10px rgba(8,34,29,.2)}}
+@keyframes tighten{from{transform:scale(1.35) rotate(-40deg)}}
+.hero h1{font-size:clamp(2.4rem,4.2vw,4rem);margin-bottom:16px}
+.hero h1 em{font-style:normal;color:var(--edge2)}
+.lead{font-size:clamp(1.02rem,1.2vw,1.12rem);color:var(--mut);max-width:46ch;margin-bottom:22px}
+.ask{font-weight:600;font-size:.92rem;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{border:1.5px solid rgba(15,38,34,.22);background:rgba(255,255,255,.5);border-radius:999px;padding:8px 14px;font-size:.9rem;font-weight:500;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.chip:hover{border-color:var(--ink);background:#fff}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#f2f8f5}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.proof{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(15,38,34,.14);font-size:.88rem;color:var(--mut)}
+.proof span{display:inline-flex;align-items:center;gap:7px}
+.proof b{color:var(--ink);font-weight:700}
+.proof .star{color:var(--act2)}
+
+/* ===== Secciones ===== */
+.sec{padding:clamp(80px,10vw,140px) 0}
+.h2{font-size:clamp(2.1rem,4vw,3.5rem);margin-bottom:18px}
+.intro{color:var(--mut);font-size:1.08rem;max-width:58ch}
+.head{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+
+/* ===== Elija el vidrio ===== */
+.glass{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"stage head" "stage pick";grid-template-rows:auto 1fr;column-gap:clamp(32px,5vw,80px);row-gap:0}
+.g-head{grid-area:head;align-self:end}.stage{grid-area:stage}.g-pick{grid-area:pick;align-self:start}
+.stage{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:4/5;max-height:760px;background:var(--ground2)}
+.stage>img{width:100%;height:100%;object-fit:cover}
+.sample{position:absolute;left:30%;right:6%;top:5%;bottom:13%;border-radius:4px;transition:background .6s var(--ease),box-shadow .6s var(--ease)}
+.sample .frost{position:absolute;inset:0;border-radius:inherit;backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);transition:backdrop-filter .6s var(--ease),-webkit-backdrop-filter .6s var(--ease),background .6s var(--ease)}
+.sample .shine{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 0 30%,rgba(255,255,255,.32) 40%,transparent 50%);pointer-events:none}
+.sample{box-shadow:0 0 0 1px rgba(169,220,205,.9),0 0 0 3px rgba(31,90,81,.35),0 24px 40px -20px rgba(0,0,0,.5)}
+.sample .bolt{width:16px;height:16px}.sample .bolt::after{inset:5px}
+.sample .bolt.tl,.sample .bolt.tr{top:12px}.sample .bolt.bl,.sample .bolt.br{bottom:12px}
+.sample .bolt.tl,.sample .bolt.bl{left:12px}.sample .bolt.tr,.sample .bolt.br{right:12px}
+.sample .tag{position:absolute;left:50%;bottom:-48px;transform:translateX(-50%);background:var(--ink);color:#eef6f2;font-size:.8rem;font-weight:600;padding:7px 12px;border-radius:3px;white-space:nowrap}
+/* Tipos de vidrio */
+.sample[data-v="claro"] .frost{background:rgba(214,240,232,.07)}
+.sample[data-v="esmerilado"] .frost{background:rgba(247,250,249,.5);backdrop-filter:blur(14px) brightness(1.06);-webkit-backdrop-filter:blur(14px) brightness(1.06)}
+.sample[data-v="franjas"] .frost{background:rgba(247,250,249,.5);backdrop-filter:blur(14px) brightness(1.06);-webkit-backdrop-filter:blur(14px) brightness(1.06);
+  -webkit-mask-image:linear-gradient(to bottom,#000 0 14%,transparent 14% 16.5%,#000 16.5% 19%,transparent 19% 21.5%,#000 21.5% 24%,transparent 24% 26.5%,#000 26.5%);
+  mask-image:linear-gradient(to bottom,#000 0 14%,transparent 14% 16.5%,#000 16.5% 19%,transparent 19% 21.5%,#000 21.5% 24%,transparent 24% 26.5%,#000 26.5%)}
+.sample[data-v="humo"] .frost{background:rgba(38,32,26,.42);backdrop-filter:brightness(.72) sepia(.25);-webkit-backdrop-filter:brightness(.72) sepia(.25)}
+.sample[data-v="laminado"] .frost{background:rgba(190,230,215,.12)}
+.sample[data-v="laminado"]{box-shadow:0 0 0 1px rgba(169,220,205,1),0 0 0 4px rgba(31,90,81,.55),0 0 0 5px rgba(169,220,205,.8),0 24px 40px -20px rgba(0,0,0,.5)}
+.types{display:flex;flex-direction:column;border-top:1px solid var(--line);margin:30px 0}
+.type{display:grid;grid-template-columns:22px 1fr;gap:14px;align-items:start;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:16px 4px;cursor:pointer;transition:background .2s}
+.type:hover{background:rgba(255,255,255,.45)}
+.type .dot{width:14px;height:14px;border-radius:50%;margin-top:6px;border:1.5px solid var(--mut);transition:background .2s,border-color .2s,box-shadow .2s}
+.type[aria-pressed="true"] .dot{background:var(--act);border-color:var(--act2);box-shadow:0 0 0 4px rgba(244,162,26,.22)}
+.type strong{font-family:var(--fh);font-weight:600;font-size:1.25rem;display:block;line-height:1.2}
+.type span{display:block;color:var(--mut);font-size:.95rem;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s var(--ease),opacity .4s,margin .4s}
+.type[aria-pressed="true"] span{max-height:120px;opacity:1;margin-top:6px}
+
+/* ===== Servicios: lista tipo cuadro de obra ===== */
+.svc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(30px,5vw,80px);align-items:start}
+.rows{border-top:1.5px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);text-decoration:none;position:relative}
+.row h3{font-size:clamp(1.45rem,2.3vw,2rem);font-weight:500;transition:color .25s}
+.row p{color:var(--mut);margin-top:6px;max-width:56ch}
+.row .go{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.9rem;white-space:nowrap;padding:10px 14px;border:1.5px solid var(--line);border-radius:var(--r);transition:background .25s,border-color .25s}
+.row:hover .go,.row:focus-visible .go{background:var(--act);border-color:var(--act);color:var(--onact)}
+.row:hover h3{color:var(--edge2)}
+.row .thumb,.row .ph{display:none}
+.peek{position:sticky;top:110px;border-radius:4px;overflow:hidden;aspect-ratio:4/5;background:var(--ground2)}
+.peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .5s var(--ease),transform .9s var(--ease)}
+.peek img.on{opacity:1;transform:none}
+.peek .cap{position:absolute;left:14px;bottom:14px;right:14px;background:rgba(15,38,34,.75);color:#eef6f2;font-size:.82rem;padding:8px 12px;border-radius:3px}
+.peek .none{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;color:var(--mut);opacity:0;transition:opacity .4s}
+.peek .none.on{opacity:1}
+.peek .none svg{width:56px;height:56px;margin:0 auto 14px;stroke-width:1.2}
+
+/* ===== Proyecto destacado (campo verde canto) ===== */
+.project{background:var(--edge);color:#e6f1ec;position:relative;overflow:hidden}
+.project::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(169,220,205,.10),transparent 45%);pointer-events:none}
+.project .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(36px,6vw,96px);align-items:center}
+.project .h2{color:#fff}
+.project p{color:#bcd6cd;font-size:1.08rem;max-width:52ch}
+.scope{list-style:none;margin:28px 0 34px;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+.scope li{display:flex;gap:10px;align-items:center;color:#e6f1ec;font-weight:500}
+.scope svg{color:var(--glint)}
+.pics{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:8px;height:clamp(520px,58vw,720px)}
+.pics figure{position:relative;overflow:hidden;border-radius:3px;background:var(--edge2)}
+.pics figure:first-child{grid-row:1/3}
+.pics img{width:100%;height:100%;object-fit:cover}
+.pics figcaption{position:absolute;left:10px;bottom:10px;background:rgba(9,30,26,.78);font-size:.76rem;padding:5px 9px;border-radius:3px;color:#e6f1ec}
+
+/* ===== Galería ===== */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:9px 16px;font-weight:500;font-size:.92rem;cursor:pointer;transition:all .2s}
+.filters button:hover{border-color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#f2f8f5;border-color:var(--ink)}
+.grid{columns:4 260px;column-gap:10px}
+.grid button{display:block;width:100%;margin:0 0 10px;padding:0;border:0;background:var(--ground2);border-radius:3px;overflow:hidden;cursor:zoom-in;break-inside:avoid;position:relative}
+.grid img{width:100%;transition:transform .8s var(--ease)}
+.grid button:hover img{transform:scale(1.035)}
+.grid button span{position:absolute;left:10px;bottom:10px;right:10px;text-align:left;background:rgba(15,38,34,.76);color:#eef6f2;font-size:.78rem;padding:6px 10px;border-radius:3px;opacity:0;transform:translateY(6px);transition:all .35s var(--ease)}
+.grid button:hover span,.grid button:focus-visible span{opacity:1;transform:none}
+.grid button[hidden]{display:none}
+dialog.lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100dvh;margin:0}
+dialog.lb::backdrop{background:rgba(7,22,19,.92)}
+.lb-in{position:relative;width:100%;height:100%;display:grid;place-items:center;padding:60px 70px}
+.lb-in img{max-width:100%;max-height:calc(100dvh - 140px);width:auto;border-radius:3px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.lb-cap{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:#dfece7;font-size:.92rem}
+.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;display:grid;place-items:center;cursor:pointer}
+.lb button:hover{background:rgba(255,255,255,.16)}
+.lb .x{top:16px;right:16px}.lb .pv{left:16px;top:50%;transform:translateY(-50%)}.lb .nx{right:16px;top:50%;transform:translateY(-50%)}
+
+/* ===== Proceso ===== */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1.5px solid var(--ink)}
+.step{padding:28px 26px 8px 0;position:relative}
+.step+.step{padding-left:26px;border-left:1px solid var(--line)}
+.step svg{width:30px;height:30px;color:var(--edge2);stroke-width:1.5;margin-bottom:18px}
+.step h3{font-size:1.35rem;margin-bottom:8px;font-weight:600}
+.step p{color:var(--mut);font-size:.97rem}
+
+/* ===== Confianza ===== */
+.trust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center;padding:clamp(40px,5vw,64px);background:#fff;border-radius:6px;box-shadow:0 30px 60px -40px rgba(15,38,34,.4),0 0 0 1px var(--line)}
+.score{display:flex;align-items:baseline;gap:16px}
+.score b{font-family:var(--fh);font-weight:600;font-size:clamp(4.5rem,9vw,7rem);line-height:.9;letter-spacing:-.03em}
+.stars{display:flex;gap:3px;color:var(--act2);margin:10px 0 6px}
+.stars svg{width:20px;height:20px}
+.trust blockquote{font-family:var(--fh);font-size:clamp(1.4rem,2.3vw,1.9rem);font-weight:500;line-height:1.32;letter-spacing:-.01em}
+.trust cite{display:block;margin-top:14px;font-style:normal;color:var(--mut);font-size:.9rem}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;color:var(--mut);font-size:.95rem}
+.facts span{display:inline-flex;align-items:center;gap:8px}
+.facts svg{color:var(--info)}
+
+/* ===== Cotización ===== */
+.quote{background:var(--ink);color:#e6f1ec}
+.quote .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,96px);align-items:start}
+.quote .h2{color:#fff}
+.quote .intro{color:#b7cec6}
+.quote ul{list-style:none;margin-top:28px;display:grid;gap:12px}
+.quote li{display:flex;gap:10px;align-items:center;color:#d6e6e0}
+.quote li svg{color:var(--glint)}
+form.pane{background:linear-gradient(140deg,#f4f9f7,#e2ede8);padding:clamp(30px,3.4vw,48px) clamp(26px,3.4vw,48px);color:var(--ink)}
+.f{display:grid;gap:7px;margin-bottom:16px;align-content:start}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-weight:600;font-size:.9rem}
+input,select,textarea{width:100%;border:1.5px solid rgba(15,38,34,.22);background:rgba(255,255,255,.8);border-radius:var(--r);padding:13px 14px;font-size:1rem;transition:border-color .2s,box-shadow .2s}
+input::placeholder,textarea::placeholder{color:#5e7570}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--edge2);box-shadow:0 0 0 4px rgba(31,90,81,.15)}
+textarea{min-height:96px;resize:vertical}
+.err{color:#a1261b;font-size:.85rem;font-weight:500;display:none}
+.f.bad input,.f.bad select{border-color:#c2352a}
+.f.bad .err{display:block}
+form .btn{width:100%;margin-top:6px;padding:17px}
+.note{font-size:.84rem;color:var(--mut);margin-top:12px;text-align:center}
+
+/* ===== Contacto ===== */
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30px,5vw,70px);align-items:stretch}
+.info{display:grid;gap:26px;align-content:start}
+.info h3{font-size:1rem;font-family:var(--fb);font-weight:700;letter-spacing:0;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.info h3 svg{color:var(--edge2)}
+.info p,.info a{color:var(--mut)}
+.hours{display:grid;grid-template-columns:auto auto;gap:4px 24px;font-variant-numeric:tabular-nums;color:var(--mut);width:max-content}
+.hours .today{color:var(--ink);font-weight:700}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--ground2);margin-top:10px}
+.status i{width:8px;height:8px;border-radius:50%;background:#8a9a95}
+.status.open i{background:#1b9a5a;box-shadow:0 0 0 4px rgba(27,154,90,.18)}
+.map{border-radius:6px;overflow:hidden;min-height:420px;background:var(--ground2);box-shadow:0 0 0 1px var(--line)}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;display:block;filter:saturate(.85)}
+.maplinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+
+/* ===== Pie ===== */
+footer{background:#0b1d1a;color:#a9c2ba;padding:60px 0 110px;font-size:.92rem}
+footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:start}
+.flogo{background:#fff;border-radius:6px;padding:10px 12px;display:inline-block}
+.flogo img{width:84px}
+footer a{color:#e2eee9}
+footer .fine{grid-column:1/-1;border-top:1px solid rgba(169,194,186,.18);padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.84rem}
+.fcols{display:flex;gap:48px;flex-wrap:wrap}
+.fcols div{display:grid;gap:6px;align-content:start}
+.fcols b{color:#fff;font-weight:600;margin-bottom:4px}
+
+/* ===== Barra flotante en celular ===== */
+.dock{display:none}
+
+/* ===== Adaptación a pantallas ===== */
+@media (max-width:1080px){
+  .nav{display:none}
+  .tel span{display:none}
+  .hero .pane{width:min(600px,72%)}
+}
+@media (max-width:860px){
+  body{font-size:16.5px}
+  .top .wrap{height:66px}
+  .top-cta{display:none}
+  .menu-b{display:inline-flex}
+  .mnav{position:fixed;inset:66px 0 auto 0;z-index:39;background:var(--ground);border-bottom:1px solid var(--line);padding:10px 20px 22px;flex-direction:column}
+  .mnav.open{display:flex}
+  .mnav a{padding:14px 2px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600;font-size:1.1rem}
+  .mnav .btn{margin-top:16px}
+  .hero{padding-top:12px}
+  .wall{height:200px;grid-template-columns:1fr 1fr 1fr;gap:5px}
+  .hero .lead{font-size:1rem;margin-bottom:18px}
+  .chips{gap:6px;margin-bottom:18px}.chip{padding:7px 10px;font-size:.84rem}
+  .d-long{display:none}
+  .hero h1{font-size:2.3rem;margin-bottom:12px}
+  .head{gap:18px}
+  .wall figcaption{display:none}
+  .hero .pane{position:relative;left:auto;top:auto;transform:none;width:auto;margin:-56px 10px 0;padding:38px 26px 32px;animation-name:install-m}
+  @keyframes install-m{from{transform:translateY(22px)}}
+  .glass{grid-template-columns:1fr;grid-template-areas:"head" "stage" "pick";grid-template-rows:auto}
+  .g-head{margin-bottom:28px}
+  .head,.svc,.project .wrap,.quote .wrap,.visit,.trust{grid-template-columns:1fr}
+  .peek{display:none}
+  .row{grid-template-columns:88px minmax(0,1fr);align-items:start}
+  .row .thumb{display:block;width:88px;height:110px;object-fit:cover;border-radius:3px;grid-row:1/3}
+  .row .go{grid-column:2;justify-self:start;margin-top:4px}
+  .row .ph{width:88px;height:110px;border-radius:3px;background:var(--ground2);grid-row:1/3;display:grid;place-items:center;color:var(--edge2)}
+  .row .ph svg{width:30px;height:30px;stroke-width:1.3}
+  .pics{height:auto;grid-template-rows:auto auto}
+  .pics figure{aspect-ratio:3/4}
+  .pics figure:first-child{aspect-ratio:auto;grid-row:1/3}
+  .scope{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .step:nth-child(3){padding-left:0;border-left:0}
+  .step{padding-bottom:20px}
+  .stage{max-height:none}
+  .sample .tag{bottom:-42px}
+  .f2{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr}
+  .dock{display:flex;transform:translateY(140%);transition:transform .45s var(--ease);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:45;gap:8px;padding:8px;border-radius:10px;background:rgba(238,242,239,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 14px 30px -12px rgba(8,34,29,.45),0 0 0 1px var(--line)}
+  .dock.show{transform:none}
+  .dock .btn{flex:1;padding:14px 10px}
+  .dock .btn-o{flex:0 0 auto;width:54px;padding:0}
+}
+@media (max-width:520px){
+  .steps{grid-template-columns:1fr}
+  .step,.step+.step{padding-left:0;border-left:0;border-bottom:1px solid var(--line)}
+  .grid{columns:2;column-gap:6px}.grid button{margin-bottom:6px}
+  .grid button span{display:none}
+  .lb-in{padding:60px 12px}
+  .lb .pv,.lb .nx{top:auto;bottom:60px;transform:none}
+  .score b{font-size:4.6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<!-- Íconos de línea (estilo Lucide) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path class="i-fill" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 13h6"/><path d="M9 17h4"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path class="i-fill" d="M11.53 2.3a.53.53 0 0 1 .95 0l2.31 4.68a2.12 2.12 0 0 0 1.6 1.16l5.16.76a.53.53 0 0 1 .3.9l-3.74 3.64a2.12 2.12 0 0 0-.61 1.88l.88 5.14a.53.53 0 0 1-.77.56l-4.62-2.43a2.12 2.12 0 0 0-1.97 0L6.4 21.01a.53.53 0 0 1-.77-.56l.88-5.14a2.12 2.12 0 0 0-.61-1.88L2.16 9.8a.53.53 0 0 1 .3-.91l5.16-.75a2.12 2.12 0 0 0 1.6-1.16z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol>
+  <symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11 22 2l-9 19-2-8-8-2z"/></symbol>
+  <symbol id="i-mirror" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="m9 8 3-3"/><path d="m9 12 6-6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m2 12 9.17 4.17a2 2 0 0 0 1.66 0L22 12"/><path d="m2 17 9.17 4.17a2 2 0 0 0 1.66 0L22 17"/></symbol>
+  <symbol id="i-shutter" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 7h18"/><path d="M3 11h18"/><path d="M3 15h18"/><path d="M10 19h4"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+</svg>
+
+<div class="demo" role="note"><b>Propuesta de demostración</b> para Vidrio Centro Grecia<span class="d-long">, preparada por Kevin Campos Vega con información y fotos de sus redes públicas</span>. No es el sitio oficial.</div>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Vidrio Centro Grecia, inicio">
+      <img src="img/logo-vidrio-centro.png" width="240" height="188" alt="Logo de Vidrio Centro">
+      <span>Vidrio Centro<small>Grecia · desde hace más de 30 años</small></span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#vidrio">Tipos de vidrio</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#proyecto">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="top-cta">
+      <a class="tel" href="tel:+50624946753"><svg class="i"><use href="#i-phone"/></svg><span>2494 6753</span></a>
+      <a class="btn btn-a" href="#cotizar">Cotizar</a>
+    </div>
+    <button class="menu-b" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><svg class="i"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Menú">
+  <a href="#vidrio">Tipos de vidrio</a>
+  <a href="#servicios">Servicios</a>
+  <a href="#trabajos">Trabajos</a>
+  <a href="#proyecto">Proyectos</a>
+  <a href="#contacto">Contacto</a>
+  <a class="btn btn-a" href="#cotizar">Pedir cotización</a>
+</nav>
+
+<main id="inicio">
+
+<!-- ===== Hero ===== -->
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="wall">
+      <figure><img src="img/bano-panel-fijo.webp" width="660" height="825" alt="Baño con panel fijo de vidrio templado transparente" fetchpriority="high"><figcaption>Baños</figcaption></figure>
+      <figure><img src="img/edificio-calle-blancos.webp" width="573" height="825" alt="Edificio en Calle Blancos con ventanería y fachada de vidrio instaladas por Vidrio Centro" fetchpriority="high"><figcaption>Edificios y fachadas</figcaption></figure>
+      <figure><img src="img/escalera-vidrio-flotante.webp" width="660" height="825" alt="Escalera con barandal de vidrio templado y pasamanos de acero inoxidable" fetchpriority="high"><figcaption>Escaleras y barandales</figcaption></figure>
+    </div>
+
+    <div class="pane" id="panel">
+      <i class="bolt tl"></i><i class="bolt tr"></i><i class="bolt bl"></i><i class="bolt br"></i>
+      <h1 id="h1">Vidrio que se ve bien y <em>da seguridad.</em></h1>
+      <p class="lead">Más de 30 años instalando vidrio templado y aluminio desde Grecia para todo el país: puertas de baño, barandales, ventanería, espejos y fachadas comerciales.</p>
+      <p class="ask" id="ask">¿Qué necesita cotizar?</p>
+      <div class="chips" role="group" aria-labelledby="ask">
+        <button class="chip" type="button" aria-pressed="true" data-s="Puerta de baño">Puerta de baño</button>
+        <button class="chip" type="button" aria-pressed="false" data-s="Barandal">Barandal</button>
+        <button class="chip" type="button" aria-pressed="false" data-s="Ventanas o puertas de aluminio">Ventanas</button>
+        <button class="chip" type="button" aria-pressed="false" data-s="Espejo">Espejo</button>
+        <button class="chip" type="button" aria-pressed="false" data-s="Fachada o local comercial">Fachada o local</button>
+        <button class="chip" type="button" aria-pressed="false" data-s="Otro trabajo en vidrio o aluminio">Otro</button>
+      </div>
+      <div class="acts">
+        <a class="btn btn-a" id="heroWa" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Cotizar por WhatsApp</a>
+        <a class="btn btn-o" href="tel:+50624946753"><svg class="i"><use href="#i-phone"/></svg>2494 6753</a>
+      </div>
+      <div class="proof">
+        <span><svg class="i star"><use href="#i-star"/></svg><b>4.7</b> en Google · 95 opiniones</span>
+        <span><svg class="i"><use href="#i-shield"/></svg><b>+30 años</b> de experiencia</span>
+        <span><svg class="i"><use href="#i-truck"/></svg>Instalamos en todo el país</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Elija el vidrio (interactivo) ===== -->
+<section class="sec" id="vidrio" aria-labelledby="h-vidrio">
+  <div class="wrap glass">
+    <div class="g-head">
+      <h2 class="h2" id="h-vidrio">Elija el vidrio y vea cómo cambia el espacio.</h2>
+      <p class="intro">Toque cada tipo para probarlo sobre el baño. Le ayudamos a escoger el que mejor funciona para su casa o negocio, con la privacidad y la seguridad que necesita.</p>
+    </div>
+    <div class="stage">
+      <img src="img/bano-panel-fijo.webp" width="660" height="825" alt="Baño con ducha, usado para mostrar cómo se ve cada tipo de vidrio" loading="lazy">
+      <div class="sample" id="sample" data-v="esmerilado" aria-hidden="true">
+        <div class="frost"></div><div class="shine"></div>
+        <i class="bolt tl"></i><i class="bolt tr"></i><i class="bolt bl"></i><i class="bolt br"></i>
+        <div class="tag" id="sampleTag">Esmerilado</div>
+      </div>
+    </div>
+    <div class="g-pick">
+      <div class="types" role="group" aria-label="Tipos de vidrio">
+        <button class="type" type="button" data-v="claro" aria-pressed="false"><i class="dot"></i><div><strong>Transparente templado</strong><span>Deja pasar toda la luz y hace ver el espacio más amplio. Ideal para barandales, divisiones y puertas de baño modernas.</span></div></button>
+        <button class="type" type="button" data-v="esmerilado" aria-pressed="true"><i class="dot"></i><div><strong>Esmerilado</strong><span>Privacidad total sin perder luz. Ideal para puertas de baño, oficinas y ventanas a la calle.</span></div></button>
+        <button class="type" type="button" data-v="franjas" aria-pressed="false"><i class="dot"></i><div><strong>Esmerilado con franjas</strong><span>Privacidad con un detalle de diseño: franjas transparentes que le dan un acabado elegante a la ducha.</span></div></button>
+        <button class="type" type="button" data-v="humo" aria-pressed="false"><i class="dot"></i><div><strong>Oscuro o bronce</strong><span>Controla el sol y da un aspecto sobrio. Muy usado en fachadas, puertas de locales y ventanas grandes.</span></div></button>
+        <button class="type" type="button" data-v="laminado" aria-pressed="false"><i class="dot"></i><div><strong>Laminado de seguridad</strong><span>Dos láminas de vidrio unidas por una película: si se quiebra, los pedazos quedan pegados. Para barandales, cielos y vitrinas.</span></div></button>
+      </div>
+      <a class="btn btn-a" id="glassWa" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Cotizar con vidrio esmerilado</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Servicios ===== -->
+<section class="sec" id="servicios" aria-labelledby="h-serv" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h2" id="h-serv">Todo en vidrio y aluminio, medido e instalado por el mismo equipo.</h2>
+      <p class="intro">Fabricamos a la medida de su espacio y lo instalamos nosotros mismos. Elija un servicio y le enviamos la consulta lista por WhatsApp.</p>
+    </div>
+    <div class="svc">
+      <div class="rows" id="rows">
+        <a class="row" href="#" data-s="Puertas o divisiones de baño" data-img="img/ducha-corrediza-esquinera.webp" data-cap="Ducha esquinera con puertas corredizas">
+          <img class="thumb" src="img/ducha-corrediza-esquinera.webp" width="621" height="775" alt="" loading="lazy">
+          <div><h3>Puertas y divisiones de baño</h3><p>Corredizas, abatibles o panel fijo, en vidrio templado transparente, esmerilado o con franjas.</p></div>
+          <span class="go">Cotizar <svg class="i"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="row" href="#" data-s="Barandal de vidrio o acero inoxidable" data-img="img/escalera-vidrio-fuente.webp" data-cap="Barandal en vidrio templado con pasamanos de acero inoxidable">
+          <img class="thumb" src="img/escalera-vidrio-fuente.webp" width="660" height="825" alt="" loading="lazy">
+          <div><h3>Barandales</h3><p>En vidrio templado de 10 mm con accesorios de acero inoxidable, o barandal completo en acero inoxidable para gradas, balcones y terrazas.</p></div>
+          <span class="go">Cotizar <svg class="i"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="row" href="#" data-s="Ventanería o puertas de aluminio" data-img="img/edificio-calle-blancos.webp" data-cap="Ventanería corrediza y ventilas en aluminio">
+          <img class="thumb" src="img/edificio-calle-blancos.webp" width="573" height="825" alt="" loading="lazy">
+          <div><h3>Ventanería y puertas de aluminio</h3><p>Ventanas corredizas, ventilas y puertas para casas, oficinas y locales.</p></div>
+          <span class="go">Cotizar <svg class="i"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="row" href="#" data-s="Fachada comercial o tapasoles" data-img="img/tapasoles-aluminio.webp" data-cap="Tapasoles de aluminio en fachada">
+          <img class="thumb" src="img/tapasoles-aluminio.webp" width="619" height="825" alt="" loading="lazy">
+          <div><h3>Fachadas comerciales y tapasoles</h3><p>Fachadas en vidrio templado, puertas de lujo y tapasoles de aluminio para controlar el sol.</p></div>
+          <span class="go">Cotizar <svg class="i"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="row" href="#" data-s="Espejo a la medida" data-icon="i-mirror" data-cap="Espejos biselados a la medida">
+          <span class="ph thumb-ph"><svg class="i"><use href="#i-mirror"/></svg></span>
+          <div><h3>Espejos</h3><p>Espejos biselados a la medida para baños, salas, gimnasios y locales.</p></div>
+          <span class="go">Cotizar <svg class="i"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="row" href="#" data-s="Vidrio especial (templado o laminado)" data-icon="i-layers" data-cap="Vidrio templado y laminado de seguridad">
+          <span class="ph thumb-ph"><svg class="i"><use href="#i-layers"/></svg></span>
+          <div><h3>Vidrios especiales</h3><p>Templado y laminado de seguridad, cortados a la medida para mesas, vitrinas, cielos y repisas.</p></div>
+          <span class="go">Cotizar <svg class="i"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="row" href="#" data-s="Cortina arrollable" data-icon="i-shutter" data-cap="Cortinas arrollables para locales y bodegas">
+          <span class="ph thumb-ph"><svg class="i"><use href="#i-shutter"/></svg></span>
+          <div><h3>Cortinas arrollables</h3><p>Seguridad para locales comerciales, bodegas y garajes.</p></div>
+          <span class="go">Cotizar <svg class="i"><use href="#i-arrow"/></svg></span>
+        </a>
+      </div>
+      <div class="peek" id="peek" aria-hidden="true">
+        <img class="on" src="img/ducha-corrediza-esquinera.webp" width="621" height="775" alt="" loading="lazy">
+        <img src="img/escalera-vidrio-fuente.webp" width="660" height="825" alt="" loading="lazy">
+        <img src="img/edificio-calle-blancos.webp" width="573" height="825" alt="" loading="lazy">
+        <img src="img/tapasoles-aluminio.webp" width="619" height="825" alt="" loading="lazy">
+        <div class="none"><div><svg class="i"><use id="peekIcon" href="#i-mirror"/></svg><p id="peekTxt"></p></div></div>
+        <div class="cap" id="peekCap">Ducha esquinera con puertas corredizas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Proyecto destacado ===== -->
+<section class="sec project" id="proyecto" aria-labelledby="h-proy">
+  <div class="wrap">
+    <div>
+      <h2 class="h2" id="h-proy">Un edificio completo en Calle Blancos, San José.</h2>
+      <p>Suministramos todos los vidrios y el aluminio del edificio. La misma calidad que ponemos en la puerta de baño de su casa, a escala de obra.</p>
+      <ul class="scope">
+        <li><svg class="i"><use href="#i-check"/></svg>Ventanas corredizas</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Ventilas</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Fachada templada</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Puertas de lujo</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Tapasoles de aluminio</li>
+      </ul>
+      <a class="btn btn-a" id="obraWa" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Cotizar un proyecto de obra</a>
+    </div>
+    <div class="pics">
+      <figure><img src="img/edificio-calle-blancos.webp" width="573" height="825" alt="Fachada del edificio en Calle Blancos con ventanería de aluminio y vidrio" loading="lazy"><figcaption>Fachada y ventanería</figcaption></figure>
+      <figure><img src="img/tapasoles-aluminio.webp" width="619" height="825" alt="Tapasoles de aluminio instalados en el edificio" loading="lazy"><figcaption>Tapasoles</figcaption></figure>
+      <figure><img src="img/puertas-vidrio-oscuro.webp" width="619" height="825" alt="Puertas y cerramiento en vidrio oscuro durante la obra" loading="lazy"><figcaption>Puertas de vidrio</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Galería ===== -->
+<section class="sec" id="trabajos" aria-labelledby="h-trab">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h2" id="h-trab">Trabajos reales, hechos por nosotros.</h2>
+      <div class="filters" role="group" aria-label="Filtrar trabajos">
+        <button type="button" aria-pressed="true" data-f="todo">Todos</button>
+        <button type="button" aria-pressed="false" data-f="bano">Baños</button>
+        <button type="button" aria-pressed="false" data-f="escalera">Escaleras y barandales</button>
+        <button type="button" aria-pressed="false" data-f="comercial">Comercial</button>
+      </div>
+    </div>
+    <div class="grid" id="grid">
+      <button type="button" data-c="escalera"><img src="img/escalera-vidrio-flotante.webp" width="660" height="825" alt="Barandal de vidrio templado en escalera flotante" loading="lazy"><span>Barandal de vidrio en escalera flotante</span></button>
+      <button type="button" data-c="bano"><img src="img/ducha-franjas.webp" width="660" height="825" alt="Panel de ducha en vidrio esmerilado con franjas transparentes" loading="lazy"><span>Ducha en vidrio esmerilado con franjas</span></button>
+      <button type="button" data-c="comercial"><img src="img/edificio-calle-blancos.webp" width="573" height="825" alt="Edificio con ventanería de aluminio y vidrio en Calle Blancos" loading="lazy"><span>Edificio en Calle Blancos, San José</span></button>
+      <button type="button" data-c="bano"><img src="img/bano-panel-fijo.webp" width="660" height="825" alt="Panel fijo de vidrio transparente en baño" loading="lazy"><span>Panel fijo transparente en baño</span></button>
+      <button type="button" data-c="escalera"><img src="img/baranda-inox-escalera.webp" width="1100" height="823" alt="Barandal de acero inoxidable en escalera exterior" loading="lazy"><span>Barandal de acero inoxidable exterior</span></button>
+      <button type="button" data-c="escalera"><img src="img/escalera-vidrio-fuente.webp" width="660" height="825" alt="Barandal de vidrio con pasamanos de acero inoxidable junto a fuente" loading="lazy"><span>Vidrio templado con pasamanos de acero</span></button>
+      <button type="button" data-c="bano"><img src="img/ducha-corrediza-esquinera.webp" width="621" height="775" alt="Ducha esquinera con puertas corredizas de vidrio" loading="lazy"><span>Ducha esquinera corrediza</span></button>
+      <button type="button" data-c="comercial"><img src="img/tapasoles-aluminio.webp" width="619" height="825" alt="Tapasoles de aluminio en fachada de edificio" loading="lazy"><span>Tapasoles de aluminio</span></button>
+      <button type="button" data-c="escalera"><img src="img/baranda-vidrio-segundo-piso.webp" width="619" height="825" alt="Barandal de vidrio templado en segundo piso" loading="lazy"><span>Barandal de vidrio en segundo piso</span></button>
+      <button type="button" data-c="bano"><img src="img/ducha-esmerilada.webp" width="660" height="825" alt="Ducha con panel de vidrio esmerilado" loading="lazy"><span>Ducha con panel esmerilado</span></button>
+      <button type="button" data-c="escalera"><img src="img/escalera-vidrio-contrapicada.webp" width="660" height="825" alt="Escalera con barandal de vidrio vista desde abajo" loading="lazy"><span>Escalera con barandal de vidrio</span></button>
+      <button type="button" data-c="comercial"><img src="img/puertas-vidrio-oscuro.webp" width="619" height="825" alt="Cerramiento con puertas de vidrio oscuro" loading="lazy"><span>Puertas de vidrio oscuro</span></button>
+      <button type="button" data-c="escalera"><img src="img/baranda-vidrio-gradas.webp" width="619" height="825" alt="Barandal de vidrio en gradas interiores" loading="lazy"><span>Barandal de vidrio en gradas</span></button>
+      <button type="button" data-c="escalera"><img src="img/pasamanos-inox-gradas.webp" width="619" height="825" alt="Pasamanos de acero inoxidable en gradas" loading="lazy"><span>Pasamanos de acero inoxidable</span></button>
+    </div>
+  </div>
+</section>
+<dialog class="lb" id="lb" aria-label="Foto ampliada">
+  <div class="lb-in">
+    <img id="lbImg" src="img/escalera-vidrio-flotante.webp" width="660" height="825" alt="">
+    <p class="lb-cap" id="lbCap"></p>
+    <button class="x" type="button" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
+    <button class="pv" type="button" aria-label="Foto anterior"><svg class="i"><use href="#i-left"/></svg></button>
+    <button class="nx" type="button" aria-label="Foto siguiente"><svg class="i"><use href="#i-right"/></svg></button>
+  </div>
+</dialog>
+
+<!-- ===== Proceso ===== -->
+<section class="sec" aria-labelledby="h-proc" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h2" id="h-proc">Así de simple es trabajar con nosotros.</h2>
+      <p class="intro">Sin vueltas: usted nos cuenta qué necesita y nosotros nos encargamos del resto, de la medida a la instalación.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><svg class="i"><use href="#i-msg"/></svg><h3>Nos escribe</h3><p>Por WhatsApp, con una foto del espacio y las medidas aproximadas.</p></div>
+      <div class="step"><svg class="i"><use href="#i-ruler"/></svg><h3>Medimos</h3><p>Coordinamos la visita para tomar las medidas exactas y recomendarle el vidrio adecuado.</p></div>
+      <div class="step"><svg class="i"><use href="#i-file"/></svg><h3>Cotizamos</h3><p>Le enviamos una cotización clara, con materiales y acabados.</p></div>
+      <div class="step"><svg class="i"><use href="#i-tool"/></svg><h3>Instalamos</h3><p>Fabricamos a la medida e instalamos con nuestro propio equipo, en cualquier parte del país.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Confianza ===== -->
+<section class="sec" aria-labelledby="h-conf" style="padding-top:0">
+  <div class="wrap">
+    <div class="trust">
+      <div>
+        <h2 class="sr" id="h-conf">Lo que dicen nuestros clientes</h2>
+        <div class="score"><b>4.7</b><div><div class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><span>95 opiniones en Google</span></div></div>
+        <div class="facts">
+          <span><svg class="i"><use href="#i-shield"/></svg>Más de 30 años</span>
+          <span><svg class="i"><use href="#i-truck"/></svg>Todo el país</span>
+          <span><svg class="i"><use href="#i-pin"/></svg>Taller en Grecia centro</span>
+        </div>
+      </div>
+      <div>
+        <blockquote>«Me repararon unas puertas de vidrio y el trabajo quedó perfecto.»</blockquote>
+        <cite>Reseña de un cliente en Facebook</cite>
+        <p style="margin-top:22px"><a class="btn btn-o" href="https://www.google.com/search?q=Vidrio+Centro+Grecia+S.A." target="_blank" rel="noopener">Ver opiniones en Google <svg class="i"><use href="#i-out"/></svg></a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Cotización ===== -->
+<section class="sec quote" id="cotizar" aria-labelledby="h-cot">
+  <div class="wrap">
+    <div>
+      <h2 class="h2" id="h-cot">Pida su cotización hoy.</h2>
+      <p class="intro">Complete estos datos y se abre WhatsApp con su consulta lista para enviar.</p>
+      <ul>
+        <li><svg class="i"><use href="#i-check"/></svg>Sin compromiso</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Puede adjuntar fotos en el chat</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Le recomendamos el vidrio adecuado</li>
+      </ul>
+    </div>
+    <form class="pane" id="form" novalidate>
+      <i class="bolt tl"></i><i class="bolt tr"></i><i class="bolt bl"></i><i class="bolt br"></i>
+      <div class="f"><label for="q-tipo">¿Qué necesita?</label>
+        <select id="q-tipo" required>
+          <option value="">Elija un trabajo</option>
+          <option>Puertas o divisiones de baño</option>
+          <option>Barandal de vidrio o acero inoxidable</option>
+          <option>Ventanería o puertas de aluminio</option>
+          <option>Fachada comercial o tapasoles</option>
+          <option>Espejo a la medida</option>
+          <option>Vidrio especial (templado o laminado)</option>
+          <option>Cortina arrollable</option>
+          <option>Otro trabajo</option>
+        </select>
+        <span class="err">Elija el tipo de trabajo.</span></div>
+      <div class="f2">
+        <div class="f"><label for="q-med">Medidas aproximadas</label><input id="q-med" placeholder="Ej. 1,20 × 1,90 m"></div>
+        <div class="f"><label for="q-lugar">Lugar de instalación</label><input id="q-lugar" placeholder="Ej. Grecia, San Roque" required><span class="err">Indique el cantón o la zona.</span></div>
+      </div>
+      <div class="f"><label for="q-nom">Su nombre</label><input id="q-nom" autocomplete="name" required><span class="err">Escriba su nombre.</span></div>
+      <div class="f"><label for="q-com">Detalles (opcional)</label><textarea id="q-com" placeholder="Ej. Quiero la puerta corrediza en vidrio esmerilado"></textarea></div>
+      <button class="btn btn-a" type="submit"><svg class="i"><use href="#i-wa"/></svg>Enviar por WhatsApp</button>
+      <p class="note">En esta demostración el mensaje llega a un número de prueba; en la versión final llega al WhatsApp de Vidrio Centro.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ===== Contacto ===== -->
+<section class="sec" id="contacto" aria-labelledby="h-cont">
+  <div class="wrap">
+    <h2 class="h2" id="h-cont" style="margin-bottom:clamp(36px,5vw,56px)">Visítenos en Grecia centro.</h2>
+    <div class="visit">
+      <div class="info">
+        <div><h3><svg class="i"><use href="#i-pin"/></svg>Dirección</h3><p>150 metros sur del Servicentro Alvarado y Molina, Grecia centro, Alajuela.</p>
+          <div class="maplinks" style="margin-top:12px">
+            <a class="btn btn-o" href="https://www.google.com/maps/search/?api=1&amp;query=Vidrio+Centro+Grecia+S.A." target="_blank" rel="noopener"><svg class="i"><use href="#i-pin"/></svg>Google Maps</a>
+            <a class="btn btn-o" href="https://waze.com/ul?q=Vidrio%20Centro%20Grecia&amp;navigate=yes" target="_blank" rel="noopener"><svg class="i"><use href="#i-nav"/></svg>Waze</a>
+          </div></div>
+        <div><h3><svg class="i"><use href="#i-clock"/></svg>Horario</h3>
+          <div class="hours" id="hours">
+            <span data-d="1">Lunes a viernes</span><span data-d="1">7:00 a. m. – 5:00 p. m.</span>
+            <span data-d="6">Sábado</span><span data-d="6">7:00 a. m. – 12:00 m. d.</span>
+            <span data-d="0">Domingo</span><span data-d="0">Cerrado</span>
+          </div>
+          <span class="status" id="status"><i></i><span>Horario de oficina</span></span></div>
+        <div><h3><svg class="i"><use href="#i-phone"/></svg>Contacto</h3>
+          <p><a href="tel:+50624946753">2494 6753</a> · <a href="mailto:vidriocentrogrecia@gmail.com">vidriocentrogrecia@gmail.com</a></p>
+          <p style="margin-top:4px"><a href="https://www.facebook.com/profile.php?id=100063767310902" target="_blank" rel="noopener">Facebook: Vidrio Centro Grecia</a></p></div>
+      </div>
+      <div class="map"><iframe title="Mapa de Vidrio Centro Grecia" src="https://maps.google.com/maps?q=Vidrio%20Centro%20Grecia%20S.A.&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="flogo"><img src="img/logo-vidrio-centro.png" width="240" height="188" alt="Vidrio Centro" loading="lazy"></span>
+    <p style="max-width:44ch">Vidrio Centro Grecia S.A. Venta e instalación de vidrio y aluminio desde Grecia para todo Costa Rica.</p>
+    <div class="fcols">
+      <div><b>Visítenos</b><span>Grecia centro, Alajuela</span><span>L a V 7 a. m. – 5 p. m.</span><span>Sábado 7 a. m. – 12 m. d.</span></div>
+      <div><b>Contacto</b><a href="tel:+50624946753">2494 6753</a><a href="#cotizar">Cotizar por WhatsApp</a></div>
+    </div>
+    <div class="fine">
+      <span>Propuesta de demostración: no es el sitio oficial. Fotos y datos tomados de las redes públicas de Vidrio Centro Grecia.</span>
+      <span>Diseñado por Kevin Campos Vega</span>
+    </div>
+  </div>
+</footer>
+
+<div class="dock" aria-label="Acciones rápidas">
+  <a class="btn btn-o" href="tel:+50624946753" aria-label="Llamar al 2494 6753"><svg class="i"><use href="#i-phone"/></svg></a>
+  <a class="btn btn-a" id="dockWa" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Cotizar por WhatsApp</a>
+</div>
+
+<script>
+/* Número de WhatsApp: en la demo es el de prueba (Kevin). En la versión final: 50661366604 (Vidrio Centro) */
+const NUM='50670323812';
+const wa=t=>'https://wa.me/'+NUM+'?text='+encodeURIComponent(t);
+const hola='Hola, Vidrio Centro. ';
+
+/* Encabezado con línea al hacer scroll */
+const top_=document.getElementById('top');
+addEventListener('scroll',()=>top_.classList.toggle('scrolled',scrollY>8),{passive:true});
+
+/* Menú en celular */
+const mb=document.querySelector('.menu-b'),mn=document.getElementById('mnav');
+mb.addEventListener('click',()=>{const o=mn.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')});
+mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mn.classList.remove('open');mb.setAttribute('aria-expanded','false')}));
+
+/* Hero: elegir trabajo y cotizar */
+let sel='Puerta de baño';
+const heroWa=document.getElementById('heroWa');
+const setHero=()=>heroWa.href=wa(hola+'Quisiera cotizar: '+sel+'. ¿Me pueden ayudar?');
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));
+  c.setAttribute('aria-pressed','true');sel=c.dataset.s;setHero();
+}));
+setHero();
+const dock=document.querySelector('.dock');
+new IntersectionObserver(([e])=>dock.classList.toggle('show',!e.isIntersecting&&e.boundingClientRect.top<0)).observe(heroWa);
+document.getElementById('dockWa').href=wa(hola+'Quisiera una cotización.');
+document.getElementById('obraWa').href=wa(hola+'Quisiera cotizar vidrio y aluminio para un proyecto de construcción.');
+
+/* Elija el vidrio */
+const sample=document.getElementById('sample'),tag=document.getElementById('sampleTag'),gw=document.getElementById('glassWa');
+const names={claro:'transparente templado',esmerilado:'esmerilado',franjas:'esmerilado con franjas',humo:'oscuro o bronce',laminado:'laminado de seguridad'};
+const label={claro:'Transparente',esmerilado:'Esmerilado',franjas:'Con franjas',humo:'Oscuro / bronce',laminado:'Laminado'};
+const setGlass=v=>{sample.dataset.v=v;tag.textContent=label[v];
+  gw.innerHTML='<svg class="i"><use href="#i-wa"/></svg>Cotizar con vidrio '+names[v];
+  gw.href=wa(hola+'Me interesa el vidrio '+names[v]+'. Quisiera una cotización.');};
+document.querySelectorAll('.type').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.type').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');setGlass(b.dataset.v);
+}));
+setGlass('esmerilado');
+
+/* Servicios: vista previa y enlace de cotización */
+const peekImgs=[...document.querySelectorAll('#peek img')],none=document.querySelector('#peek .none'),cap=document.getElementById('peekCap');
+document.querySelectorAll('.row').forEach(r=>{
+  r.href=wa(hola+'Quisiera cotizar: '+r.dataset.s+'.');r.target='_blank';r.rel='noopener';
+  const show=()=>{const src=r.dataset.img;
+    peekImgs.forEach(im=>im.classList.toggle('on',!!src&&im.getAttribute('src')===src));
+    none.classList.toggle('on',!src);
+    if(!src){document.getElementById('peekIcon').setAttribute('href','#'+r.dataset.icon);document.getElementById('peekTxt').textContent=r.dataset.cap}
+    cap.style.opacity=src?1:0;cap.textContent=r.dataset.cap;};
+  r.addEventListener('mouseenter',show);r.addEventListener('focus',show);
+});
+
+/* Galería con filtros y visor */
+const items=[...document.querySelectorAll('#grid button')];
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');
+  items.forEach(it=>it.hidden=!(b.dataset.f==='todo'||it.dataset.c===b.dataset.f));
+}));
+const lb=document.getElementById('lb'),li=document.getElementById('lbImg'),lc=document.getElementById('lbCap');let cur=0;
+const vis=()=>items.filter(i=>!i.hidden);
+const open=n=>{const v=vis();cur=(n+v.length)%v.length;const im=v[cur].querySelector('img');li.src=im.src;li.alt=im.alt;lc.textContent=v[cur].querySelector('span').textContent;};
+items.forEach(it=>it.addEventListener('click',()=>{open(vis().indexOf(it));lb.showModal()}));
+lb.querySelector('.x').onclick=()=>lb.close();
+lb.querySelector('.pv').onclick=()=>open(cur-1);
+lb.querySelector('.nx').onclick=()=>open(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb-in'))lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')open(cur-1);if(e.key==='ArrowRight')open(cur+1)});
+
+/* Formulario de cotización */
+const form=document.getElementById('form');
+form.addEventListener('submit',e=>{e.preventDefault();let ok=true;
+  form.querySelectorAll('[required]').forEach(el=>{const bad=!el.value.trim();el.closest('.f').classList.toggle('bad',bad);if(bad&&ok){el.focus();ok=false}});
+  if(!ok)return;
+  const g=id=>document.getElementById(id).value.trim();
+  let t=hola+'Soy '+g('q-nom')+'. Quisiera cotizar: '+g('q-tipo')+'.\nLugar de instalación: '+g('q-lugar')+'.';
+  if(g('q-med'))t+='\nMedidas aproximadas: '+g('q-med')+'.';
+  if(g('q-com'))t+='\nDetalles: '+g('q-com');
+  window.open(wa(t),'_blank','noopener');
+});
+form.querySelectorAll('[required]').forEach(el=>el.addEventListener('input',()=>el.closest('.f').classList.remove('bad')));
+
+/* Horario: marcar el día de hoy y si está abierto (hora de Costa Rica) */
+(()=>{try{
+  const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Costa_Rica',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+  const wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[p.find(x=>x.type==='weekday').value];
+  const h=+p.find(x=>x.type==='hour').value%24+(+p.find(x=>x.type==='minute').value)/60;
+  const key=wd===0?'0':wd===6?'6':'1';
+  document.querySelectorAll('#hours [data-d="'+key+'"]').forEach(s=>s.classList.add('today'));
+  const open=(wd>=1&&wd<=5&&h>=7&&h<17)||(wd===6&&h>=7&&h<12);
+  const st=document.getElementById('status');st.classList.toggle('open',open);
+  st.querySelector('span').textContent=open?'Abierto ahora':'Cerrado en este momento';
+}catch(e){}})();
+</script>
+</body>
+</html>

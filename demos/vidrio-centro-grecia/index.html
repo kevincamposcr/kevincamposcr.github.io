@@ -223,17 +223,41 @@ dialog.lb::backdrop{background:rgba(7,22,19,.92)}
 .step h3{font-size:1.35rem;margin-bottom:8px;font-weight:600}
 .step p{color:var(--mut);font-size:.97rem}
 
-/* ===== Confianza ===== */
-.trust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center;padding:clamp(40px,5vw,64px);background:#fff;border-radius:6px;box-shadow:0 30px 60px -40px rgba(15,38,34,.4),0 0 0 1px var(--line)}
-.score{display:flex;align-items:baseline;gap:16px}
+/* ===== Reseñas: carrusel continuo ===== */
+.score{display:flex;align-items:center;gap:18px}
 .score b{font-family:var(--fh);font-weight:600;font-size:clamp(4.5rem,9vw,7rem);line-height:.9;letter-spacing:-.03em}
-.stars{display:flex;gap:3px;color:var(--act2);margin:10px 0 6px}
-.stars svg{width:20px;height:20px}
-.trust blockquote{font-family:var(--fh);font-size:clamp(1.4rem,2.3vw,1.9rem);font-weight:500;line-height:1.32;letter-spacing:-.01em}
-.trust cite{display:block;margin-top:14px;font-style:normal;color:var(--mut);font-size:.9rem}
-.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;color:var(--mut);font-size:.95rem}
-.facts span{display:inline-flex;align-items:center;gap:8px}
-.facts svg{color:var(--info)}
+.score span{color:var(--mut);font-size:.95rem}
+.stars{display:flex;gap:3px;color:var(--act2);margin-bottom:6px}
+.stars svg{width:22px;height:22px}
+.rv-head{display:grid;grid-template-columns:auto 1fr;gap:clamp(30px,6vw,90px);align-items:end;margin-bottom:clamp(36px,4vw,52px)}
+.rv-head .h2{margin-bottom:20px}
+.rv-acts{display:flex;flex-wrap:wrap;gap:10px}
+.rv-pause svg{width:1em;height:1em}
+.rv-rows{display:grid;gap:14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.marq{overflow:hidden}
+.marq-t{display:flex;width:max-content;animation:marq var(--dur,70s) linear infinite}
+.marq-b .marq-t{--dur:58s;animation-direction:reverse}
+.marq-g{display:flex;gap:14px;padding-right:14px}
+.rv-rows:hover .marq-t,.rv-rows:focus-within .marq-t,.reviews.paused .marq-t{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+.rv{width:370px;flex:none;background:#fff;border-radius:6px;padding:24px 24px 20px;box-shadow:0 0 0 1px var(--line),0 18px 30px -26px rgba(15,38,34,.5);display:flex;flex-direction:column}
+.rv-s{width:300px;background:rgba(255,255,255,.55)}
+.rv-st{display:flex;gap:2px;color:var(--act2);margin-bottom:12px}
+.rv-st svg{width:16px;height:16px}
+.rv blockquote{font-size:1rem;line-height:1.55;color:var(--ink);flex:1}
+.rv:not(.rv-s) blockquote{font-family:var(--fh);font-size:1.12rem;line-height:1.42;font-weight:450}
+.rv figcaption{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:.82rem;color:var(--mut)}
+.rv figcaption i{width:34px;height:34px;border-radius:50%;background:var(--edge);color:#e6f1ec;display:grid;place-items:center;font-style:normal;font-family:var(--fh);font-weight:600;font-size:.95rem;flex:none}
+.rv figcaption b{display:block;color:var(--ink);font-size:.9rem;font-weight:700}
+.rv-note{font-size:.82rem;color:var(--mut);margin-top:22px}
+@media (max-width:860px){
+  .rv-head{grid-template-columns:1fr;gap:18px}
+  .rv{width:290px;padding:20px}.rv-s{width:240px}
+  .rv:not(.rv-s) blockquote{font-size:1.02rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .marq{overflow-x:auto}.marq-g[aria-hidden]{display:none}
+}
 
 /* ===== Cotización ===== */
 .quote{background:var(--ink);color:#e6f1ec}
@@ -313,7 +337,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(169,194,186,.18);padding
   @keyframes install-m{from{transform:translateY(22px)}}
   .glass{grid-template-columns:1fr;grid-template-areas:"head" "stage" "pick";grid-template-rows:auto}
   .g-head{margin-bottom:28px}
-  .head,.svc,.project .wrap,.quote .wrap,.visit,.trust{grid-template-columns:1fr}
+  .head,.svc,.project .wrap,.quote .wrap,.visit{grid-template-columns:1fr}
   .peek{display:none}
   .row{grid-template-columns:88px minmax(0,1fr);align-items:start}
   .row .thumb{display:block;width:88px;height:110px;object-fit:cover;border-radius:3px;grid-row:1/3}
@@ -377,6 +401,8 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(169,194,186,.18);padding
   <symbol id="i-mirror" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="m9 8 3-3"/><path d="m9 12 6-6"/></symbol>
   <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m2 12 9.17 4.17a2 2 0 0 0 1.66 0L22 12"/><path d="m2 17 9.17 4.17a2 2 0 0 0 1.66 0L22 17"/></symbol>
   <symbol id="i-shutter" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 7h18"/><path d="M3 11h18"/><path d="M3 15h18"/><path d="M10 19h4"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></symbol>
   <symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
 </svg>
 
@@ -393,6 +419,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(169,194,186,.18);padding
       <a href="#servicios">Servicios</a>
       <a href="#trabajos">Trabajos</a>
       <a href="#proyecto">Proyectos</a>
+      <a href="#resenas">Reseñas</a>
       <a href="#contacto">Contacto</a>
     </nav>
     <div class="top-cta">
@@ -612,26 +639,23 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(169,194,186,.18);padding
   </div>
 </section>
 
-<!-- ===== Confianza ===== -->
-<section class="sec" aria-labelledby="h-conf" style="padding-top:0">
-  <div class="wrap">
-    <div class="trust">
-      <div>
-        <h2 class="sr" id="h-conf">Lo que dicen nuestros clientes</h2>
-        <div class="score"><b>4.7</b><div><div class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><span>95 opiniones en Google</span></div></div>
-        <div class="facts">
-          <span><svg class="i"><use href="#i-shield"/></svg>Más de 30 años</span>
-          <span><svg class="i"><use href="#i-truck"/></svg>Todo el país</span>
-          <span><svg class="i"><use href="#i-pin"/></svg>Taller en Grecia centro</span>
-        </div>
-      </div>
-      <div>
-        <blockquote>«Me repararon unas puertas de vidrio y el trabajo quedó perfecto.»</blockquote>
-        <cite>Reseña de un cliente en Facebook</cite>
-        <p style="margin-top:22px"><a class="btn btn-o" href="https://www.google.com/search?q=Vidrio+Centro+Grecia+S.A." target="_blank" rel="noopener">Ver opiniones en Google <svg class="i"><use href="#i-out"/></svg></a></p>
+<!-- ===== Reseñas de Google (carrusel) ===== -->
+<section class="sec reviews" id="resenas" aria-labelledby="h-conf" style="padding-top:0">
+  <div class="wrap rv-head">
+    <div class="score"><b>4.7</b><div><div class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><span>95 opiniones en Google</span></div></div>
+    <div>
+      <h2 class="h2" id="h-conf">Lo que dicen nuestros clientes en Google.</h2>
+      <div class="rv-acts">
+        <a class="btn btn-o" href="https://www.google.com/maps/search/?api=1&amp;query=Vidrio+Centro+Grecia+S.A." target="_blank" rel="noopener">Ver todas en Google <svg class="i"><use href="#i-out"/></svg></a>
+        <button class="btn btn-o rv-pause" type="button" aria-pressed="false"><svg class="i"><use href="#i-pause"/></svg><span>Pausar</span></button>
       </div>
     </div>
   </div>
+  <div class="rv-rows" role="region" aria-label="Reseñas de clientes en Google">
+    <div class="marq marq-a"><div class="marq-t"><div class="marq-g"><figure class="rv"><div class="rv-st" aria-label="5 de 5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Un EXCELENTE equipo, desde la atención al cliente, muestra de materiales, precio, servicio, la instalación un 10/10! Los súper recomiendo!</blockquote><figcaption><i aria-hidden="true">R</i><span><b>Raquel A.</b>Reseña en Google</span></figcaption></figure><figure class="rv"><div class="rv-st" aria-label="5 de 5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Vidrio Centro Grecia realizó un excelente trabajo instalando ventanas y molduras en mi casa. Me brindaron un servicio profesional y una comunicación clara durante todo el proceso. ¡Altamente recomendables!</blockquote><figcaption><i aria-hidden="true">L</i><span><b>L. W.</b>Reseña en Google · traducida del inglés</span></figcaption></figure><figure class="rv"><div class="rv-st" aria-label="5 de 5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Excelente servicio. Me mudaba y necesitaba cambiar el vidrio antes de mudarme. Hicieron un excelente trabajo dentro del plazo límite, e incluso volvieron para arreglar la puerta mosquitera. ¡Lo recomiendo!</blockquote><figcaption><i aria-hidden="true">D</i><span><b>Denise D.</b>Reseña en Google</span></figcaption></figure><figure class="rv"><div class="rv-st" aria-label="5 de 5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Un lugar donde me asesoraron super bien y me atendieron rápido y de maravilla. En realidad le facilitan a uno la compra de cualquier producto que uno necesite.</blockquote><figcaption><i aria-hidden="true">J</i><span><b>Javier M.</b>Reseña en Google</span></figcaption></figure><figure class="rv"><div class="rv-st" aria-label="5 de 5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Personal muy atento. Ofrecen vidrios, espejos y mosquiteras para puertas y ventanas a medida. Muy amables y con precios razonables.</blockquote><figcaption><i aria-hidden="true">S</i><span><b>Sanjeev S.</b>Reseña en Google · traducida del inglés</span></figcaption></figure><figure class="rv"><div class="rv-st" aria-label="5 de 5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Mi experiencia en este lugar fue muy buena. Excelente atención, trabajo de calidad. Lo recomiendo.</blockquote><figcaption><i aria-hidden="true">H</i><span><b>Heriberto B.</b>Reseña en Google</span></figcaption></figure></div><div class="marq-g" aria-hidden="true"><figure class="rv"><div class="rv-st" aria-label="5 de 5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Un EXCELENTE equipo, desde la atención al cliente, muestra de materiales, precio, servicio, la instalación un 10/10! Los súper recomiendo!</blockquote><figcaption><i aria-hidden="true">R</i><span><b>Raquel A.</b>Reseña en Google</span></figcaption></figure><figure class="rv"><div class="rv-st" aria-label="5 de 5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Vidrio Centro Grecia realizó un excelente trabajo instalando ventanas y molduras en mi casa. Me brindaron un servicio profesional y una comunicación clara durante todo el proceso. ¡Altamente recomendables!</blockquote><figcaption><i aria-hidden="true">L</i><span><b>L. W.</b>Reseña en Google · traducida del inglés</span></figcaption></figure><figure class="rv"><div class="rv-st" aria-label="5 de 5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Excelente servicio. Me mudaba y necesitaba cambiar el vidrio antes de mudarme. Hicieron un excelente trabajo dentro del plazo límite, e incluso volvieron para arreglar la puerta mosquitera. ¡Lo recomiendo!</blockquote><figcaption><i aria-hidden="true">D</i><span><b>Denise D.</b>Reseña en Google</span></figcaption></figure><figure class="rv"><div class="rv-st" aria-label="5 de 5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Un lugar donde me asesoraron super bien y me atendieron rápido y de maravilla. En realidad le facilitan a uno la compra de cualquier producto que uno necesite.</blockquote><figcaption><i aria-hidden="true">J</i><span><b>Javier M.</b>Reseña en Google</span></figcaption></figure><figure class="rv"><div class="rv-st" aria-label="5 de 5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Personal muy atento. Ofrecen vidrios, espejos y mosquiteras para puertas y ventanas a medida. Muy amables y con precios razonables.</blockquote><figcaption><i aria-hidden="true">S</i><span><b>Sanjeev S.</b>Reseña en Google · traducida del inglés</span></figcaption></figure><figure class="rv"><div class="rv-st" aria-label="5 de 5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Mi experiencia en este lugar fue muy buena. Excelente atención, trabajo de calidad. Lo recomiendo.</blockquote><figcaption><i aria-hidden="true">H</i><span><b>Heriberto B.</b>Reseña en Google</span></figcaption></figure></div></div></div>
+    <div class="marq marq-b"><div class="marq-t"><div class="marq-g"><figure class="rv rv-s"><div class="rv-st" aria-label="5 de 5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Excelente trato. Eficiencia. Rapidez. Buenos precios.</blockquote><figcaption><i aria-hidden="true">N</i><span><b>Nury S.</b>Reseña en Google</span></figcaption></figure><figure class="rv rv-s"><div class="rv-st" aria-label="5 de 5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Atención de primera y se encuentra el vidrio en la forma y tamaño que se ocupa</blockquote><figcaption><i aria-hidden="true">F</i><span><b>Fabio B.</b>Reseña en Google</span></figcaption></figure><figure class="rv rv-s"><div class="rv-st" aria-label="5 de 5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Rápido, y económico</blockquote><figcaption><i aria-hidden="true">D</i><span><b>Diego V.</b>Reseña en Google</span></figcaption></figure><figure class="rv rv-s"><div class="rv-st" aria-label="5 de 5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Consegui todo lo que buscaba! Excelente servicio al cliente!</blockquote><figcaption><i aria-hidden="true">E</i><span><b>Eulalia H.</b>Reseña en Google</span></figcaption></figure><figure class="rv rv-s"><div class="rv-st" aria-label="5 de 5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Precios accesibles y calidad en trabajos .</blockquote><figcaption><i aria-hidden="true">M</i><span><b>Marvin L.</b>Reseña en Google</span></figcaption></figure><figure class="rv rv-s"><div class="rv-st" aria-label="5 de 5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Excelente atención ,honestidad y habilidades blandas. A la orden .</blockquote><figcaption><i aria-hidden="true">J</i><span><b>Jeannette V.</b>Reseña en Google</span></figcaption></figure><figure class="rv rv-s"><div class="rv-st" aria-label="5 de 5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Excelente servicio y pronta atención.</blockquote><figcaption><i aria-hidden="true">D</i><span><b>Deiber Z.</b>Reseña en Google</span></figcaption></figure><figure class="rv rv-s"><div class="rv-st" aria-label="5 de 5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Muy buena atención, buenos precios, productos de buena calidad</blockquote><figcaption><i aria-hidden="true">R</i><span><b>Roger R.</b>Reseña en Google</span></figcaption></figure></div><div class="marq-g" aria-hidden="true"><figure class="rv rv-s"><div class="rv-st" aria-label="5 de 5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Excelente trato. Eficiencia. Rapidez. Buenos precios.</blockquote><figcaption><i aria-hidden="true">N</i><span><b>Nury S.</b>Reseña en Google</span></figcaption></figure><figure class="rv rv-s"><div class="rv-st" aria-label="5 de 5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Atención de primera y se encuentra el vidrio en la forma y tamaño que se ocupa</blockquote><figcaption><i aria-hidden="true">F</i><span><b>Fabio B.</b>Reseña en Google</span></figcaption></figure><figure class="rv rv-s"><div class="rv-st" aria-label="5 de 5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Rápido, y económico</blockquote><figcaption><i aria-hidden="true">D</i><span><b>Diego V.</b>Reseña en Google</span></figcaption></figure><figure class="rv rv-s"><div class="rv-st" aria-label="5 de 5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Consegui todo lo que buscaba! Excelente servicio al cliente!</blockquote><figcaption><i aria-hidden="true">E</i><span><b>Eulalia H.</b>Reseña en Google</span></figcaption></figure><figure class="rv rv-s"><div class="rv-st" aria-label="5 de 5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Precios accesibles y calidad en trabajos .</blockquote><figcaption><i aria-hidden="true">M</i><span><b>Marvin L.</b>Reseña en Google</span></figcaption></figure><figure class="rv rv-s"><div class="rv-st" aria-label="5 de 5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Excelente atención ,honestidad y habilidades blandas. A la orden .</blockquote><figcaption><i aria-hidden="true">J</i><span><b>Jeannette V.</b>Reseña en Google</span></figcaption></figure><figure class="rv rv-s"><div class="rv-st" aria-label="5 de 5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Excelente servicio y pronta atención.</blockquote><figcaption><i aria-hidden="true">D</i><span><b>Deiber Z.</b>Reseña en Google</span></figcaption></figure><figure class="rv rv-s"><div class="rv-st" aria-label="5 de 5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Muy buena atención, buenos precios, productos de buena calidad</blockquote><figcaption><i aria-hidden="true">R</i><span><b>Roger R.</b>Reseña en Google</span></figcaption></figure></div></div></div>
+  </div>
+  <p class="wrap rv-note">Reseñas reales publicadas en el perfil de Google de Vidrio Centro Grecia, con el texto original de cada cliente.</p>
 </section>
 
 <!-- ===== Cotización ===== -->
@@ -791,6 +815,11 @@ lb.querySelector('.pv').onclick=()=>open(cur-1);
 lb.querySelector('.nx').onclick=()=>open(cur+1);
 lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb-in'))lb.close()});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')open(cur-1);if(e.key==='ArrowRight')open(cur+1)});
+
+/* Reseñas: pausar / reanudar el carrusel */
+const rvSec=document.getElementById('resenas'),rvBtn=rvSec.querySelector('.rv-pause');
+rvBtn.addEventListener('click',()=>{const p=rvSec.classList.toggle('paused');rvBtn.setAttribute('aria-pressed',p);
+  rvBtn.querySelector('span').textContent=p?'Reanudar':'Pausar';rvBtn.querySelector('use').setAttribute('href',p?'#i-play':'#i-pause')});
 
 /* Formulario de cotización */
 const form=document.getElementById('form');

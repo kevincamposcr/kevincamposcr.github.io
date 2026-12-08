@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muebles Hogar | Muebles de madera hechos a la medida</title>
+<meta name="description" content="Cómodas, cajoneras, espejos, mesas y aparadores de madera. También hacemos muebles a la medida de su espacio.">
+<meta name="theme-color" content="#24140c">
+<style>
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Hanken;src:url(fonts/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --ink:#24140c; --walnut:#5a2e1a; --copper:#b5652f; --copper-d:#8f4b1e; --cream:#f6efe4; --paper:#fffaf2;
+  --line:#e2d4bd; --mute:#6b5646; --r:12px;
+  --serif:"Instrument Serif",Georgia,serif; --sans:Hanken,"Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.ico{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.04;letter-spacing:-.005em}
+.eyebrow{font:600 .76rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--copper-d)}
+
+.demo{background:#e9dcc3;color:#4a3a1c;font-size:.82rem;text-align:center;padding:8px 16px}
+header{position:sticky;top:0;z-index:30;background:rgba(246,239,228,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.brand b{font:400 1.9rem/1 var(--serif);color:var(--walnut)}
+.brand span{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);display:none}
+nav{display:none;gap:26px;font-weight:500;font-size:.95rem}
+nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;font:600 .98rem/1 var(--sans);padding:15px 24px;border-radius:999px;text-decoration:none;transition:transform .15s,background .15s}
+.btn-p{background:var(--walnut);color:#fff8ec}
+.btn-p:hover{background:var(--ink);transform:translateY(-1px)}
+.btn-c{background:var(--copper);color:#fff}
+.btn-c:hover{background:var(--copper-d)}
+.btn-g{border:1.5px solid var(--walnut);color:var(--walnut);background:transparent}
+.btn-g:hover{background:var(--walnut);color:#fff8ec}
+.btn-s{padding:11px 18px;font-size:.9rem}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+
+.hero{padding:34px 0 60px;overflow:hidden}
+.hero .wrap{display:grid;gap:36px}
+.hero h1{font-size:clamp(2.9rem,11vw,5.4rem);margin:16px 0 18px;color:var(--ink)}
+.hero h1 em{color:var(--copper)}
+.lead{font-size:1.1rem;color:var(--mute);max-width:32em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 24px}
+.facts{display:grid;gap:10px;list-style:none;padding:0}
+.facts li{display:flex;gap:12px;align-items:center;font-weight:500;font-size:.97rem}
+.facts .ico{color:var(--copper);width:1.35em;height:1.35em}
+.collage{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:end}
+.collage figure{border-radius:var(--r);overflow:hidden;background:#d9c9ac;box-shadow:0 22px 40px -26px rgba(36,20,12,.55)}
+.collage img{width:100%;height:100%;object-fit:cover}
+.collage .a{aspect-ratio:3/4}
+.collage .b{aspect-ratio:3/4;transform:translateY(-34px)}
+
+section{padding:64px 0}
+.head{max-width:38em;margin-bottom:30px}
+.head h2{font-size:clamp(2.2rem,6.4vw,3.6rem);margin:12px 0 12px;color:var(--ink)}
+.head p{color:var(--mute);font-size:1.04rem}
+
+/* catálogo */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{font:500 .93rem var(--sans);padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--walnut);border-color:var(--walnut);color:#fff8ec}
+.cat{columns:2;column-gap:14px}
+.piece{break-inside:avoid;margin:0 0 14px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.piece button.ph{display:block;width:100%;padding:0;border:0;cursor:zoom-in;background:#d9c9ac}
+.piece img{width:100%;height:auto;transition:transform .5s}
+.piece:hover img{transform:scale(1.03)}
+.piece .ph{overflow:hidden}
+.piece .bd{padding:14px 16px 18px}
+.piece h3{font-size:1.45rem;color:var(--walnut);margin-bottom:6px}
+.piece p{font-size:.86rem;color:var(--mute);line-height:1.45}
+.piece .more{margin-top:10px;font:600 .88rem var(--sans);color:var(--copper-d);background:none;border:0;padding:0;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.piece[hidden]{display:none}
+
+/* lightbox */
+dialog{border:0;padding:0;border-radius:18px;max-width:min(960px,94vw);width:100%;background:var(--paper);color:var(--ink);overflow:hidden}
+dialog::backdrop{background:rgba(24,12,6,.72)}
+.lb{display:grid}
+.lb .im{background:#1a0d06;display:grid;place-items:center;max-height:62vh}
+.lb .im img{max-height:62vh;width:auto;max-width:100%;object-fit:contain}
+.lb .tx{padding:22px 24px 26px;overflow:auto;max-height:36vh}
+.lb h3{font-size:2rem;color:var(--walnut);margin-bottom:6px}
+.lb ul{margin:10px 0 14px;padding-left:1.1em;color:var(--mute);font-size:.95rem}
+.lb .med{font-size:.9rem;font-weight:600;margin-bottom:16px}
+.lb .x{position:absolute;right:12px;top:12px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,250,242,.92);cursor:pointer;display:grid;place-items:center;font-size:1.3rem}
+
+/* hechos a medida */
+.custom{background:var(--ink);color:#f2e6d3}
+.custom .head h2{color:#fff4e2}.custom .head p{color:#cdb99d}.custom .eyebrow{color:#e8a56f}
+.cwrap{display:grid;gap:28px}
+.how{display:grid;gap:12px;list-style:none;padding:0;counter-reset:s}
+.how li{counter-increment:s;display:flex;gap:16px;align-items:flex-start;padding:16px 18px;border:1px solid #4a3425;border-radius:var(--r)}
+.how li::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:var(--copper);color:#fff;display:grid;place-items:center;font:400 1.25rem var(--serif)}
+.how b{display:block;font-family:var(--serif);font-weight:400;font-size:1.3rem;color:#fff4e2}
+.how span{font-size:.93rem;color:#cdb99d}
+form{background:var(--paper);color:var(--ink);border-radius:18px;padding:24px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:.9rem}
+select,input,textarea{font:inherit;font-weight:400;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fffdf8;color:var(--ink);width:100%}
+textarea{min-height:84px;resize:vertical}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hint{font-size:.84rem;color:var(--mute);font-weight:400}
+
+/* por qué */
+.why{display:grid;gap:14px}
+.w{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.w .ico{color:var(--copper);width:1.9em;height:1.9em;margin-bottom:8px}
+.w h3{font-size:1.5rem;color:var(--walnut);margin-bottom:4px}
+.w p{font-size:.95rem;color:var(--mute)}
+
+footer{background:#160b05;color:#cdb99d;padding:34px 0 96px;font-size:.92rem}
+footer .wrap{display:grid;gap:10px}
+footer b{font:400 1.8rem var(--serif);color:#fff4e2}
+footer a{color:#fff4e2}
+.ct{list-style:none;padding:0;display:grid;gap:12px;margin-top:6px}
+.ct li{display:flex;gap:12px;align-items:flex-start}
+.ct .ico{color:var(--copper);margin-top:3px}
+
+.wa-fab{position:fixed;right:18px;bottom:18px;z-index:40;width:62px;height:62px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);transition:transform .15s}
+.wa-fab:hover{transform:scale(1.06)}
+.wa-fab svg{width:34px;height:34px;fill:#fff}
+
+@media (min-width:760px){
+  nav{display:flex}.brand span{display:block}
+  .hero{padding:60px 0 90px}
+  .hero .wrap{grid-template-columns:1.05fr .95fr;align-items:center;gap:64px}
+  .cat{columns:3;column-gap:16px}
+  .piece{margin-bottom:16px}
+  .cwrap{grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .why{grid-template-columns:repeat(3,1fr)}
+  .lb{grid-template-columns:1.25fr 1fr}
+  .lb .im,.lb .im img{max-height:78vh}
+  .lb .tx{max-height:78vh;padding:34px 32px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 21v-7"/><path d="M12 14c-4 0-6.500-2.800-6.500-6.200C5.500 5 8 3 12 3s6.500 2 6.500 4.800C18.500 11.200 16 14 12 14z"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 15.5L15.5 3 21 8.500 8.500 21z"/><path d="M7 13l2.500 2.500M10 10l2.500 2.500M13 7l2.500 2.500"/></symbol>
+  <symbol id="i-drawer" viewBox="0 0 24 24"><rect x="3.500" y="4" width="17" height="16" rx="1.500"/><path d="M3.500 12h17M10 8h4M10 16h4"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 12V6.500a1.500 1.500 0 0 1 3 0V11M10 11V5a1.500 1.500 0 0 1 3 0v6M13 11V6.500a1.500 1.500 0 0 1 3 0V13M16 13v-2a1.500 1.500 0 0 1 3 0v3.500A6.500 6.500 0 0 1 12.500 21h-1A5.500 5.500 0 0 1 6 15.500L4.800 13a1.500 1.500 0 0 1 2.200-1.800L8 12.500"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+</svg>
+
+<div class="demo"><b>Propuesta demostrativa</b>, no es la página oficial. Las medidas y los precios se completan con la información del negocio; el WhatsApp de prueba se conectará al número real.</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#inicio"><b>Muebles Hogar</b><span>Madera · A la medida</span></a>
+    <nav aria-label="Principal"><a href="#catalogo">Catálogo</a><a href="#medida">A la medida</a><a href="#contacto">Contacto</a></nav>
+    <a class="btn btn-p btn-s" href="#" data-wa="Hola, Muebles Hogar. Quisiera información sobre sus muebles.">Escribir por WhatsApp</a>
+  </div>
+</header>
+
+<main id="inicio">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Muebles de madera</span>
+      <h1>Muebles de madera para <em>toda la vida</em>.</h1>
+      <p class="lead">Cómodas, cajoneras, espejos, mesas y aparadores en madera con veta natural. Y si no encuentra lo que busca, lo hacemos a la medida de su espacio.</p>
+      <div class="cta">
+        <a class="btn btn-p" href="#catalogo">Ver el catálogo <svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-g" href="#medida">Pedir uno a la medida</a>
+      </div>
+      <ul class="facts">
+        <li><svg class="ico"><use href="#i-tree"/></svg>Madera de cenízaro y guanacaste</li>
+        <li><svg class="ico"><use href="#i-ruler"/></svg>Muebles a la medida de su casa</li>
+        <li><svg class="ico"><use href="#i-chat"/></svg>Consulte medidas y precio por WhatsApp</li>
+      </ul>
+    </div>
+    <div class="collage">
+      <figure class="a"><img src="img/mesa-centro.webp" alt="Mesa de centro de madera con patas curvas" width="445" height="595"></figure>
+      <figure class="b"><img src="img/aparador.webp" alt="Aparador de madera oscura con puertas y cajones" width="445" height="595"></figure>
+    </div>
+  </div>
+</div>
+
+<section id="catalogo">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Catálogo</span>
+      <h2>Piezas que ya tenemos listas.</h2>
+      <p>Toque cualquier mueble para ver sus características y consultar medidas y precio por WhatsApp.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filtrar por tipo">
+      <button type="button" aria-pressed="true" data-f="todo">Todo</button>
+      <button type="button" aria-pressed="false" data-f="dormitorio">Dormitorio</button>
+      <button type="button" aria-pressed="false" data-f="sala">Sala y comedor</button>
+    </div>
+    <div class="cat" id="cat"></div>
+  </div>
+</section>
+
+<section class="custom" id="medida">
+  <div class="wrap cwrap">
+    <div>
+      <div class="head">
+        <span class="eyebrow">A la medida</span>
+        <h2>¿No ve el mueble que busca? Lo hacemos para su espacio.</h2>
+        <p>Cuéntenos qué necesita y las medidas del lugar. Le respondemos por WhatsApp con la propuesta.</p>
+      </div>
+      <ol class="how">
+        <li><div><b>Nos cuenta qué necesita</b><span>Tipo de mueble, medidas aproximadas y, si tiene, una foto de referencia.</span></div></li>
+        <li><div><b>Le damos una propuesta</b><span>Diseño, madera y acabado según su gusto, con medidas y precio.</span></div></li>
+        <li><div><b>Lo fabricamos</b><span>Su mueble se hace a la medida y se entrega listo para usar.</span></div></li>
+      </ol>
+    </div>
+    <form id="qf">
+      <label>¿Qué mueble necesita?
+        <select name="tipo" required>
+          <option value="">Seleccione una opción</option>
+          <option>Cama</option><option>Cómoda o cajonera</option><option>Mesa de centro</option><option>Comedor</option><option>Aparador</option><option>Escritorio</option><option>Mueble de cocina</option><option>Otro</option>
+        </select>
+      </label>
+      <div class="row3">
+        <label>Ancho (cm)<input name="w" inputmode="numeric" placeholder="Ej. 150"></label>
+        <label>Alto (cm)<input name="h" inputmode="numeric" placeholder="Ej. 90"></label>
+        <label>Fondo (cm)<input name="d" inputmode="numeric" placeholder="Ej. 45"></label>
+      </div>
+      <label>Madera
+        <select name="madera"><option>Cenízaro</option><option>Guanacaste</option><option>No sé, necesito asesoría</option></select>
+      </label>
+      <label>Detalles (opcional)
+        <textarea name="det" placeholder="Número de cajones, color del acabado, cualquier detalle que nos ayude"></textarea>
+      </label>
+      <button class="btn btn-c" type="submit">Enviar por WhatsApp <svg class="ico"><use href="#i-arrow"/></svg></button>
+      <p class="hint">Se abre WhatsApp con su mensaje listo para enviar.</p>
+    </form>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Por qué elegirnos</span><h2>Hechos con madera de verdad.</h2></div>
+    <div class="why">
+      <div class="w"><svg class="ico"><use href="#i-tree"/></svg><h3>Madera con veta natural</h3><p>Cenízaro y guanacaste, con un acabado que deja ver el dibujo de la madera.</p></div>
+      <div class="w"><svg class="ico"><use href="#i-drawer"/></svg><h3>Cajones que se deslizan bien</h3><p>Correderas metálicas en los cajones y tiradores metálicos que acompañan el diseño.</p></div>
+      <div class="w"><svg class="ico"><use href="#i-ruler"/></svg><h3>A la medida de su espacio</h3><p>Si el mueble no existe, se hace con las medidas y el diseño que usted necesita.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contacto">
+  <div class="wrap">
+    <b>Muebles Hogar</b>
+    <ul class="ct">
+      <li><svg class="ico"><use href="#i-phone"/></svg><div>Teléfono y WhatsApp: <a href="tel:+50664090936">6409 0936</a></div></li>
+      <li><svg class="ico"><use href="#i-chat"/></svg><div><a href="#" data-wa="Hola, Muebles Hogar. Quisiera información sobre sus muebles.">Escribirnos por WhatsApp</a></div></li>
+    </ul>
+    <p style="margin-top:10px">Diseñado por <a href="#">Kevin Campos Vega</a> · Propuesta demostrativa.</p>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <button class="x" id="dx" aria-label="Cerrar">&times;</button>
+  <div class="lb">
+    <div class="im"><img id="di" alt=""></div>
+    <div class="tx">
+      <span class="eyebrow" id="dc"></span>
+      <h3 id="dt"></h3>
+      <ul id="df"></ul>
+      <p class="med" id="dm"></p>
+      <a class="btn btn-c" id="dw" href="#" target="_blank" rel="noopener">Consultar por WhatsApp <svg class="ico"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</dialog>
+
+<a class="wa-fab" href="#" data-wa="Hola, Muebles Hogar. Quisiera información sobre sus muebles." aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C9.4 3 4 8.4 4 15.03c0 2.12.56 4.19 1.61 6.01L4 28l7.1-1.86a12 12 0 0 0 4.94 1.06h.01C22.68 27.2 28 21.8 28 15.17 28 8.4 22.68 3 16.04 3zm0 21.9c-1.6 0-3.17-.43-4.54-1.24l-.33-.19-4.2 1.1 1.12-4.09-.21-.34a9.1 9.1 0 0 1-1.4-4.86c0-5.04 4.1-9.14 9.17-9.14 5.04 0 9.12 4.1 9.12 9.15 0 5.05-4.13 9.61-9.13 9.61zm5.02-6.85c-.28-.14-1.63-.8-1.88-.9-.25-.09-.44-.14-.62.14-.18.27-.71.9-.87 1.08-.16.18-.32.2-.6.07-.27-.14-1.16-.43-2.2-1.36-.81-.72-1.36-1.62-1.52-1.89-.16-.27-.02-.42.12-.56.12-.12.27-.32.41-.48.14-.16.18-.27.27-.46.09-.18.05-.34-.02-.48-.07-.14-.62-1.5-.85-2.05-.22-.54-.45-.46-.62-.47h-.53c-.18 0-.48.07-.73.34-.25.27-.96.94-.96 2.29 0 1.35.98 2.65 1.12 2.83.14.18 1.93 2.95 4.68 4.13.65.28 1.16.45 1.56.58.66.21 1.25.18 1.72.11.52-.08 1.63-.67 1.86-1.31.23-.64.23-1.19.16-1.31-.07-.11-.25-.18-.53-.32z"/></svg>
+</a>
+
+<script>
+// Número de prueba (el de Kevin). En la versión final se cambia por el WhatsApp real del negocio (6409 0936).
+const NUM = '50670323812';
+const wa = t => 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(t);
+
+// Catálogo. Para completar las medidas de cada mueble, escribirlas en "medidas" (ej. '150 x 90 x 45 cm').
+const PIEZAS = [
+  {id:'comoda-seis-cajones', n:'Cómoda de seis cajones', c:'dormitorio', w:896, h:549, medidas:'',
+   car:['Seis cajones amplios, dos por fila','Tiradores metálicos clásicos','Madera con veta natural y acabado barnizado','Base con zócalo']},
+  {id:'dos-comodas', n:'Cómodas de seis cajones', c:'dormitorio', w:896, h:399, medidas:'',
+   car:['Se muestran en dos tamaños','Seis cajones con tiradores metálicos','Madera con veta natural']},
+  {id:'comoda-cuatro-cajones', n:'Cómoda de cuatro cajones', c:'dormitorio', w:542, h:595, medidas:'',
+   car:['Dos cajones pequeños arriba y dos grandes abajo','Tiradores metálicos de estilo clásico','Madera con veta marcada']},
+  {id:'cajonera', n:'Cajonera de cinco cajones', c:'dormitorio', w:439, h:595, medidas:'',
+   car:['Cinco cajones, alta y angosta para espacios pequeños','Base con detalle recortado','Tiradores metálicos tipo asa']},
+  {id:'espejo', n:'Espejo con marco de madera', c:'dormitorio', w:794, h:595, medidas:'',
+   car:['Marco de madera con parte superior curva','Detalle de líneas talladas en los lados','Acabado oscuro con brillo']},
+  {id:'cajon-correderas', n:'Cajones con correderas metálicas', c:'dormitorio', w:352, h:595, medidas:'',
+   car:['Correderas metálicas de extensión','Cajones de madera por dentro y por fuera','Se deslizan con suavidad']},
+  {id:'mesa-centro', n:'Mesa de centro', c:'sala', w:445, h:595, medidas:'',
+   car:['Tapa de madera con la veta a la vista','Patas curvas de estilo clásico','Acabado brillante']},
+  {id:'aparador', n:'Aparador', c:'sala', w:445, h:595, medidas:'',
+   car:['Puertas y cajones para guardar vajilla y manteles','Moldura tallada en el borde superior','Madera de tono oscuro']}
+];
+const CAT = {dormitorio:'Dormitorio', sala:'Sala y comedor'};
+
+const cat = document.getElementById('cat');
+PIEZAS.forEach((p,i) => {
+  const a = document.createElement('article');
+  a.className = 'piece'; a.dataset.c = p.c;
+  a.innerHTML = '<button class="ph" type="button" aria-label="Ver detalles de ' + p.n + '"><img src="img/' + p.id + '.webp" alt="' + p.n + '" width="' + p.w + '" height="' + p.h + '" loading="lazy"></button>' +
+    '<div class="bd"><h3>' + p.n + '</h3><p>' + p.car[0] + '</p><button class="more" type="button">Ver características</button></div>';
+  a.querySelectorAll('button').forEach(b => b.addEventListener('click', () => abrir(i)));
+  cat.appendChild(a);
+});
+
+document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('.piece').forEach(p => p.hidden = b.dataset.f !== 'todo' && p.dataset.c !== b.dataset.f);
+}));
+
+const dlg = document.getElementById('dlg');
+function abrir(i){
+  const p = PIEZAS[i];
+  document.getElementById('di').src = 'img/' + p.id + '.webp';
+  document.getElementById('di').alt = p.n;
+  document.getElementById('dt').textContent = p.n;
+  document.getElementById('dc').textContent = CAT[p.c];
+  document.getElementById('df').innerHTML = p.car.map(x => '<li>' + x + '</li>').join('');
+  document.getElementById('dm').textContent = p.medidas ? 'Medidas: ' + p.medidas : 'Medidas: consultar por WhatsApp';
+  document.getElementById('dw').href = wa('Hola, Muebles Hogar. Me interesa: ' + p.n + '. ¿Me puede dar las medidas y el precio?');
+  dlg.showModal();
+}
+document.getElementById('dx').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+document.querySelectorAll('[data-wa]').forEach(a => { a.href = wa(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
+document.getElementById('qf').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, m = [f.w.value, f.h.value, f.d.value];
+  let t = 'Hola, Muebles Hogar. Quisiera un mueble a la medida: ' + f.tipo.value + '.';
+  if (m.some(Boolean)) t += ' Medidas (ancho x alto x fondo): ' + m.map(x => x || '?').join(' x ') + ' cm.';
+  t += ' Madera: ' + f.madera.value + '.';
+  if (f.det.value.trim()) t += ' Detalles: ' + f.det.value.trim();
+  window.open(wa(t), '_blank', 'noopener');
+});
+</script>
+</body>
+</html>

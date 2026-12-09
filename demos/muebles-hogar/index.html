@@ -25,7 +25,6 @@ a{color:inherit}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.04;letter-spacing:-.005em}
 .eyebrow{font:600 .76rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--copper-d)}
 
-.demo{background:#e9dcc3;color:#4a3a1c;font-size:.82rem;text-align:center;padding:8px 16px}
 header{position:sticky;top:0;z-index:30;background:rgba(246,239,228,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
 .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none}
@@ -169,8 +168,6 @@ footer a{color:#fff4e2}
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
 </svg>
 
-<div class="demo"><b>Propuesta demostrativa</b>, no es la página oficial. El WhatsApp de prueba se conectará al número real del negocio.</div>
-
 <header>
   <div class="wrap bar">
     <a class="brand" href="#inicio"><b>Muebles Hogar</b><span>Madera · A la medida</span></a>
@@ -207,8 +204,8 @@ footer a{color:#fff4e2}
   <div class="wrap">
     <div class="head">
       <span class="eyebrow">Catálogo</span>
-      <h2>Piezas que ya tenemos listas.</h2>
-      <p>Toque cualquier mueble para ver más fotos y escribirnos por WhatsApp.</p>
+      <h2>Nuestros muebles.</h2>
+      <p>Toque cualquier mueble para ver más fotos. Algunos los tenemos disponibles y otros se hacen por pedido: escríbanos y le confirmamos.</p>
     </div>
     <div class="filters" id="filters" role="group" aria-label="Filtrar por tipo" hidden></div>
     <div class="cat" id="cat"></div>
@@ -272,7 +269,7 @@ footer a{color:#fff4e2}
       <li><svg class="ico"><use href="#i-phone"/></svg><div>Teléfono y WhatsApp: <a href="tel:+50664090936">6409 0936</a></div></li>
       <li><svg class="ico"><use href="#i-chat"/></svg><div><a href="#" data-wa="Hola, Muebles Hogar. Quisiera información sobre sus muebles.">Escribirnos por WhatsApp</a></div></li>
     </ul>
-    <p style="margin-top:10px">Diseñado por <a href="#">Kevin Campos Vega</a> · Propuesta demostrativa.</p>
+    <p style="margin-top:10px">Diseñado por <a href="#">Kevin Campos Vega</a></p>
   </div>
 </footer>
 
@@ -294,7 +291,7 @@ footer a{color:#fff4e2}
 </a>
 
 <script>
-// Número de prueba (el de Kevin). En la versión final se cambia por el WhatsApp real del negocio (6409 0936).
+// Número de WhatsApp al que llegan los mensajes (con 506 adelante, sin espacios ni guiones).
 const NUM = '50670323812';
 const wa = t => 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(t);
 

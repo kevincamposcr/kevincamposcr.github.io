@@ -86,7 +86,7 @@ dialog::backdrop{background:rgba(24,12,6,.72)}
 .lb .tx{padding:22px 24px 26px;overflow:auto;max-height:34vh}
 .lb h3{font-size:2rem;color:var(--walnut);margin-bottom:6px}
 .lb ul{margin:10px 0 14px;padding-left:1.1em;color:var(--mute);font-size:.95rem}
-.lb .med{font-size:.9rem;font-weight:600;margin-bottom:16px}
+.lb .ask{color:var(--mute);font-size:.95rem;margin:10px 0 18px}
 dialog .x{z-index:2;position:absolute;right:12px;top:12px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,250,242,.92);cursor:pointer;display:grid;place-items:center;font-size:1.3rem}
 
 
@@ -99,8 +99,8 @@ dialog .x{z-index:2;position:absolute;right:12px;top:12px;width:42px;height:42px
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .nav{display:none;position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,250,242,.92);font-size:1.9rem;line-height:1;cursor:pointer;place-items:center;padding:0 0 4px}
 .multi .nav{display:grid}.pv{left:10px}.nx{right:10px}
-.ct{display:none;position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:.78rem;padding:5px 10px;border-radius:999px}
-.multi .ct{display:block}
+.gct{display:none;position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:.78rem;padding:5px 10px;border-radius:999px}
+.multi .gct{display:block}
 .thumbs{display:none;gap:8px;padding:10px;overflow-x:auto;background:#120905}
 .multi .thumbs{display:flex}
 .thumbs button{flex:none;width:64px;height:64px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:#000;opacity:.6}
@@ -169,7 +169,7 @@ footer a{color:#fff4e2}
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
 </svg>
 
-<div class="demo"><b>Propuesta demostrativa</b>, no es la página oficial. Las medidas y los precios se completan con la información del negocio; el WhatsApp de prueba se conectará al número real.</div>
+<div class="demo"><b>Propuesta demostrativa</b>, no es la página oficial. El WhatsApp de prueba se conectará al número real del negocio.</div>
 
 <header>
   <div class="wrap bar">
@@ -185,7 +185,7 @@ footer a{color:#fff4e2}
     <div>
       <span class="eyebrow">Muebles de madera</span>
       <h1>Muebles de madera para <em>toda la vida</em>.</h1>
-      <p class="lead">Alacenas, muebles de cocina, cómodas, espejos, mesas y aparadores en madera con veta natural. Y si no encuentra lo que busca, lo hacemos a la medida de su espacio.</p>
+      <p class="lead">Alacenas, armarios y muebles de cocina en madera con veta natural. Y si no encuentra lo que busca, lo hacemos a la medida de su espacio.</p>
       <div class="cta">
         <a class="btn btn-p" href="#catalogo">Ver el catálogo <svg class="ico"><use href="#i-arrow"/></svg></a>
         <a class="btn btn-g" href="#medida">Pedir uno a la medida</a>
@@ -193,12 +193,12 @@ footer a{color:#fff4e2}
       <ul class="facts">
         <li><svg class="ico"><use href="#i-tree"/></svg>Madera de cenízaro y guanacaste</li>
         <li><svg class="ico"><use href="#i-ruler"/></svg>Muebles a la medida de su casa</li>
-        <li><svg class="ico"><use href="#i-chat"/></svg>Consulte medidas y precio por WhatsApp</li>
+        <li><svg class="ico"><use href="#i-chat"/></svg>Consúltenos por WhatsApp</li>
       </ul>
     </div>
     <div class="collage">
-      <figure class="a"><img src="img/mesa-centro.webp" alt="Mesa de centro de madera con patas curvas" width="445" height="595"></figure>
-      <figure class="b"><img src="img/aparador.webp" alt="Aparador de madera oscura con puertas y cajones" width="445" height="595"></figure>
+      <figure class="a"><img src="img/alacena-vitrinas-repisa-t.webp" alt="Alacena de madera con vitrinas" width="564" height="700"></figure>
+      <figure class="b"><img src="img/mueble-cocina-isla-t.webp" alt="Mueble de cocina de madera con cubierta clara" width="700" height="434"></figure>
     </div>
   </div>
 </div>
@@ -208,14 +208,9 @@ footer a{color:#fff4e2}
     <div class="head">
       <span class="eyebrow">Catálogo</span>
       <h2>Piezas que ya tenemos listas.</h2>
-      <p>Toque cualquier mueble para ver sus características y consultar medidas y precio por WhatsApp.</p>
+      <p>Toque cualquier mueble para ver más fotos y escribirnos por WhatsApp.</p>
     </div>
-    <div class="filters" role="group" aria-label="Filtrar por tipo">
-      <button type="button" aria-pressed="true" data-f="todo">Todo</button>
-      <button type="button" aria-pressed="false" data-f="cocina">Cocinas y alacenas</button>
-      <button type="button" aria-pressed="false" data-f="dormitorio">Dormitorio</button>
-      <button type="button" aria-pressed="false" data-f="sala">Sala y comedor</button>
-    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filtrar por tipo" hidden></div>
     <div class="cat" id="cat"></div>
   </div>
 </section>
@@ -230,7 +225,7 @@ footer a{color:#fff4e2}
       </div>
       <ol class="how">
         <li><div><b>Nos cuenta qué necesita</b><span>Tipo de mueble, medidas aproximadas y, si tiene, una foto de referencia.</span></div></li>
-        <li><div><b>Le damos una propuesta</b><span>Diseño, madera y acabado según su gusto, con medidas y precio.</span></div></li>
+        <li><div><b>Le damos una propuesta</b><span>Diseño, madera y acabado según su gusto.</span></div></li>
         <li><div><b>Lo fabricamos</b><span>Su mueble se hace a la medida y se entrega listo para usar.</span></div></li>
       </ol>
     </div>
@@ -263,7 +258,7 @@ footer a{color:#fff4e2}
     <div class="head"><span class="eyebrow">Por qué elegirnos</span><h2>Hechos con madera de verdad.</h2></div>
     <div class="why">
       <div class="w"><svg class="ico"><use href="#i-tree"/></svg><h3>Madera con veta natural</h3><p>Cenízaro y guanacaste, con un acabado que deja ver el dibujo de la madera.</p></div>
-      <div class="w"><svg class="ico"><use href="#i-drawer"/></svg><h3>Cajones que se deslizan bien</h3><p>Correderas metálicas en los cajones y tiradores metálicos que acompañan el diseño.</p></div>
+      <div class="w"><svg class="ico"><use href="#i-drawer"/></svg><h3>Para guardar y organizar</h3><p>Alacenas, armarios y muebles de cocina pensados para el uso de todos los días.</p></div>
       <div class="w"><svg class="ico"><use href="#i-ruler"/></svg><h3>A la medida de su espacio</h3><p>Si el mueble no existe, se hace con las medidas y el diseño que usted necesita.</p></div>
     </div>
   </div>
@@ -284,12 +279,11 @@ footer a{color:#fff4e2}
 <dialog id="dlg" aria-labelledby="dt">
   <button class="x" id="dx" aria-label="Cerrar">&times;</button>
   <div class="lb">
-    <div class="im"><div class="stage" id="stage"><img id="di" alt=""><button class="nav pv" id="dp" type="button" aria-label="Foto anterior">&#8249;</button><button class="nav nx" id="dn" type="button" aria-label="Foto siguiente">&#8250;</button><span class="ct" id="dct"></span></div><div class="thumbs" id="dth"></div></div>
+    <div class="im"><div class="stage" id="stage"><img id="di" alt=""><button class="nav pv" id="dp" type="button" aria-label="Foto anterior">&#8249;</button><button class="nav nx" id="dn" type="button" aria-label="Foto siguiente">&#8250;</button><span class="gct" id="dct"></span></div><div class="thumbs" id="dth"></div></div>
     <div class="tx">
       <span class="eyebrow" id="dc"></span>
       <h3 id="dt"></h3>
-      <ul id="df"></ul>
-      <p class="med" id="dm"></p>
+      <p class="ask">¿Le interesa? Escríbanos y le damos la información de este mueble.</p>
       <a class="btn btn-c" id="dw" href="#" target="_blank" rel="noopener">Consultar por WhatsApp <svg class="ico"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
@@ -304,69 +298,49 @@ footer a{color:#fff4e2}
 const NUM = '50670323812';
 const wa = t => 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(t);
 
-// Catálogo. Para completar las medidas de cada mueble, escribirlas en "medidas" (ej. '150 x 90 x 45 cm').
+// Catálogo. Para agregar un mueble: copiar una línea, cambiar nombre, categoría (c) y las fotos.
 const PIEZAS = [
-  {id:'gabinete-3-cajones', n:"Gabinete de tres cajones y dos puertas", c:'cocina', w:700, h:530, fotos:['img/gabinete-3-cajones-1.webp'], thumb:'img/gabinete-3-cajones-t.webp', medidas:'',
-   car:["Tres cajones con tiradores metálicos clásicos", "Dos puertas con paneles tallados", "Madera con veta natural, acabado barnizado", "Base con zócalo"]},
-  {id:'mueble-cocina-isla', n:"Mueble de cocina con cubierta", c:'cocina', w:700, h:434, fotos:['img/mueble-cocina-isla-1.webp'], thumb:'img/mueble-cocina-isla-t.webp', medidas:'',
-   car:["Tres cajones y tres puertas", "Cubierta superior clara", "Tiradores metálicos de barra", "Madera con acabado oscuro"]},
-  {id:'mueble-2-cajones-2-puertas', n:"Mueble bajo de dos cajones y dos puertas", c:'cocina', w:700, h:648, fotos:['img/mueble-2-cajones-2-puertas-1.webp'], thumb:'img/mueble-2-cajones-2-puertas-t.webp', medidas:'',
-   car:["Dos cajones y dos puertas con arco", "Tiradores metálicos de barra", "Veta marcada en las puertas y la tapa"]},
-  {id:'alacena-vitrinas-repisa', n:"Alacena con vitrinas y repisa abierta", c:'cocina', w:564, h:700, fotos:['img/alacena-vitrinas-repisa-1.webp'], thumb:'img/alacena-vitrinas-repisa-t.webp', medidas:'',
-   car:["Dos vitrinas con vidrio y repisa abierta al centro", "Tres cajones y tres puertas abajo", "Cubierta de trabajo entre el cuerpo alto y el bajo", "Tiradores metálicos de barra"]},
-  {id:'alacena-alta-vitrina', n:"Alacena alta con vitrina", c:'cocina', w:439, h:700, fotos:['img/alacena-alta-vitrina-1.webp'], thumb:'img/alacena-alta-vitrina-t.webp', medidas:'',
-   car:["Cuerpo alto con vitrina y puertas", "Nicho abierto al centro con cajones debajo", "Tiradores metálicos de barra", "Madera con veta natural"]},
-  {id:'alacena-microondas', n:"Alacena con espacio abierto para electrodomésticos", c:'cocina', w:342, h:700, fotos:['img/alacena-microondas-1.webp'], thumb:'img/alacena-microondas-t.webp', medidas:'',
-   car:["Nicho abierto con repisa y cubierta clara", "Dos cajones y dos puertas abajo", "Puerta alta y compartimiento superior", "Detalle curvo en el costado"]},
-  {id:'alacena-arco-vitrinas', n:"Alacena con vitrinas y cubierta", c:'cocina', w:353, h:700, fotos:['img/alacena-arco-vitrinas-1.webp'], thumb:'img/alacena-arco-vitrinas-t.webp', medidas:'',
-   car:["Tres vitrinas con vidrio arriba", "Tres cajones y tres puertas abajo", "Cubierta clara y costados con curva", "Madera de tono oscuro"]},
-  {id:'alacena-dos-cuerpos', n:"Alacena de dos cuerpos", c:'cocina', w:643, h:700, fotos:['img/alacena-dos-cuerpos-1.webp','img/alacena-dos-cuerpos-2.webp'], thumb:'img/alacena-dos-cuerpos-t.webp', medidas:'',
-   car:["Cuerpo alto de cuatro puertas con repisas interiores", "Segundo cuerpo con nicho abierto, cajón y puertas", "Puertas con relieve y tiradores de barra", "Madera con veta natural"]},
-  {id:'armario-4-puertas', n:"Armario alto de cuatro puertas", c:'cocina', w:434, h:700, fotos:['img/armario-4-puertas-1.webp','img/armario-4-puertas-2.webp'], thumb:'img/armario-4-puertas-t.webp', medidas:'',
-   car:["Cuatro puertas, dos arriba y dos abajo", "Interior con divisiones y repisas", "Tiradores metálicos de barra", "Madera con veta marcada"]},
-  {id:'armario-2-puertas', n:"Armario alto de dos puertas", c:'cocina', w:302, h:700, fotos:['img/armario-2-puertas-1.webp','img/armario-2-puertas-2.webp'], thumb:'img/armario-2-puertas-t.webp', medidas:'',
-   car:["Dos puertas con arco y detalle en la parte superior", "Interior con repisas", "Tiradores metálicos de barra", "Veta natural y acabado barnizado"]},
-  {id:'alacenas-par-cajon', n:"Alacenas de cuatro puertas con cajón", c:'cocina', w:613, h:700, fotos:['img/alacenas-par-cajon-1.webp'], thumb:'img/alacenas-par-cajon-t.webp', medidas:'',
-   car:["Cuatro puertas y un cajón por módulo", "Puertas superiores con arco", "Tiradores metálicos de barra", "Madera con veta marcada"]},
-  {id:'alacena-4-puertas-cajon', n:"Alacena de cuatro puertas y cajón", c:'cocina', w:523, h:700, fotos:['img/alacena-4-puertas-cajon-1.webp','img/alacena-4-puertas-cajon-2.webp'], thumb:'img/alacena-4-puertas-cajon-t.webp', medidas:'',
-   car:["Dos puertas arriba, cajón al centro y dos puertas abajo", "Puertas superiores con arco", "Interior con repisas", "Tiradores metálicos de barra"]},
-  {id:'mueble-bajo-marmol', n:"Mueble bajo con cubierta clara", c:'cocina', w:700, h:556, fotos:['img/mueble-bajo-marmol-1.webp'], thumb:'img/mueble-bajo-marmol-t.webp', medidas:'',
-   car:["Dos puertas y tres cajones", "Cubierta clara con aspecto marmoleado", "Tiradores metálicos de barra", "Madera con veta natural"]},
-  {id:'comoda-seis-cajones', n:'Cómoda de seis cajones', c:'dormitorio', w:896, h:549, medidas:'',
-   car:['Seis cajones amplios, dos por fila','Tiradores metálicos clásicos','Madera con veta natural y acabado barnizado','Base con zócalo']},
-  {id:'dos-comodas', n:'Cómodas de seis cajones', c:'dormitorio', w:896, h:399, medidas:'',
-   car:['Se muestran en dos tamaños','Seis cajones con tiradores metálicos','Madera con veta natural']},
-  {id:'comoda-cuatro-cajones', n:'Cómoda de cuatro cajones', c:'dormitorio', w:542, h:595, medidas:'',
-   car:['Dos cajones pequeños arriba y dos grandes abajo','Tiradores metálicos de estilo clásico','Madera con veta marcada']},
-  {id:'cajonera', n:'Cajonera de cinco cajones', c:'dormitorio', w:439, h:595, medidas:'',
-   car:['Cinco cajones, alta y angosta para espacios pequeños','Base con detalle recortado','Tiradores metálicos tipo asa']},
-  {id:'espejo', n:'Espejo con marco de madera', c:'dormitorio', w:794, h:595, medidas:'',
-   car:['Marco de madera con parte superior curva','Detalle de líneas talladas en los lados','Acabado oscuro con brillo']},
-  {id:'cajon-correderas', n:'Cajones con correderas metálicas', c:'dormitorio', w:352, h:595, medidas:'',
-   car:['Correderas metálicas de extensión','Cajones de madera por dentro y por fuera','Se deslizan con suavidad']},
-  {id:'mesa-centro', n:'Mesa de centro', c:'sala', w:445, h:595, medidas:'',
-   car:['Tapa de madera con la veta a la vista','Patas curvas de estilo clásico','Acabado brillante']},
-  {id:'aparador', n:'Aparador', c:'sala', w:445, h:595, medidas:'',
-   car:['Puertas y cajones para guardar vajilla y manteles','Moldura tallada en el borde superior','Madera de tono oscuro']}
+  {id:'gabinete-3-cajones', n:"Gabinete de tres cajones y dos puertas", c:'cocina', w:700, h:530, fotos:['img/gabinete-3-cajones-1.webp'], thumb:'img/gabinete-3-cajones-t.webp'},
+  {id:'mueble-cocina-isla', n:"Mueble de cocina con cubierta", c:'cocina', w:700, h:434, fotos:['img/mueble-cocina-isla-1.webp'], thumb:'img/mueble-cocina-isla-t.webp'},
+  {id:'mueble-2-cajones-2-puertas', n:"Mueble bajo de dos cajones y dos puertas", c:'cocina', w:700, h:648, fotos:['img/mueble-2-cajones-2-puertas-1.webp'], thumb:'img/mueble-2-cajones-2-puertas-t.webp'},
+  {id:'alacena-vitrinas-repisa', n:"Alacena con vitrinas y repisa abierta", c:'cocina', w:564, h:700, fotos:['img/alacena-vitrinas-repisa-1.webp'], thumb:'img/alacena-vitrinas-repisa-t.webp'},
+  {id:'alacena-alta-vitrina', n:"Alacena alta con vitrina", c:'cocina', w:439, h:700, fotos:['img/alacena-alta-vitrina-1.webp'], thumb:'img/alacena-alta-vitrina-t.webp'},
+  {id:'alacena-microondas', n:"Alacena con espacio abierto para electrodomésticos", c:'cocina', w:342, h:700, fotos:['img/alacena-microondas-1.webp'], thumb:'img/alacena-microondas-t.webp'},
+  {id:'alacena-arco-vitrinas', n:"Alacena con vitrinas y cubierta", c:'cocina', w:353, h:700, fotos:['img/alacena-arco-vitrinas-1.webp'], thumb:'img/alacena-arco-vitrinas-t.webp'},
+  {id:'alacena-dos-cuerpos', n:"Alacena de dos cuerpos", c:'cocina', w:643, h:700, fotos:['img/alacena-dos-cuerpos-1.webp','img/alacena-dos-cuerpos-2.webp'], thumb:'img/alacena-dos-cuerpos-t.webp'},
+  {id:'armario-4-puertas', n:"Armario alto de cuatro puertas", c:'cocina', w:434, h:700, fotos:['img/armario-4-puertas-1.webp','img/armario-4-puertas-2.webp'], thumb:'img/armario-4-puertas-t.webp'},
+  {id:'armario-2-puertas', n:"Armario alto de dos puertas", c:'cocina', w:302, h:700, fotos:['img/armario-2-puertas-1.webp','img/armario-2-puertas-2.webp'], thumb:'img/armario-2-puertas-t.webp'},
+  {id:'alacenas-par-cajon', n:"Alacenas de cuatro puertas con cajón", c:'cocina', w:613, h:700, fotos:['img/alacenas-par-cajon-1.webp'], thumb:'img/alacenas-par-cajon-t.webp'},
+  {id:'alacena-4-puertas-cajon', n:"Alacena de cuatro puertas y cajón", c:'cocina', w:523, h:700, fotos:['img/alacena-4-puertas-cajon-1.webp','img/alacena-4-puertas-cajon-2.webp'], thumb:'img/alacena-4-puertas-cajon-t.webp'},
+  {id:'mueble-bajo-marmol', n:"Mueble bajo con cubierta clara", c:'cocina', w:700, h:556, fotos:['img/mueble-bajo-marmol-1.webp'], thumb:'img/mueble-bajo-marmol-t.webp'}
 ];
-const CAT = {cocina:'Cocinas y alacenas', dormitorio:'Dormitorio', sala:'Sala y comedor'};
-PIEZAS.forEach(p=>{p.fotos=p.fotos||['img/'+p.id+'.webp'];p.thumb=p.thumb||p.fotos[0];});
+const CAT = {cocina:'Cocinas y alacenas'};
+
 
 const cat = document.getElementById('cat');
 PIEZAS.forEach((p,i) => {
   const a = document.createElement('article');
   a.className = 'piece'; a.dataset.c = p.c;
   const n = p.fotos.length;
-  a.innerHTML = '<button class="ph" type="button" aria-label="Ver fotos y detalles de ' + p.n + '"><img src="' + p.thumb + '" alt="' + p.n + '" width="' + p.w + '" height="' + p.h + '" loading="lazy">' + (n > 1 ? '<span class="cnt"><svg class="ico"><use href="#i-photos"/></svg>' + n + ' fotos</span>' : '') + '</button>' +
-    '<div class="bd"><h3>' + p.n + '</h3><p>' + p.car[0] + '</p><button class="more" type="button">Ver características</button></div>';
+  a.innerHTML = '<button class="ph" type="button" aria-label="Ver fotos de ' + p.n + '"><img src="' + p.thumb + '" alt="' + p.n + '" width="' + p.w + '" height="' + p.h + '" loading="lazy">' + (n > 1 ? '<span class="cnt"><svg class="ico"><use href="#i-photos"/></svg>' + n + ' fotos</span>' : '') + '</button>' +
+    '<div class="bd"><h3>' + p.n + '</h3><button class="more" type="button">' + (n > 1 ? 'Ver fotos' : 'Ver foto') + '</button></div>';
   a.querySelectorAll('button').forEach(b => b.addEventListener('click', () => abrir(i)));
   cat.appendChild(a);
 });
 
-document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  document.querySelectorAll('.piece').forEach(p => p.hidden = b.dataset.f !== 'todo' && p.dataset.c !== b.dataset.f);
-}));
+// Filtros: se crean solos a partir de las categorías que tengan muebles (si hay una sola, no se muestran).
+const cats = [...new Set(PIEZAS.map(p => p.c))];
+if (cats.length > 1) {
+  const fb = document.getElementById('filters'); fb.hidden = false;
+  [['todo','Todo'], ...cats.map(c => [c, CAT[c]])].forEach(([f, t], i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.f = f; b.textContent = t; b.setAttribute('aria-pressed', i === 0);
+    b.addEventListener('click', () => {
+      fb.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      document.querySelectorAll('.piece').forEach(p => p.hidden = f !== 'todo' && p.dataset.c !== f);
+    });
+    fb.appendChild(b);
+  });
+}
 
 const dlg = document.getElementById('dlg');
 const di = document.getElementById('di'), dth = document.getElementById('dth'), dct = document.getElementById('dct');
@@ -381,9 +355,7 @@ function abrir(i){
   const p = PIEZAS[i]; cur = i;
   document.getElementById('dt').textContent = p.n;
   document.getElementById('dc').textContent = CAT[p.c];
-  document.getElementById('df').innerHTML = p.car.map(x => '<li>' + x + '</li>').join('');
-  document.getElementById('dm').textContent = p.medidas ? 'Medidas: ' + p.medidas : 'Medidas: consultar por WhatsApp';
-  document.getElementById('dw').href = wa('Hola, Muebles Hogar. Me interesa: ' + p.n + '. ¿Me puede dar las medidas y el precio?');
+  document.getElementById('dw').href = wa('Hola, Muebles Hogar. Me interesa: ' + p.n + '. ¿Me puede dar más información?');
   const multi = p.fotos.length > 1;
   dlg.classList.toggle('multi', multi);
   dth.innerHTML = multi ? p.fotos.map((f, x) => '<button type="button" aria-label="Ver foto ' + (x + 1) + '"><img src="' + f + '" alt="" loading="lazy"></button>').join('') : '';

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salón de Eventos Los Cedros | Bodas, baby showers y cumpleaños en Poás</title>
+<meta name="description" content="Salón de eventos en San Pedro de Poás, Alajuela. Bodas, baby showers y cumpleaños con ventanales al bosque y terraza. Consulte su fecha por WhatsApp.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+ --night:#0f1f17;--forest:#17302400;--f2:#1c3a2c;--moss:#2d4c3a;--sage:#9db39a;
+ --cream:#f3eee2;--paper:#faf7f0;--gold:#c8a96b;--ink:#15201a;--mute:#5d6a61;
+ --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Figtree,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:300;line-height:1.02;letter-spacing:-.02em}
+h1 em,h2 em,h3 em{font-style:italic;color:var(--gold)}
+.wrap{width:min(1240px,90%);margin-inline:auto}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tag{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
+
+/* aviso */
+.demo{background:#09140e;color:#aebcb1;font-size:.74rem;text-align:center;padding:.55rem 1rem;letter-spacing:.02em;position:relative;z-index:60}
+
+/* nav */
+.nav{position:fixed;top:34px;left:0;right:0;z-index:50;padding:1rem 0;transition:background .4s,padding .4s,top .4s}
+.nav.s{top:0;background:rgba(15,31,23,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:.65rem 0}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.logo{display:flex;align-items:center;gap:.7rem;color:#fff;font-family:Newsreader,serif;font-size:1.45rem;font-weight:400;letter-spacing:-.01em}
+.logo svg{width:28px;height:28px;color:var(--gold)}
+.links{display:none;gap:2.2rem;color:#fff;font-size:.9rem}
+.links a{opacity:.8;position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.links a:hover{opacity:1}.links a:hover::after{transform:scaleX(1)}
+.pill{display:inline-flex;align-items:center;gap:.65rem;border-radius:999px;font-weight:500;font-size:.9rem;padding:.8rem 1.35rem;background:var(--gold);color:#14231a;transition:transform .3s var(--ease),background .3s,box-shadow .3s}
+.pill:hover{transform:translateY(-2px);background:#d8bb80;box-shadow:0 14px 30px -10px rgba(200,169,107,.55)}
+.pill.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.pill.ghost:hover{background:rgba(255,255,255,.1);box-shadow:none}
+.pill.dark{background:var(--f2);color:#fff}
+.pill.dark:hover{background:var(--moss)}
+.pill.line{border:1px solid var(--f2);background:transparent;color:var(--f2)}
+.pill.line:hover{background:var(--f2);color:#fff;box-shadow:none}
+.nav .pill{padding:.6rem 1.1rem;font-size:.84rem}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:640px;color:#fff;overflow:hidden;background:var(--night)}
+.hero .bg{position:absolute;inset:-6% 0 -6% 0;will-change:transform}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform:scale(1.12);animation:settle 2.4s var(--ease) forwards}
+@keyframes settle{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,20,14,.72) 0%,rgba(9,20,14,.3) 35%,rgba(9,20,14,.62) 70%,rgba(9,20,14,.94) 100%)}
+.hero .in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(1.8rem,5vh,3.5rem)}
+.hero .tag{color:#e3c88f;text-shadow:0 1px 12px rgba(0,0,0,.6);margin-bottom:1.3rem;display:flex;gap:.8rem;align-items:center}
+.hero .tag::before{content:"";width:40px;height:1px;background:var(--gold)}
+.hero h1{font-size:clamp(2.7rem,9.5vw,7.4rem);max-width:12ch;margin-bottom:1.6rem}
+.ln{display:block;overflow:hidden;padding-bottom:.08em}
+.ln>span{display:block;transform:translateY(110%);animation:up 1.2s var(--ease) forwards}
+.ln:nth-child(2)>span{animation-delay:.12s}.ln:nth-child(3)>span{animation-delay:.24s}
+@keyframes up{to{transform:none}}
+.hero-foot{display:flex;flex-wrap:wrap;gap:1.4rem 2.5rem;align-items:flex-end;justify-content:space-between;border-top:1px solid rgba(255,255,255,.22);padding-top:1.4rem}
+.hero-foot p{max-width:34ch;opacity:.9;font-size:1rem}@media(max-width:560px){.hero-foot{gap:1rem}.hero-foot .pill{padding:.75rem 1.1rem;font-size:.86rem}.hero h1{margin-bottom:1.2rem}}
+.hero-foot .cta{display:flex;gap:.7rem;flex-wrap:wrap}
+.fade{opacity:0;animation:fi 1.2s .7s var(--ease) forwards}
+@keyframes fi{to{opacity:1}}
+
+/* marquee */
+.mq{background:var(--gold);color:#14231a;overflow:hidden;padding:1.05rem 0;white-space:nowrap}
+.mq div{display:inline-flex;gap:2.6rem;animation:mq 34s linear infinite;font-family:Newsreader,serif;font-size:clamp(1.5rem,3.4vw,2.4rem);font-style:italic}
+.mq span{display:inline-flex;align-items:center;gap:2.6rem}
+.mq i{width:9px;height:9px;border-radius:50%;background:#14231a;opacity:.55}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{position:relative}
+/* manifiesto */
+.mani{padding:clamp(5rem,13vw,10rem) 0;background:var(--paper)}
+.mani .g{display:grid;gap:3rem}
+.mani h2{font-size:clamp(2.1rem,5.4vw,4.4rem);max-width:20ch}
+.mani h2 em{color:var(--moss)}
+.mani .side p{color:var(--mute);max-width:42ch;margin-bottom:1.8rem}
+.mani .ph{aspect-ratio:4/5;overflow:hidden;border-radius:4px;margin-top:2.5rem}
+.mani .ph img{width:100%;height:116%;object-fit:cover;will-change:transform}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:clamp(3rem,7vw,5rem);border-top:1px solid #ddd5c3;padding-top:2rem}
+.stats b{display:block;font-family:Newsreader,serif;font-weight:300;font-size:clamp(2.4rem,7vw,4.6rem);line-height:1;color:var(--f2)}
+.stats span{font-size:.82rem;color:var(--mute);display:block;margin-top:.5rem;line-height:1.4}
+
+/* paneles apilados */
+.stack .panel{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;color:#fff;background:var(--night)}
+.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.panel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,20,14,.35),rgba(9,20,14,.05) 35%,rgba(9,20,14,.85))}
+.panel .in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(2rem,7vh,4.5rem)}
+.panel .n{font-family:Newsreader,serif;font-style:italic;color:var(--gold);font-size:1.3rem;margin-bottom:.6rem}
+.panel h3{font-size:clamp(3.2rem,12vw,9.5rem);margin-bottom:1.1rem}
+.panel p{max-width:40ch;opacity:.9;font-size:1.05rem;margin-bottom:1.6rem}
+.panel .row{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem}
+
+/* bento */
+.space{background:var(--night);color:#fff;padding:clamp(5rem,12vw,9rem) 0}
+.space .head{display:grid;gap:1.4rem;margin-bottom:3rem}
+.space h2{font-size:clamp(2.2rem,6vw,5rem);max-width:15ch}
+.space .head p{color:#aebcb1;max-width:40ch}
+.bento{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;grid-auto-flow:dense}
+.bt{position:relative;overflow:hidden;border-radius:4px;cursor:zoom-in;border:0;padding:0;background:#223;aspect-ratio:3/4}
+.bt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.bt:hover img{transform:scale(1.06)}
+.bt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(9,20,14,.78))}
+.bt span{position:absolute;left:1rem;bottom:.9rem;z-index:2;font-family:Newsreader,serif;font-style:italic;font-size:1.2rem;text-align:left}
+.bt.w{grid-column:span 2;aspect-ratio:16/10}
+
+/* proceso */
+.how{background:var(--cream);padding:clamp(5rem,12vw,9rem) 0}
+.how h2{font-size:clamp(2.2rem,6vw,4.8rem);max-width:14ch;margin-bottom:3rem}
+.steps{display:grid;gap:0;border-top:1px solid #d6cdb8}
+.step{display:grid;grid-template-columns:auto 1fr;gap:1.4rem;padding:1.8rem 0;border-bottom:1px solid #d6cdb8;align-items:start}
+.step .no{font-family:Newsreader,serif;font-style:italic;font-size:2.6rem;color:var(--gold);line-height:1}
+.step h3{font-size:1.9rem;margin-bottom:.35rem;font-weight:400}
+.step p{color:var(--mute);max-width:46ch}
+
+/* cta */
+.big{position:relative;min-height:80svh;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;padding:5rem 0;background:var(--night)}
+.big>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.big::after{content:"";position:absolute;inset:0;background:rgba(9,20,14,.62)}
+.big .in{position:relative;z-index:2}
+.big h2{font-size:clamp(3rem,10.5vw,8.5rem);max-width:11ch;margin:0 auto 1.4rem}
+.big p{max-width:38ch;margin:0 auto 2.2rem;opacity:.9}
+.big .tag{color:var(--gold);display:block;margin-bottom:1.2rem}
+
+/* ubicación */
+.loc{padding:clamp(5rem,12vw,9rem) 0;background:var(--paper)}
+.loc .g{display:grid;gap:3rem}
+.loc h2{font-size:clamp(2.2rem,5.6vw,4.4rem);max-width:13ch;margin-bottom:2rem}
+.loc dl{display:grid;gap:1.4rem;margin-bottom:2rem}
+.loc dl div{display:flex;gap:1rem;border-top:1px solid #ddd5c3;padding-top:1.1rem}
+.loc dt{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);min-width:6.5rem;padding-top:.25rem;font-weight:500}
+.loc dd{color:var(--ink)}
+.loc .btns,.soc{display:flex;gap:.7rem;flex-wrap:wrap}
+.soc{margin-top:1.2rem}
+.map{border-radius:4px;overflow:hidden;min-height:420px;background:#dfe6dc;filter:saturate(.8) contrast(1.02)}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;display:block}
+
+footer{background:#09140e;color:#8da193;padding:3rem 0 6rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.2rem;align-items:flex-end}
+footer .logo{font-size:1.9rem}
+footer small{font-size:.85rem}
+footer b{color:var(--gold);font-weight:500}
+
+/* flotante */
+.fab{opacity:0;pointer-events:none;transition:opacity .4s,transform .3s var(--ease);position:fixed;right:16px;bottom:16px;z-index:55;display:flex;align-items:center;gap:.6rem;background:#1f9150;color:#fff;font-weight:500;font-size:.9rem;padding:.85rem 1.2rem;border-radius:999px;box-shadow:0 14px 34px -8px rgba(0,0,0,.45);transition:transform .3s var(--ease)}
+.fab.v{opacity:1;pointer-events:auto}.fab:hover{transform:translateY(-3px)}
+.fab .ic{width:22px;height:22px}
+
+/* visor */
+dialog{margin:auto;border:0;background:transparent;width:100vw;max-width:100vw;height:100vh;max-height:100vh;color:#fff;overflow:hidden}
+dialog::backdrop{background:rgba(6,12,9,.92)}
+dialog .st{position:absolute;inset:0;display:grid;place-items:center;padding:3.5rem 1rem 3rem}
+dialog img{max-width:100%;max-height:100%;object-fit:contain;border-radius:3px}
+.lb{position:absolute;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);cursor:pointer;display:grid;place-items:center;color:#fff}
+.lb:hover{background:rgba(255,255,255,.2)}
+#x{top:14px;right:14px}#pv{left:14px;top:50%}#nx{right:14px;top:50%}
+#cp{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-family:Newsreader,serif;font-style:italic;color:#c6d3c9}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .rv.on{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.1s}.js .rv.d2{transition-delay:.2s}.js .rv.d3{transition-delay:.3s}
+
+@media(min-width:800px){
+ .links{display:flex}
+ .mani .g{grid-template-columns:1.3fr .9fr;gap:6rem;align-items:start}
+ .mani .ph{margin-top:0}
+ .space .head{grid-template-columns:1.2fr 1fr;align-items:end}
+ .bento{grid-template-columns:repeat(6,1fr);gap:.9rem}
+ .bt{grid-column:span 2;aspect-ratio:3/4}
+ .bt.w{grid-column:span 4;aspect-ratio:auto;grid-row:span 1}
+ .bt.t{grid-row:span 2;aspect-ratio:auto}
+ .steps{grid-template-columns:repeat(3,1fr);border-bottom:1px solid #d6cdb8}
+ .step{grid-template-columns:1fr;padding:2.2rem 2rem 2.2rem 0;border-bottom:0}
+ .step+.step{border-left:1px solid #d6cdb8;padding-left:2rem}
+ .loc .g{grid-template-columns:1fr 1.15fr;gap:5rem;align-items:stretch}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}.ln>span{transform:none}.js .rv{opacity:1;transform:none}.fade{opacity:1}.mq div{animation:none}.hero .bg img{transform:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<div class="demo">Propuesta de muestra · no es la página oficial de Los Cedros</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Los Cedros, inicio">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3 9 12h3.5L7 20h5l-3 5h14l-3-5h5l-5.5-8H23z"/><path d="M16 25v4"/></svg>
+      Los Cedros
+    </a>
+    <nav class="links" aria-label="Principal">
+      <a href="#celebraciones">Celebraciones</a><a href="#salon">El salón</a><a href="#reservar">Reservar</a><a href="#ubicacion">Ubicación</a>
+    </nav>
+    <a class="pill" data-wa href="#">Consultar fecha</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="bg" data-par="0.18"><img src="img/p04.webp" alt="Terraza de Los Cedros con arco blanco y mesas entre árboles" fetchpriority="high"></div>
+  <div class="wrap in">
+    <div class="tag fade">San Pedro de Poás, Alajuela</div>
+    <h1>
+      <span class="ln"><span>Celebre</span></span>
+      <span class="ln"><span><em>entre árboles</em></span></span>
+      <span class="ln"><span>y buena luz.</span></span>
+    </h1>
+    <div class="hero-foot fade">
+      <p>Salón con ventanales al bosque y terraza para bodas, baby showers y cumpleaños.</p>
+      <div class="cta">
+        <a class="pill" data-wa href="#"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-.8.8a4 4 0 0 1-1.8-1.8l.8-.8-1-2z"/></svg>Escribir por WhatsApp</a>
+        <a class="pill ghost" href="#salon">Ver el salón</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div>
+  <span>Bodas<i></i></span><span>Baby showers<i></i></span><span>Cumpleaños<i></i></span><span>Su próxima fecha<i></i></span>
+  <span>Bodas<i></i></span><span>Baby showers<i></i></span><span>Cumpleaños<i></i></span><span>Su próxima fecha<i></i></span>
+  <span>Bodas<i></i></span><span>Baby showers<i></i></span><span>Cumpleaños<i></i></span><span>Su próxima fecha<i></i></span>
+  <span>Bodas<i></i></span><span>Baby showers<i></i></span><span>Cumpleaños<i></i></span><span>Su próxima fecha<i></i></span>
+</div></div>
+
+<section class="mani">
+  <div class="wrap">
+    <div class="g">
+      <div>
+        <div class="tag rv" style="color:var(--gold);margin-bottom:1.4rem">El lugar</div>
+        <h2 class="rv d1">Un salón pensado para que lo importante sea <em>celebrar</em>, y el bosque haga el resto.</h2>
+        <div class="side rv d2" style="margin-top:2.4rem">
+          <p>Ventanales de piso a techo, terraza con jardín y espacio para armar la decoración que usted imagine. Todo a pocos pasos del centro de San Pedro de Poás.</p>
+          <a class="pill dark" data-wa href="#">Preguntar por disponibilidad</a>
+        </div>
+      </div>
+      <div class="ph rv d1"><img src="img/p09.webp" alt="Mesa con lazos azules frente a los ventanales al bosque" data-par="-0.06" loading="lazy"></div>
+    </div>
+    <div class="stats">
+      <div class="rv"><b>4.7</b><span>calificación en Google</span></div>
+      <div class="rv d1"><b>25</b><span>reseñas de clientes</span></div>
+      <div class="rv d2"><b>3</b><span>tipos de celebración</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="stack" id="celebraciones">
+  <article class="panel">
+    <img src="img/p05.webp" alt="Mesa de novios con drapeado verde olivo y flores" loading="lazy">
+    <div class="wrap in">
+      <div class="n">01</div>
+      <h3>Bodas</h3>
+      <div class="row">
+        <p>Mesa de novios, mesas redondas y un fondo de piedra y verde que se lleva todas las fotos.</p>
+        <a class="pill" data-wa data-ev="una boda" href="#">Cotizar mi boda</a>
+      </div>
+    </div>
+  </article>
+  <article class="panel">
+    <img src="img/p10.webp" alt="Salón visto desde arriba con mesas de colores pastel" loading="lazy" style="object-position:50% 40%">
+    <div class="wrap in">
+      <div class="n">02</div>
+      <h3>Baby <em>showers</em></h3>
+      <div class="row">
+        <p>Un salón amplio y luminoso para recibir a la familia y decorarlo al gusto de la futura mamá.</p>
+        <a class="pill" data-wa data-ev="un baby shower" href="#">Consultar fecha</a>
+      </div>
+    </div>
+  </article>
+  <article class="panel">
+    <img src="img/p08.webp" alt="Terraza decorada con arco de globos y luces cálidas de noche" loading="lazy" style="object-position:50% 70%">
+    <div class="wrap in">
+      <div class="n">03</div>
+      <h3>Cumpleaños</h3>
+      <div class="row">
+        <p>Terraza y salón para festejar de día o de noche, con la decoración que usted escoja.</p>
+        <a class="pill" data-wa data-ev="un cumpleaños" href="#">Reservar mi fecha</a>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="space" id="salon">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="tag rv" style="color:var(--gold);margin-bottom:1.2rem">El salón</div><h2 class="rv d1">Luz natural, <em>terraza</em> y zona verde.</h2></div>
+      <p class="rv d2">Toque cualquier foto para verla en grande.</p>
+    </div>
+    <div class="bento" id="gal">
+      <button class="bt w rv" type="button"><img src="img/p04.webp" alt="Terraza con arco blanco y mesas entre árboles" loading="lazy"><span>La terraza</span></button>
+      <button class="bt t rv d1" type="button"><img src="img/p09.webp" alt="Mesa con lazos azules frente a los ventanales al bosque" loading="lazy"><span>Ventanales al bosque</span></button>
+      <button class="bt rv" type="button"><img src="img/p12.webp" alt="Atardecer visto desde el salón" loading="lazy"><span>Atardecer</span></button>
+      <button class="bt rv d1" type="button"><img src="img/p11.webp" alt="Mesas con lazos verdes junto al muro de piedra" loading="lazy"><span>Muro de piedra</span></button>
+      <button class="bt w rv" type="button"><img src="img/p06.webp" alt="Salón principal con mesas montadas" loading="lazy"><span>El salón principal</span></button>
+      <button class="bt rv" type="button"><img src="img/p07.webp" alt="Mesa verde con arreglo floral alto" loading="lazy"><span>Detalles</span></button>
+      <button class="bt rv d1" type="button"><img src="img/p08.webp" alt="Arco de globos en la terraza de noche" loading="lazy"><span>Noche de fiesta</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="reservar">
+  <div class="wrap">
+    <div class="tag rv" style="color:var(--gold);margin-bottom:1.2rem">Cómo reservar</div>
+    <h2 class="rv d1">Tres pasos y su fecha queda <em style="color:var(--moss)">lista.</em></h2>
+    <div class="steps">
+      <div class="step rv"><div class="no">1</div><div><h3>Escríbanos</h3><p>Cuéntenos por WhatsApp qué celebra, la fecha y cuántas personas esperan.</p></div></div>
+      <div class="step rv d1"><div class="no">2</div><div><h3>Revisamos la fecha</h3><p>Le confirmamos disponibilidad y conversamos los detalles de su evento.</p></div></div>
+      <div class="step rv d2"><div class="no">3</div><div><h3>Celebre</h3><p>Usted se encarga de la alegría; el salón y el jardín ya están esperando.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="big">
+  <img src="img/p12.webp" alt="" loading="lazy" aria-hidden="true">
+  <div class="wrap in">
+    <span class="tag">Su próxima celebración</span>
+    <h2>¿Qué fecha <em>tiene en mente?</em></h2>
+    <p>Escríbanos y le respondemos por WhatsApp.</p>
+    <a class="pill" data-wa href="#"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-.8.8a4 4 0 0 1-1.8-1.8l.8-.8-1-2z"/></svg>Escribir por WhatsApp</a>
+  </div>
+</section>
+
+<section class="loc" id="ubicacion">
+  <div class="wrap g">
+    <div>
+      <div class="tag rv" style="color:var(--gold);margin-bottom:1.2rem">Ubicación</div>
+      <h2 class="rv d1">En el centro de <em style="color:var(--moss)">Poás.</em></h2>
+      <dl class="rv d2">
+        <div><dt>Dirección</dt><dd>100 m norte y 100 m oeste del Mercado Municipal, San Pedro de Poás, Alajuela.</dd></div>
+        <div><dt>WhatsApp</dt><dd>8342 5937</dd></div>
+        <div><dt>Redes</dt><dd>Facebook e Instagram: Salón de Eventos Los Cedros</dd></div>
+      </dl>
+      <div class="btns rv d2">
+        <a class="pill dark" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Sal%C3%B3n+de+Eventos+Los+Cedros+San+Pedro+de+Po%C3%A1s">Cómo llegar</a>
+        <a class="pill line" target="_blank" rel="noopener" href="https://waze.com/ul?q=Sal%C3%B3n%20de%20Eventos%20Los%20Cedros%20Po%C3%A1s&navigate=yes">Abrir en Waze</a>
+      </div>
+      <div class="soc rv d3">
+        <a class="pill line" target="_blank" rel="noopener" href="https://www.facebook.com/LosCedrosPoas"><svg class="ic" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg>Facebook</a>
+        <a class="pill line" target="_blank" rel="noopener" href="https://www.instagram.com/salon_de_eventos_los_cedros/"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>Instagram</a>
+      </div>
+    </div>
+    <div class="map rv d1"><iframe title="Mapa del Salón de Eventos Los Cedros" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Sal%C3%B3n+de+Eventos+Los+Cedros,+San+Pedro+de+Po%C3%A1s&output=embed"></iframe></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><a class="logo" href="#top"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3 9 12h3.5L7 20h5l-3 5h14l-3-5h5l-5.5-8H23z"/><path d="M16 25v4"/></svg>Los Cedros</a><small>San Pedro de Poás, Alajuela</small></div>
+    <small>Diseñado por <b>Kevin Campos Vega</b></small>
+  </div>
+</footer>
+
+<a class="fab" data-wa href="#" aria-label="Escribir por WhatsApp"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-.8.8a4 4 0 0 1-1.8-1.8l.8-.8-1-2z"/></svg>Escribir</a>
+
+<dialog id="lb" aria-label="Galería de fotos">
+  <div class="st"><img id="li" alt=""></div>
+  <button class="lb" id="x" aria-label="Cerrar"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lb" id="pv" aria-label="Anterior"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="lb" id="nx" aria-label="Siguiente"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div id="cp"></div>
+</dialog>
+
+<script>
+/* WhatsApp del negocio (formato internacional, sin + ni espacios). En la demo apunta al número del salón; cámbielo aquí. */
+var NUM='50683425937';
+function wa(ev){return 'https://wa.me/'+NUM+'?text='+encodeURIComponent('Hola, quisiera consultar por el Salón de Eventos Los Cedros'+(ev?' para '+ev:'')+'. Mi fecha es: ')}
+document.querySelectorAll('[data-wa]').forEach(function(a){a.href=wa(a.dataset.ev);a.target='_blank';a.rel='noopener'});
+
+/* barra superior */
+var nav=document.getElementById('nav'),fab=document.querySelector('.fab');
+/* parallax suave */
+var par=[].slice.call(document.querySelectorAll('[data-par]')),tk=false;
+function frame(){tk=false;var y=window.scrollY;nav.classList.toggle('s',y>40);fab.classList.toggle('v',y>innerHeight*.6);
+ par.forEach(function(el){var r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  var k=parseFloat(el.dataset.par);el.style.transform='translate3d(0,'+((r.top+r.height/2-innerHeight/2)*k*-1).toFixed(1)+'px,0)'})}
+addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(frame)}},{passive:true});frame();
+/* aparición */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+/* visor */
+var items=[].slice.call(document.querySelectorAll('#gal .bt')),cur=0,lb=document.getElementById('lb'),li=document.getElementById('li'),cp=document.getElementById('cp');
+function show(i){cur=(i+items.length)%items.length;var im=items[cur].querySelector('img');li.src=im.src;li.alt=im.alt;cp.textContent=items[cur].querySelector('span').textContent+'  ·  '+(cur+1)+' / '+items.length}
+items.forEach(function(b,i){b.addEventListener('click',function(){show(i);lb.showModal()})});
+document.getElementById('x').onclick=function(){lb.close()};
+document.getElementById('pv').onclick=function(){show(cur-1)};
+document.getElementById('nx').onclick=function(){show(cur+1)};
+lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('st'))lb.close()});
+addEventListener('keydown',function(e){if(!lb.open)return;if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+var sx=0;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(cur+(d<0?1:-1))});
+</script>
+</body>
+</html>

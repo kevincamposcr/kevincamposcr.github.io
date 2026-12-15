@@ -194,8 +194,12 @@ legend,.lbl{display:block;font-weight:600;margin-bottom:.7rem;font-size:.98rem}
 .rango output{font-family:"Tenor Sans",serif;font-size:2rem;min-width:3.5ch;color:var(--bambu-2);font-variant-numeric:tabular-nums}
 input[type=range]{flex:1;accent-color:var(--bambu);height:44px}
 .ayuda{font-size:.84rem;color:var(--claro-2);margin-top:.35rem}
-input[type=date],input[type=text]{width:100%;min-height:48px;border-radius:12px;border:1px solid rgba(233,239,233,.22);background:rgba(6,20,15,.45);padding:.6rem .9rem;color-scheme:dark}
+input[type=date],input[type=text]{display:block;width:100%;max-width:100%;min-width:0;-webkit-appearance:none;appearance:none;font-size:1rem;min-height:48px;border-radius:12px;border:1px solid rgba(233,239,233,.22);background:rgba(6,20,15,.45);padding:.6rem .9rem;color-scheme:dark}
 input::placeholder{color:#8fa59b}
+/* iPhone: el campo de fecha nativo trae un ancho propio; se fuerza al ancho del formulario */
+input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.5em}
+input[type=date]::-webkit-calendar-picker-indicator{opacity:.7}
+.form,.form .grupo{min-width:0;max-width:100%}
 .vista{margin-top:1.8rem;border-radius:14px;background:rgba(6,20,15,.5);padding:1rem 1.1rem;font-size:.92rem;color:#cfdbd4;white-space:pre-line;border:1px dashed rgba(233,239,233,.18)}
 .vista b{display:block;color:var(--bambu-2);font-weight:600;margin-bottom:.3rem;font-size:.8rem;letter-spacing:.04em}
 .form .btn{width:100%;margin-top:1.2rem}

@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Santa Mónica | Sala de eventos en Rosales de Alajuela</title>
+<meta name="description" content="Bodas, XV años, graduaciones y eventos empresariales en Rosales de Alajuela. Salón para 170 personas, jardines, gazebo, piscina y parqueo. Cotice su fecha por WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c2620">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preload" href="fonts/tenor-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Fuentes guardadas dentro de la demo (Google Fonts, licencia OFL) */
+@font-face{font-family:"Tenor Sans";src:url(fonts/tenor-sans.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Albert Sans";src:url(fonts/albert-sans.woff2) format("woff2");font-weight:300 700;font-display:swap}
+
+:root{
+  /* Colores tomados del logo de Santa Mónica: monstera, bambú y cal */
+  --monstera:#0c2620; --hoja:#143a30; --hoja-2:#1d4a3e; --musgo:#2f5c4e;
+  --bambu:#d8b88a; --bambu-2:#e9cfa6; --cal:#eef1ea; --cal-2:#e2e8de;
+  --tinta:#10231d; --tinta-2:#3e544b; --claro:#e9efe9; --claro-2:#a9bcb3;
+  --flor:#d4467a; /* buganvilia de sus jardines: solo para marcar puntos */
+  --ease:cubic-bezier(.16,1,.3,1);
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Albert Sans",system-ui,sans-serif;background:var(--monstera);color:var(--claro);line-height:1.6;font-size:1.0625rem;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+::selection{background:var(--bambu);color:var(--monstera)}
+:focus-visible{outline:2px solid var(--bambu);outline-offset:3px;border-radius:6px}
+html{scrollbar-color:var(--musgo) var(--monstera)}
+h1,h2,h3{font-family:"Tenor Sans",Georgia,serif;font-weight:400;line-height:1.06;letter-spacing:-.01em;text-wrap:balance}
+p{text-wrap:pretty}
+.wrap{width:min(1200px,calc(100% - 2.5rem));margin-inline:auto}
+.ic{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Aviso de propuesta (quitar en la versión final) */
+.aviso{background:#06140f;color:var(--claro-2);font-size:.78rem;line-height:1.4;text-align:center;padding:.55rem 1rem}
+.aviso b{color:var(--bambu-2);font-weight:500}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:50px;padding:.8rem 1.4rem;border-radius:999px;font-weight:600;font-size:.98rem;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .35s var(--ease),background-color .3s,box-shadow .35s,border-color .3s}
+.btn-sol{background:var(--bambu);color:var(--monstera)}
+.btn-sol:hover{background:var(--bambu-2);transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(216,184,138,.6)}
+.btn-linea{border-color:rgba(233,239,233,.45);color:var(--claro)}
+.btn-linea:hover{background:rgba(233,239,233,.1);border-color:var(--claro)}
+.btn-oscuro{background:var(--monstera);color:var(--claro)}
+.btn-oscuro:hover{background:var(--hoja);transform:translateY(-2px)}
+
+/* Navegación */
+.nav{position:sticky;top:0;z-index:40;background:rgba(12,38,32,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(233,239,233,.08)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:66px}
+.nav .marca img{height:40px;width:auto}
+.nav ul{display:none;list-style:none;gap:2rem;font-size:.94rem}
+.nav ul a{text-decoration:none;color:var(--claro-2);transition:color .25s}
+.nav ul a:hover{color:var(--claro)}
+.nav .btn{min-height:42px;padding:.5rem 1.05rem;font-size:.9rem}
+@media(min-width:960px){.nav ul{display:flex}}
+
+/* Portada */
+.portada{position:relative;min-height:min(92svh,860px);display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.portada picture,.portada picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.portada picture img{object-position:50% 70%;animation:asentar 2.6s var(--ease) both}
+@keyframes asentar{from{transform:scale(1.08);filter:saturate(.7) brightness(.8)}to{transform:none;filter:none}}
+.portada::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,38,32,.15) 0%,rgba(12,38,32,.05) 35%,rgba(12,38,32,.78) 72%,var(--monstera) 100%)}
+.portada .wrap{padding:6rem 0 2.6rem}
+.portada h1{font-size:clamp(2.5rem,8.4vw,5.6rem);max-width:13ch}
+.portada .baja{margin-top:1.1rem;max-width:46ch;color:#dbe5de;font-size:clamp(1.02rem,2.4vw,1.18rem)}
+.portada .acciones{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.8rem}
+.datos{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;margin-top:2.6rem;border-radius:var(--r);overflow:hidden;background:rgba(233,239,233,.14)}
+.datos li{list-style:none;display:flex;align-items:center;gap:.7rem;padding:1rem 1.05rem;background:rgba(12,38,32,.82);font-size:.92rem;line-height:1.3;color:var(--claro-2)}
+.datos li b{display:block;color:var(--claro);font-weight:600;font-size:1rem}
+.datos .ic{color:var(--bambu);width:1.5em;height:1.5em}
+@media(min-width:760px){.datos{grid-template-columns:repeat(4,1fr)}}
+
+/* Secciones */
+section{padding:clamp(4.5rem,10vw,8rem) 0}
+.titulo{font-size:clamp(2rem,5.6vw,3.6rem);max-width:18ch}
+.intro{margin-top:1rem;max-width:56ch;color:var(--claro-2)}
+.claro{background:var(--cal);color:var(--tinta)}
+.claro .intro{color:var(--tinta-2)}
+
+/* Recorrido aéreo: la firma de la página */
+.recorrido .malla{display:grid;gap:2rem;margin-top:2.6rem;align-items:start}
+@media(min-width:960px){.recorrido .malla{grid-template-columns:1.15fr .85fr;gap:3rem}}
+.mapa{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:1;background:#071a15;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.mapa img{width:100%;height:100%;object-fit:cover}
+.punto{position:absolute;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.punto::before{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(212,70,122,.28);animation:latido 2.4s var(--ease) infinite}
+.punto span{position:relative;width:18px;height:18px;border-radius:50%;background:var(--flor);border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.45);transition:transform .3s var(--ease)}
+.punto:hover span,.punto[aria-pressed=true] span{transform:scale(1.25)}
+.punto[aria-pressed=true]::before{animation:none;background:rgba(212,70,122,.45)}
+.punto em{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:2px;white-space:nowrap;font-style:normal;font-size:.74rem;font-weight:600;letter-spacing:.02em;background:rgba(6,20,15,.82);color:#fff;padding:.2rem .55rem;border-radius:999px;pointer-events:none}
+@keyframes latido{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.punto::before,.portada picture img{animation:none}}
+.ficha{background:var(--hoja);border-radius:var(--r);overflow:hidden;border:1px solid rgba(233,239,233,.08)}
+.ficha img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:opacity .35s}
+.ficha .txt{padding:1.4rem 1.5rem 1.6rem}
+.ficha h3{font-size:1.7rem}
+.ficha p{margin-top:.5rem;color:var(--claro-2)}
+.ficha .pasos{display:flex;gap:.4rem;margin-top:1.2rem;flex-wrap:wrap}
+.ficha .pasos button{border:1px solid rgba(233,239,233,.2);background:transparent;border-radius:999px;padding:.45rem .9rem;font-size:.86rem;cursor:pointer;color:var(--claro-2);min-height:40px}
+.ficha .pasos button[aria-pressed=true]{background:var(--bambu);color:var(--monstera);border-color:var(--bambu)}
+.nota-mapa{margin-top:.8rem;font-size:.82rem;color:var(--claro-2)}
+
+/* Tres ambientes */
+.ambientes .tres{display:grid;gap:1.2rem;margin-top:2.6rem}
+@media(min-width:860px){.ambientes .tres{grid-template-columns:repeat(3,1fr)}}
+.amb{position:relative;border-radius:var(--r);overflow:hidden;min-height:420px;display:flex;align-items:flex-end;isolation:isolate}
+.amb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
+.amb:hover img{transform:scale(1.04)}
+.amb::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,rgba(10,28,23,.92))}
+.amb .txt{padding:1.5rem;color:#fff}
+.amb .letra{font-family:"Tenor Sans",serif;font-size:3rem;line-height:1;color:var(--bambu)}
+.amb h3{font-size:1.5rem;margin-top:.2rem}
+.amb p{margin-top:.4rem;color:#d6e0da;font-size:.96rem}
+.cita{margin-top:2rem;max-width:62ch;color:var(--tinta-2);font-size:.95rem}
+
+/* Bodas */
+.bodas .malla{display:grid;gap:2.4rem;align-items:center}
+@media(min-width:960px){.bodas .malla{grid-template-columns:1fr 1fr;gap:4rem}}
+.collage{display:grid;grid-template-columns:1.2fr 1fr;gap:.8rem}
+.collage img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.collage .alto{grid-row:span 2;aspect-ratio:3/4.2}
+.collage .ch{aspect-ratio:1}
+.lista{list-style:none;margin-top:1.8rem;display:grid;gap:1rem}
+.lista li{display:flex;gap:.9rem;align-items:flex-start}
+.lista .ic{color:var(--bambu);margin-top:.2rem;width:1.4em;height:1.4em}
+.lista b{display:block;font-weight:600;color:var(--claro)}
+.lista span{color:var(--claro-2);font-size:.97rem}
+
+/* Empresas */
+.empresas .malla{display:grid;gap:2.4rem;align-items:center}
+@media(min-width:960px){.empresas .malla{grid-template-columns:.95fr 1.05fr;gap:4rem}}
+.empresas .foto{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3.4}
+.empresas .foto img{width:100%;height:100%;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
+.chips li{list-style:none;border:1px solid var(--cal-2);background:#fff;border-radius:999px;padding:.45rem .95rem;font-size:.92rem;color:var(--tinta)}
+.empresas .btn{margin-top:1.8rem}
+
+/* Galería */
+.galeria .tira{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-top:2.6rem}
+@media(min-width:860px){.galeria .tira{grid-template-columns:repeat(4,1fr);grid-auto-rows:220px}}
+.galeria figure{border-radius:14px;overflow:hidden;aspect-ratio:1}
+@media(min-width:860px){.galeria figure{aspect-ratio:auto}.galeria .g2{grid-column:span 2;grid-row:span 2}.galeria .gv{grid-row:span 2}}
+.galeria img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.galeria figure:hover img{transform:scale(1.05)}
+.galeria .redes{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.8rem}
+
+/* Paquetes */
+.paquetes .dos{display:grid;gap:1.2rem;margin-top:2.6rem}
+@media(min-width:860px){.paquetes .dos{grid-template-columns:1fr 1fr}}
+.paq{border-radius:var(--r);padding:2rem 1.8rem;background:#fff;border:1px solid var(--cal-2);display:flex;flex-direction:column}
+.paq.destacado{background:var(--monstera);color:var(--claro);border-color:var(--monstera)}
+.paq h3{font-size:1.9rem}
+.paq p{margin-top:.6rem;color:var(--tinta-2)}
+.paq.destacado p{color:var(--claro-2)}
+.paq ul{list-style:none;margin:1.3rem 0 1.8rem;display:grid;gap:.55rem}
+.paq li{display:flex;gap:.6rem;align-items:flex-start;font-size:.97rem}
+.paq li .ic{color:var(--musgo);margin-top:.15rem}
+.paq.destacado li .ic{color:var(--bambu)}
+.paq .btn{margin-top:auto;align-self:flex-start}
+
+/* Cotizador */
+.cotizar .malla{display:grid;gap:2.4rem}
+@media(min-width:960px){.cotizar .malla{grid-template-columns:.8fr 1.2fr;gap:4rem}}
+.form{background:var(--hoja);border-radius:22px;padding:clamp(1.4rem,4vw,2.4rem);border:1px solid rgba(233,239,233,.1)}
+fieldset{border:0}
+legend,.lbl{display:block;font-weight:600;margin-bottom:.7rem;font-size:.98rem}
+.grupo+.grupo{margin-top:1.7rem}
+.op{display:flex;flex-wrap:wrap;gap:.5rem}
+.op label{position:relative}
+.op input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.op span{display:inline-flex;align-items:center;min-height:44px;padding:.5rem 1rem;border-radius:999px;border:1px solid rgba(233,239,233,.22);color:var(--claro-2);font-size:.94rem;transition:background-color .25s,color .25s,border-color .25s}
+.op input:checked+span{background:var(--bambu);border-color:var(--bambu);color:var(--monstera);font-weight:600}
+.op input:focus-visible+span{outline:2px solid var(--bambu);outline-offset:3px}
+.rango{display:flex;align-items:center;gap:1rem}
+.rango output{font-family:"Tenor Sans",serif;font-size:2rem;min-width:3.5ch;color:var(--bambu-2);font-variant-numeric:tabular-nums}
+input[type=range]{flex:1;accent-color:var(--bambu);height:44px}
+.ayuda{font-size:.84rem;color:var(--claro-2);margin-top:.35rem}
+input[type=date],input[type=text]{width:100%;min-height:48px;border-radius:12px;border:1px solid rgba(233,239,233,.22);background:rgba(6,20,15,.45);padding:.6rem .9rem;color-scheme:dark}
+input::placeholder{color:#8fa59b}
+.vista{margin-top:1.8rem;border-radius:14px;background:rgba(6,20,15,.5);padding:1rem 1.1rem;font-size:.92rem;color:#cfdbd4;white-space:pre-line;border:1px dashed rgba(233,239,233,.18)}
+.vista b{display:block;color:var(--bambu-2);font-weight:600;margin-bottom:.3rem;font-size:.8rem;letter-spacing:.04em}
+.form .btn{width:100%;margin-top:1.2rem}
+.pasos-c{list-style:none;margin-top:1.8rem;display:grid;gap:1.1rem}
+.pasos-c li{display:flex;gap:1rem}
+.pasos-c i{font-style:normal;font-family:"Tenor Sans",serif;color:var(--bambu);font-size:1.5rem;line-height:1.2}
+.pasos-c span{color:var(--claro-2)}
+
+/* Ubicación */
+.ubica .malla{display:grid;gap:2rem}
+@media(min-width:960px){.ubica .malla{grid-template-columns:.9fr 1.1fr;gap:3.5rem;align-items:center}}
+.ubica .dir{font-size:1.15rem;margin-top:1.2rem;display:flex;gap:.7rem}
+.ubica .dir .ic{color:var(--musgo);margin-top:.25rem}
+.ubica .acciones{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
+.ubica .btn-linea{color:var(--tinta);border-color:rgba(16,35,29,.3)}
+.ubica .btn-linea:hover{background:var(--cal-2);border-color:var(--tinta)}
+.ubica iframe{width:100%;aspect-ratio:4/3;border:0;border-radius:var(--r);background:var(--cal-2)}
+
+/* Cierre y pie */
+.cierre{position:relative;overflow:hidden;isolation:isolate;text-align:center;padding:clamp(6rem,14vw,10rem) 0}
+.cierre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.cierre::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(8,26,21,.72)}
+.cierre h2{font-size:clamp(2.2rem,6vw,4.2rem);max-width:16ch;margin-inline:auto}
+.cierre p{margin:1rem auto 0;max-width:44ch;color:#dbe5de}
+.cierre .btn{margin-top:2rem}
+footer{background:#06140f;padding:3.5rem 0 7rem;color:var(--claro-2);font-size:.92rem}
+footer .malla{display:grid;gap:2rem}
+@media(min-width:860px){footer .malla{grid-template-columns:1.4fr 1fr 1fr}}
+footer img{width:180px;height:auto}
+footer h4{font-family:"Albert Sans",sans-serif;font-size:.95rem;font-weight:600;color:var(--claro);margin-bottom:.7rem}
+footer ul{list-style:none;display:grid;gap:.45rem}
+footer a{text-decoration-color:rgba(233,239,233,.3);text-underline-offset:3px}
+footer a:hover{color:var(--claro)}
+.credito{margin-top:2.8rem;padding-top:1.4rem;border-top:1px solid rgba(233,239,233,.1);display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between;font-size:.84rem}
+
+/* WhatsApp flotante */
+.wa{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:.55rem;background:#1f8f55;color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:.85rem 1.15rem;box-shadow:0 12px 28px -8px rgba(0,0,0,.55);transition:transform .35s var(--ease)}
+.wa:hover{transform:translateY(-3px)}
+.wa .ic{width:1.45em;height:1.45em}
+@media(max-width:520px){.wa b{display:none}.wa{padding:.95rem}}
+</style>
+</head>
+<body>
+
+<!-- Íconos de línea (estilo Lucide), se usan con <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.2A8.3 8.3 0 1 1 8 19.4z"/><path d="M9 8.6c0 3.4 2.9 6.4 6.3 6.4l1.2-1.4-1.9-1-1 .9a4.6 4.6 0 0 1-2.6-2.6l.9-1-1-1.9z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 22v-7M8 15h8a4 4 0 0 0 1.2-7.8A5 5 0 0 0 7 7.2 4 4 0 0 0 8 15z"/></symbol>
+  <symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 7c1.5 0 2.5-1 4-1s2.5 1 4 1 2.5-1 4-1 2.5 1 4 1 2.5-1 4-1"/><path d="M2 12c1.5 0 2.5-1 4-1s2.5 1 4 1 2.5-1 4-1 2.5 1 4 1 2.5-1 4-1"/><path d="M2 17c1.5 0 2.5-1 4-1s2.5 1 4 1 2.5-1 4-1 2.5 1 4 1 2.5-1 4-1"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17h14M5 17a2 2 0 1 0 4 0m6 0a2 2 0 1 0 4 0M3 17v-4l2-5h14l2 5v4"/><path d="M3 13h18"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="14" r="7"/><path d="M9 3h6l-1.5 4h-3z"/></symbol>
+  <symbol id="i-glass" viewBox="0 0 24 24"><path d="M8 22h8M12 15v7M6 2h12l-1 7a5 5 0 0 1-10 0z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<p class="aviso"><b>Propuesta de página web preparada por Kodeva</b> para Santa Mónica. Es una versión de muestra, no la página oficial del negocio.</p>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Santa Mónica, inicio"><img src="img/logo.webp" alt="Santa Mónica" width="520" height="207"></a>
+    <nav aria-label="Secciones">
+      <ul>
+        <li><a href="#recorrido">Espacios</a></li>
+        <li><a href="#bodas">Bodas</a></li>
+        <li><a href="#empresas">Empresas</a></li>
+        <li><a href="#paquetes">Paquetes</a></li>
+        <li><a href="#ubicacion">Ubicación</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-sol" href="#cotizar">Cotizar fecha</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+<!-- PORTADA -->
+<section class="portada" aria-labelledby="t-portada" style="padding:0">
+  <picture>
+    <source media="(max-width:700px)" srcset="img/arbol.webp">
+    <img src="img/pareja-campo.webp" alt="Pareja de novios en los jardines de Santa Mónica" width="1354" height="896" fetchpriority="high">
+  </picture>
+  <div class="wrap">
+    <h1 id="t-portada">Celebre en grande, entre jardines y luces.</h1>
+    <p class="baja">Sala de eventos en Rosales de Alajuela para bodas, XV años, graduaciones, baby showers y eventos de empresa. Paquetes todo incluido o solo alquiler del lugar.</p>
+    <div class="acciones">
+      <a class="btn btn-sol" href="#cotizar"><svg class="ic"><use href="#i-wa"/></svg>Cotizar mi fecha</a>
+      <a class="btn btn-linea" href="#recorrido">Recorrer el lugar<svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+    <ul class="datos" aria-label="Lo que tiene Santa Mónica">
+      <li><svg class="ic"><use href="#i-users"/></svg><span><b>170 personas</b>en el salón</span></li>
+      <li><svg class="ic"><use href="#i-tree"/></svg><span><b>Jardines</b>y gazebo</span></li>
+      <li><svg class="ic"><use href="#i-waves"/></svg><span><b>Piscina</b>dentro del lugar</span></li>
+      <li><svg class="ic"><use href="#i-car"/></svg><span><b>Parqueo</b>para invitados</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- RECORRIDO AÉREO -->
+<section class="recorrido" id="recorrido" aria-labelledby="t-recorrido">
+  <div class="wrap">
+    <h2 class="titulo" id="t-recorrido">Todo el lugar, visto desde arriba.</h2>
+    <p class="intro">Así se ve Santa Mónica una noche de evento. Toque cada punto para conocer los espacios que puede usar en su celebración.</p>
+    <div class="malla">
+      <div>
+        <div class="mapa" id="mapa">
+          <img src="img/aerea.webp" alt="Vista aérea de Santa Mónica de noche con salón, jardines, piscina y parqueo" width="945" height="947" loading="lazy">
+          <!-- Posición de cada punto en % sobre la foto aérea -->
+          <button class="punto" style="left:25%;top:24%" data-esp="salon" aria-pressed="true"><span></span><em>Salón</em></button>
+          <button class="punto" style="left:52%;top:54%" data-esp="piscina" aria-pressed="false"><span></span><em>Piscina</em></button>
+          <button class="punto" style="left:30%;top:68%" data-esp="jardines" aria-pressed="false"><span></span><em>Jardines</em></button>
+          <button class="punto" style="left:21%;top:88%" data-esp="parqueo" aria-pressed="false"><span></span><em>Parqueo</em></button>
+        </div>
+        <p class="nota-mapa">Foto real de Santa Mónica, tomada de sus redes sociales.</p>
+      </div>
+      <article class="ficha" aria-live="polite">
+        <img id="f-img" src="img/salon-luces.webp" alt="" width="707" height="947" loading="lazy">
+        <div class="txt">
+          <h3 id="f-tit">Salón para 170 personas</h3>
+          <p id="f-txt">Amplio, con pista de baile iluminada y espacio para mesas, música en vivo o DJ. Se adapta a bodas, XV años y fiestas de empresa.</p>
+          <div class="pasos" role="group" aria-label="Cambiar espacio">
+            <button data-esp="salon" aria-pressed="true">Salón</button>
+            <button data-esp="piscina" aria-pressed="false">Piscina</button>
+            <button data-esp="jardines" aria-pressed="false">Jardines</button>
+            <button data-esp="parqueo" aria-pressed="false">Parqueo</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TRES AMBIENTES -->
+<section class="claro ambientes" aria-labelledby="t-amb">
+  <div class="wrap">
+    <h2 class="titulo" id="t-amb">Tres ambientes a la vez, para que nadie se aburra.</h2>
+    <p class="intro">En Santa Mónica la fiesta no se detiene: mientras unos bailan, otros conversan y otros disfrutan afuera. Cada pareja escoge qué incluir.</p>
+    <div class="tres">
+      <article class="amb">
+        <img src="img/salon-pista.webp" alt="Pista de baile iluminada dentro del salón" width="707" height="947" loading="lazy">
+        <div class="txt"><div class="letra">A</div><h3>Pista y DJ</h3><p>Para los que lo dan todo bailando toda la noche.</p></div>
+      </article>
+      <article class="amb">
+        <img src="img/faroles.webp" alt="Jardín con faroles encendidos al atardecer" width="718" height="947" loading="lazy">
+        <div class="txt"><div class="letra">B</div><h3>Actividades en el jardín</h3><p>Fogata, photobooth, estaciones de café o cerveza, show o saxofón, según lo que quieran los novios.</p></div>
+      </article>
+      <article class="amb">
+        <img src="img/salon-abierto.webp" alt="Salón con mesas montadas y vista a los árboles" width="707" height="947" loading="lazy">
+        <div class="txt"><div class="letra">C</div><h3>Música para conversar</h3><p>Un grupo musical dentro del salón, con un ambiente más tranquilo.</p></div>
+      </article>
+    </div>
+    <p class="cita">Las actividades se escogen y se cotizan según cada evento.</p>
+  </div>
+</section>
+
+<!-- BODAS -->
+<section class="bodas" id="bodas" aria-labelledby="t-bodas">
+  <div class="wrap malla">
+    <div class="collage">
+      <img class="alto" src="img/ceremonia.webp" alt="Pasillo de ceremonia al aire libre con sillas blancas y gazebo" width="707" height="947" loading="lazy">
+      <img class="ch" src="img/luces.webp" alt="Novios bajo un árbol con luces colgantes de noche" width="531" height="947" loading="lazy">
+      <img class="ch" src="img/terraza.webp" alt="Mesas decoradas en la terraza con sillas doradas" width="531" height="947" loading="lazy">
+    </div>
+    <div>
+      <h2 class="titulo" id="t-bodas">Su boda, de la ceremonia al último baile.</h2>
+      <p class="intro">Ceremonia al aire libre, fotos en los jardines y la fiesta en el salón, sin moverse del lugar.</p>
+      <ul class="lista">
+        <li><svg class="ic"><use href="#i-ring"/></svg><div><b>Ceremonia en el jardín</b><span>Con gazebo y zonas verdes para el sí.</span></div></li>
+        <li><svg class="ic"><use href="#i-glass"/></svg><div><b>Cóctel mientras se toman las fotos</b><span>Los invitados disfrutan mientras los novios hacen su primera sesión.</span></div></li>
+        <li><svg class="ic"><use href="#i-camera"/></svg><div><b>Rincones para fotos</b><span>Árboles grandes, faroles y luces colgantes que lucen de día y de noche.</span></div></li>
+        <li><svg class="ic"><use href="#i-music"/></svg><div><b>Fiesta en el salón</b><span>Pista iluminada para 170 invitados.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EMPRESAS -->
+<section class="claro empresas" id="empresas" aria-labelledby="t-emp">
+  <div class="wrap malla">
+    <div>
+      <h2 class="titulo" id="t-emp">Eventos de empresa con espacio para todos.</h2>
+      <p class="intro">Un lugar fuera de la oficina, con salón, jardines y piscina, para integrar al equipo o celebrar el cierre del año.</p>
+      <ul class="chips">
+        <li>Fiestas de fin de año</li><li>Team building</li><li>Temática tipo feria</li><li>Festivales</li><li>Graduaciones</li>
+      </ul>
+      <a class="btn btn-oscuro" href="#cotizar" data-tipo="Evento empresarial">Cotizar evento de empresa<svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="foto"><img src="img/salon-luces.webp" alt="Salón con luces colgantes y mesas para un evento" width="707" height="947" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="galeria" aria-labelledby="t-gal">
+  <div class="wrap">
+    <h2 class="titulo" id="t-gal">Momentos que ya se vivieron aquí.</h2>
+    <div class="tira">
+      <figure class="g2"><img src="img/pilar.webp" alt="Novios junto a un pilar de piedra y buganvilias" width="945" height="947" loading="lazy"></figure>
+      <figure class="gv"><img src="img/arbol.webp" alt="Novios bajo un árbol grande al atardecer" width="707" height="947" loading="lazy"></figure>
+      <figure><img src="img/banca.webp" alt="Novia sentada en una banca del jardín" width="945" height="947" loading="lazy"></figure>
+      <figure><img src="img/cerca.webp" alt="Novios caminando junto a la cerca blanca" width="473" height="474" loading="lazy"></figure>
+      <figure><img src="img/postres.webp" alt="Mesa de postres frente a una pared de hojas" width="707" height="947" loading="lazy"></figure>
+      <figure><img src="img/piscina.webp" alt="Piscina rodeada de palmeras" width="718" height="947" loading="lazy"></figure>
+    </div>
+    <div class="redes">
+      <a class="btn btn-linea" href="https://www.instagram.com/santamonicacr/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ig"/></svg>Ver más en Instagram</a>
+      <a class="btn btn-linea" href="https://www.facebook.com/RanchoSantaMonicaCR" target="_blank" rel="noopener"><svg class="ic"><use href="#i-fb"/></svg>Facebook</a>
+    </div>
+  </div>
+</section>
+
+<!-- PAQUETES -->
+<section class="claro paquetes" id="paquetes" aria-labelledby="t-paq">
+  <div class="wrap">
+    <h2 class="titulo" id="t-paq">Dos formas de hacer su evento.</h2>
+    <p class="intro">Cada fecha se cotiza según la cantidad de invitados y lo que quiera incluir. Escríbanos y le enviamos la propuesta.</p>
+    <div class="dos">
+      <article class="paq destacado">
+        <h3>Paquete todo incluido</h3>
+        <p>Nos encargamos de todo para que usted solo llegue a disfrutar.</p>
+        <ul>
+          <li><svg class="ic"><use href="#i-check"/></svg>Salón, jardines y zonas verdes</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Pensado para su tipo de evento y su número de invitados</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Le enviamos el detalle de lo que incluye</li>
+        </ul>
+        <a class="btn btn-sol" href="#cotizar" data-modo="Paquete todo incluido">Cotizar todo incluido</a>
+      </article>
+      <article class="paq">
+        <h3>Solo alquiler del lugar</h3>
+        <p>Usted trae a sus proveedores y usa nuestros espacios.</p>
+        <ul>
+          <li><svg class="ic"><use href="#i-check"/></svg>Salón para hasta 170 personas</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Jardines, gazebo y piscina</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Parqueo para invitados</li>
+        </ul>
+        <a class="btn btn-oscuro" href="#cotizar" data-modo="Solo alquiler del lugar">Cotizar alquiler</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- COTIZADOR -->
+<section class="cotizar" id="cotizar" aria-labelledby="t-cot">
+  <div class="wrap malla">
+    <div>
+      <h2 class="titulo" id="t-cot">Cotice su fecha en un minuto.</h2>
+      <p class="intro">Escoja lo básico y le llega el mensaje listo a WhatsApp. Le respondemos con disponibilidad y precio.</p>
+      <ol class="pasos-c">
+        <li><i>1</i><span>Diga qué celebra y cuántos invitados espera.</span></li>
+        <li><i>2</i><span>Elija la fecha y si quiere todo incluido o solo el lugar.</span></li>
+        <li><i>3</i><span>Toque enviar y converse con nosotros por WhatsApp.</span></li>
+      </ol>
+    </div>
+    <form class="form" id="form" novalidate>
+      <fieldset class="grupo">
+        <legend>¿Qué va a celebrar?</legend>
+        <div class="op">
+          <label><input type="radio" name="tipo" value="Boda" checked><span>Boda</span></label>
+          <label><input type="radio" name="tipo" value="XV años"><span>XV años</span></label>
+          <label><input type="radio" name="tipo" value="Graduación"><span>Graduación</span></label>
+          <label><input type="radio" name="tipo" value="Baby shower"><span>Baby shower</span></label>
+          <label><input type="radio" name="tipo" value="Evento empresarial"><span>Empresa</span></label>
+          <label><input type="radio" name="tipo" value="Otro evento"><span>Otro</span></label>
+        </div>
+      </fieldset>
+      <div class="grupo">
+        <label class="lbl" for="inv">Invitados aproximados</label>
+        <div class="rango"><input type="range" id="inv" min="20" max="170" step="10" value="100"><output id="inv-o" for="inv">100</output></div>
+        <p class="ayuda">El salón recibe hasta 170 personas.</p>
+      </div>
+      <div class="grupo">
+        <label class="lbl" for="fecha">Fecha que le interesa</label>
+        <input type="date" id="fecha">
+        <p class="ayuda">Si aún no la tiene definida, déjela en blanco.</p>
+      </div>
+      <fieldset class="grupo">
+        <legend>¿Cómo lo quiere?</legend>
+        <div class="op">
+          <label><input type="radio" name="modo" value="Paquete todo incluido" checked><span>Todo incluido</span></label>
+          <label><input type="radio" name="modo" value="Solo alquiler del lugar"><span>Solo el lugar</span></label>
+          <label><input type="radio" name="modo" value="Aún no sé"><span>Aún no sé</span></label>
+        </div>
+      </fieldset>
+      <div class="grupo">
+        <label class="lbl" for="nombre">Su nombre</label>
+        <input type="text" id="nombre" placeholder="Ej.: María Rojas" autocomplete="name">
+      </div>
+      <div class="vista" aria-live="polite"><b>MENSAJE QUE SE ENVIARÁ</b><span id="vista"></span></div>
+      <button class="btn btn-sol" type="submit"><svg class="ic"><use href="#i-wa"/></svg>Enviar por WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<!-- UBICACIÓN -->
+<section class="claro ubica" id="ubicacion" aria-labelledby="t-ubi">
+  <div class="wrap malla">
+    <div>
+      <h2 class="titulo" id="t-ubi">Fácil de llegar, en Rosales de Alajuela.</h2>
+      <p class="dir"><svg class="ic"><use href="#i-pin"/></svg><span>75 m antes de llegar a la Fundación Manos Abiertas, Rosales, Alajuela.</span></p>
+      <div class="acciones">
+        <a class="btn btn-oscuro" href="https://www.google.com/maps/search/?api=1&query=Santa+M%C3%B3nica+sala+de+eventos+Rosales+Alajuela" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Google Maps</a>
+        <a class="btn btn-linea" href="https://waze.com/ul?q=Fundaci%C3%B3n%20Manos%20Abiertas%20Rosales%20Alajuela" target="_blank" rel="noopener"><svg class="ic"><use href="#i-nav"/></svg>Waze</a>
+      </div>
+    </div>
+    <iframe title="Mapa de Santa Mónica en Rosales de Alajuela" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Fundaci%C3%B3n+Manos+Abiertas,+Rosales,+Alajuela&output=embed"></iframe>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section class="cierre" aria-labelledby="t-cierre">
+  <img src="img/banca.webp" alt="" width="945" height="947" loading="lazy">
+  <div class="wrap">
+    <h2 id="t-cierre">La fecha que quiere puede estar libre todavía.</h2>
+    <p>Escríbanos hoy y le confirmamos disponibilidad.</p>
+    <a class="btn btn-sol" href="#cotizar"><svg class="ic"><use href="#i-wa"/></svg>Consultar mi fecha</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="malla">
+      <div>
+        <img src="img/logo.webp" alt="Santa Mónica" width="520" height="207" loading="lazy">
+        <p style="margin-top:1rem;max-width:36ch">Sala de eventos en Rosales de Alajuela. Bodas, XV años, graduaciones, baby showers y eventos de empresa.</p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="#" data-wa>WhatsApp 8837 7530</a></li>
+          <li><a href="tel:+50688377530">Llamar al 8837 7530</a></li>
+          <li>Rosales, Alajuela</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Redes</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/santamonicacr/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/RanchoSantaMonicaCR" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="credito">
+      <span>© 2026 Santa Mónica. Propuesta no oficial.</span>
+      <span>Diseñado por Kevin Campos Vega · Kodeva</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="#" data-wa aria-label="Escribir por WhatsApp"><svg class="ic"><use href="#i-wa"/></svg><b>WhatsApp</b></a>
+
+<script>
+// ===== Configuración: número de WhatsApp del negocio (sin espacios, con 506) =====
+const WHATSAPP = "50688377530";
+
+const wa = (txt) => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(txt);
+document.querySelectorAll("[data-wa]").forEach(a => {
+  a.href = wa("Hola, vi su página y quiero consultar por un evento en Santa Mónica.");
+  a.target = "_blank"; a.rel = "noopener";
+});
+
+// ===== Recorrido aéreo: textos de cada espacio =====
+const ESPACIOS = {
+  salon:    {t:"Salón para 170 personas", p:"Amplio, con pista de baile iluminada y espacio para mesas, música en vivo o DJ. Se adapta a bodas, XV años y fiestas de empresa.", img:"img/salon-luces.webp", alt:"Salón con luces y mesas montadas"},
+  piscina:  {t:"Piscina", p:"Rodeada de palmeras y zonas verdes. Le da otro ambiente al evento, de día o iluminada de noche.", img:"img/piscina.webp", alt:"Piscina rodeada de palmeras"},
+  jardines: {t:"Jardines y gazebo", p:"Zonas verdes para la ceremonia, el cóctel y las fotos, con faroles y luces colgantes.", img:"img/ceremonia.webp", alt:"Pasillo de ceremonia en el jardín"},
+  parqueo:  {t:"Parqueo", p:"Espacio para que sus invitados dejen el carro dentro del lugar.", img:"img/aerea.webp", alt:"Vista aérea del lugar con el parqueo"}
+};
+const fImg = document.getElementById("f-img"), fTit = document.getElementById("f-tit"), fTxt = document.getElementById("f-txt");
+function mostrar(clave){
+  const e = ESPACIOS[clave]; if(!e) return;
+  document.querySelectorAll("[data-esp]").forEach(b => b.setAttribute("aria-pressed", b.dataset.esp === clave));
+  fImg.style.opacity = 0;
+  setTimeout(() => { fImg.src = e.img; fImg.alt = e.alt; fTit.textContent = e.t; fTxt.textContent = e.p; fImg.style.opacity = 1; }, 180);
+}
+document.querySelectorAll("[data-esp]").forEach(b => b.addEventListener("click", () => mostrar(b.dataset.esp)));
+
+// ===== Cotizador: arma el mensaje de WhatsApp =====
+const form = document.getElementById("form"), inv = document.getElementById("inv"), invO = document.getElementById("inv-o");
+const fecha = document.getElementById("fecha"), nombre = document.getElementById("nombre"), vista = document.getElementById("vista");
+const hoy = new Date(); fecha.min = hoy.toISOString().slice(0,10);
+function fechaTexto(v){
+  if(!v) return "por definir";
+  const [a,m,d] = v.split("-").map(Number);
+  return new Date(a, m-1, d).toLocaleDateString("es-CR", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+}
+function mensaje(){
+  const tipo = form.tipo.value, modo = form.modo.value, n = nombre.value.trim();
+  return "Hola, " + (n ? "soy " + n + ". " : "") + "Quiero cotizar un evento en Santa Mónica.\n" +
+    "Tipo: " + tipo + "\nInvitados: unos " + inv.value + "\nFecha: " + fechaTexto(fecha.value) + "\nModalidad: " + modo;
+}
+function actualizar(){ invO.textContent = inv.value; vista.textContent = mensaje(); }
+form.addEventListener("input", actualizar);
+form.addEventListener("submit", ev => { ev.preventDefault(); window.open(wa(mensaje()), "_blank", "noopener"); });
+// Botones de otras secciones que llegan al cotizador con una opción ya marcada
+document.querySelectorAll("[data-tipo],[data-modo]").forEach(a => a.addEventListener("click", () => {
+  if(a.dataset.tipo) form.querySelector('input[name=tipo][value="' + a.dataset.tipo + '"]').checked = true;
+  if(a.dataset.modo) form.querySelector('input[name=modo][value="' + a.dataset.modo + '"]').checked = true;
+  actualizar();
+}));
+actualizar();
+</script>
+</body>
+</html>

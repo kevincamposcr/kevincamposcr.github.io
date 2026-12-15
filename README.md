@@ -36,6 +36,7 @@ Sitio en línea: **https://kevincamposcr.github.io**
 | `demos/metalmecanica-zagra-grecia/` | Propuesta a medida para Metalmecánica Zagra (Grecia): soldadura, rolado, corte y doblez de metales, galería de trabajos, aviso de horario y cotización por WhatsApp (no aparece en el portafolio) |
 | `demos/constructora-kgm-heredia/` | Propuesta a medida para Constructora KGM (Heredia): diseño y construcción de viviendas, etapas del proceso, proyectos y cotización por WhatsApp (no aparece en el portafolio) |
 | `demos/casas-modulares-el-coco/` | Propuesta a medida para Casas Modulares El Coco (La Guácima): casa modular de 50 m², interiores, instalación, visita al inventario y consulta por WhatsApp (no aparece en el portafolio) |
+| `demos/rancho-santa-monica/` | Propuesta a medida para Santa Mónica, sala de eventos (Rosales de Alajuela): recorrido aéreo con los espacios, tres ambientes, bodas, empresas, paquetes y cotizador que arma el mensaje de WhatsApp (no aparece en el portafolio) |
 
 > Los negocios de las demos son ficticios y se usan solo para mostrar el trabajo.
 > Las fotos son de [Pexels](https://www.pexels.com) (licencia libre) y están guardadas dentro de cada demo, en su carpeta `img/`.

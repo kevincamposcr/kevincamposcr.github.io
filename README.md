@@ -37,6 +37,7 @@ Sitio en línea: **https://kevincamposcr.github.io**
 | `demos/constructora-kgm-heredia/` | Propuesta a medida para Constructora KGM (Heredia): diseño y construcción de viviendas, etapas del proceso, proyectos y cotización por WhatsApp (no aparece en el portafolio) |
 | `demos/casas-modulares-el-coco/` | Propuesta a medida para Casas Modulares El Coco (La Guácima): casa modular de 50 m², interiores, instalación, visita al inventario y consulta por WhatsApp (no aparece en el portafolio) |
 | `demos/rancho-santa-monica/` | Propuesta a medida para Santa Mónica, sala de eventos (Rosales de Alajuela): recorrido aéreo con los espacios, tres ambientes, bodas, empresas, paquetes y cotizador que arma el mensaje de WhatsApp (no aparece en el portafolio) |
+| `demos/quinta-el-molino/` | Propuesta a medida para Quinta El Molino (Lagos del Coyol, La Garita de Alajuela): de día, eventos, espacios techados, hospedaje, de noche, opiniones de Google y cotizador en la portada que arma el mensaje de WhatsApp (no aparece en el portafolio) |
 
 > Los negocios de las demos son ficticios y se usan solo para mostrar el trabajo.
 > Las fotos son de [Pexels](https://www.pexels.com) (licencia libre) y están guardadas dentro de cada demo, en su carpeta `img/`.

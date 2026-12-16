@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quinta El Molino | Eventos, piscinas y hospedaje en La Garita de Alajuela</title>
+<meta name="description" content="Quinta El Molino en Lagos del Coyol, La Garita de Alajuela: eventos de 30 a más de 400 personas, piscinas, jacuzzi, cancha, salón, restaurante y hospedaje. Cotice su fecha por WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#4a1f1b">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preload" href="fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Fuentes guardadas dentro de la demo (Google Fonts, licencia OFL) */
+@font-face{font-family:"Marcellus";src:url(fonts/marcellus.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Barlow SC";src:url(fonts/barlow-sc-600.woff2) format("woff2");font-weight:600;font-display:swap}
+
+:root{
+  /* Colores del logo de El Molino (vino y oro), de los pisos (terracota) y de sus noches */
+  --vino:#4a1f1b; --vino-2:#5e2923; --vino-3:#73352c;
+  --oro:#caa262; --oro-2:#e4c991; --oro-3:#a9833f;
+  --cal:#f6f0e6; --cal-2:#ece2d2; --terra:#b25632;
+  --tinta:#2b1915; --tinta-2:#6a5048;
+  --claro:#f7efe3; --claro-2:#d9c6b4;
+  --noche:#0f1830; --noche-2:#172341;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:var(--vino-3) var(--cal-2)}
+body{font-family:"Barlow",system-ui,sans-serif;background:var(--cal);color:var(--tinta);line-height:1.6;font-size:1.0625rem;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+::selection{background:var(--oro);color:var(--vino)}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:"Marcellus",Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.005em;text-wrap:balance}
+p{text-wrap:pretty}
+.wrap{width:min(1200px,calc(100% - 2.5rem));margin-inline:auto}
+.ic{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sc{font-family:"Barlow SC","Barlow",sans-serif;font-weight:600;letter-spacing:.04em}
+
+/* Aviso de propuesta (quitar en la versión final) */
+.aviso{background:#2a110e;color:var(--claro-2);font-size:.78rem;line-height:1.4;text-align:center;padding:.55rem 1rem}
+.aviso b{color:var(--oro-2);font-weight:600}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:50px;padding:.8rem 1.45rem;border-radius:4px;font-family:"Barlow SC","Barlow",sans-serif;font-weight:600;letter-spacing:.03em;font-size:1rem;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .35s var(--ease),background-color .3s,box-shadow .35s,border-color .3s,color .3s}
+.btn-oro{background:var(--oro);color:var(--vino)}
+.btn-oro:hover{background:var(--oro-2);transform:translateY(-2px);box-shadow:0 14px 28px -14px rgba(202,162,98,.75)}
+.btn-linea{border-color:rgba(247,239,227,.5);color:var(--claro)}
+.btn-linea:hover{background:rgba(247,239,227,.1);border-color:var(--claro)}
+.btn-vino{background:var(--vino);color:var(--claro)}
+.btn-vino:hover{background:var(--vino-2);transform:translateY(-2px);box-shadow:0 14px 28px -14px rgba(74,31,27,.7)}
+.btn-borde{border-color:rgba(74,31,27,.35);color:var(--vino)}
+.btn-borde:hover{border-color:var(--vino);background:rgba(74,31,27,.05)}
+
+/* Navegación */
+.nav{position:sticky;top:0;z-index:40;background:rgba(74,31,27,.93);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid rgba(202,162,98,.22);color:var(--claro)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:68px}
+.marca{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.marca img{height:46px;width:auto}
+.marca span{display:flex;flex-direction:column;line-height:1.05}
+.marca small{font-family:"Barlow SC",sans-serif;font-weight:600;font-size:.66rem;letter-spacing:.14em;color:var(--oro-2)}
+.marca strong{font-family:"Marcellus",serif;font-weight:400;font-size:1.3rem;letter-spacing:.06em;color:var(--oro-2)}
+.nav ul{display:none;list-style:none;gap:1.8rem;font-size:.95rem}
+.nav ul a{text-decoration:none;color:var(--claro-2);transition:color .25s}
+.nav ul a:hover{color:var(--oro-2)}
+.nav .btn{min-height:42px;padding:.5rem 1rem;font-size:.92rem}
+@media(min-width:980px){.nav ul{display:flex}.nav .wrap{height:76px}.marca img{height:54px}}
+@media(max-width:380px){.marca strong{font-size:1.12rem}.nav .btn{padding:.5rem .8rem}}
+
+/* Portada */
+.portada{position:relative;background:var(--vino);color:var(--claro);isolation:isolate}
+.portada .foto{position:relative;height:min(78svh,720px);min-height:460px;overflow:hidden}
+.portada .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.portada .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,25,21,.15) 0%,rgba(43,25,21,.05) 35%,rgba(74,31,27,.75) 78%,var(--vino) 100%)}
+.portada .texto{position:relative;margin-top:-13rem;padding-bottom:2.5rem;z-index:2}
+.portada h1{font-size:clamp(2.35rem,8.2vw,5rem);max-width:13ch;color:#fff;text-shadow:0 2px 24px rgba(43,25,21,.35)}
+.portada .baja{max-width:52ch;margin-top:1.1rem;color:var(--claro);font-size:1.08rem}
+.portada .acciones{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.7rem}
+.datos{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.4rem;margin-top:2.4rem;padding-top:1.6rem;border-top:1px solid rgba(202,162,98,.3)}
+.datos li{display:flex;gap:.7rem;align-items:flex-start;font-size:.95rem;color:var(--claro-2);line-height:1.35}
+.datos .ic{color:var(--oro);margin-top:.1rem;width:1.4em;height:1.4em}
+.datos b{display:block;color:var(--claro);font-weight:600;font-size:1.02rem}
+@media(min-width:980px){
+  .portada .foto{height:min(86svh,820px)}
+  .portada .foto img{object-position:50% 50%}
+  .portada .texto{display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:end;margin-top:-22rem}
+  .datos{grid-template-columns:repeat(4,1fr)}
+  .portada .lado{grid-column:1/-1}
+}
+
+/* Cotizador */
+.cot{background:var(--cal);color:var(--tinta);border-radius:8px;padding:1.5rem 1.25rem 1.4rem;box-shadow:0 30px 60px -30px rgba(20,8,6,.6);border:1px solid rgba(202,162,98,.45);min-width:0}
+.cot h2{font-size:1.65rem;color:var(--vino)}
+.cot .sub{color:var(--tinta-2);font-size:.95rem;margin-top:.35rem}
+.campo{margin-top:1.15rem;min-width:0}
+.lbl,legend{display:block;font-family:"Barlow SC",sans-serif;font-weight:600;letter-spacing:.03em;font-size:.92rem;color:var(--vino);margin-bottom:.5rem}
+fieldset{border:0;min-width:0}
+.op{display:flex;flex-wrap:wrap;gap:.45rem}
+.op label{position:relative}
+.op input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.op span{display:inline-flex;align-items:center;min-height:42px;padding:.45rem .9rem;border-radius:4px;border:1px solid rgba(74,31,27,.22);background:#fff;color:var(--tinta);font-size:.93rem;transition:background-color .25s,color .25s,border-color .25s}
+.op label:hover span{border-color:var(--vino-3)}
+.op input:checked+span{background:var(--vino);border-color:var(--vino);color:var(--claro)}
+.op input:focus-visible+span{outline:2px solid var(--oro-3);outline-offset:2px}
+.fila{display:grid;gap:1rem}
+@media(min-width:520px){.fila{grid-template-columns:1fr 1fr}}
+.rango{display:flex;align-items:center;gap:.9rem}
+.rango output{font-family:"Marcellus",serif;font-size:1.7rem;min-width:4.2ch;color:var(--vino);font-variant-numeric:tabular-nums;text-align:right}
+input[type=range]{flex:1;min-width:0;accent-color:var(--vino);height:44px}
+input[type=date],input[type=text]{display:block;width:100%;max-width:100%;min-width:0;-webkit-appearance:none;appearance:none;font-size:1rem;min-height:48px;border-radius:4px;border:1px solid rgba(74,31,27,.25);background:#fff;padding:.6rem .85rem;color:var(--tinta);color-scheme:light}
+input[type=date]:focus,input[type=text]:focus{border-color:var(--vino);outline:none;box-shadow:0 0 0 3px rgba(202,162,98,.35)}
+input::placeholder{color:#94786e}
+/* iPhone: el campo de fecha nativo trae un ancho propio; se fuerza al ancho del formulario */
+input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.5em}
+input[type=date]::-webkit-calendar-picker-indicator{opacity:.6}
+.chk{display:flex;gap:.6rem;align-items:flex-start;font-size:.95rem;cursor:pointer;line-height:1.35}
+.chk input{width:20px;height:20px;accent-color:var(--vino);flex:none;margin-top:.05rem}
+.chk+.chk{margin-top:.6rem}
+.vista{margin-top:1.2rem;border-radius:4px;background:var(--cal-2);padding:.85rem 1rem;font-size:.88rem;color:var(--tinta-2);white-space:pre-line;border:1px dashed rgba(74,31,27,.25)}
+.vista b{display:block;font-family:"Barlow SC",sans-serif;color:var(--vino);font-weight:600;margin-bottom:.25rem;font-size:.78rem;letter-spacing:.06em}
+.cot .btn{width:100%;margin-top:1rem}
+@media(min-width:980px){.cot{padding:2rem 2rem 1.8rem;margin-bottom:-6rem;position:relative;z-index:3}}
+
+/* Secciones */
+section{padding:5rem 0}
+.titulo{font-size:clamp(2rem,5.4vw,3.4rem);max-width:18ch}
+.intro{max-width:60ch;margin-top:1rem;font-size:1.08rem;color:var(--tinta-2)}
+
+/* De día */
+.dia{padding-top:6rem}
+@media(min-width:980px){.dia{padding-top:10rem}}
+.dia .cab{display:grid;gap:1rem}
+@media(min-width:980px){.dia .cab{grid-template-columns:1fr 1fr;align-items:end;gap:3rem}}
+.mosaico{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:2.6rem}
+.mosaico figure{position:relative;overflow:hidden;border-radius:6px;background:var(--cal-2)}
+.mosaico img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.mosaico figure:hover img{transform:scale(1.04)}
+.mosaico figcaption{position:absolute;left:.7rem;bottom:.7rem;background:rgba(246,240,230,.94);color:var(--vino);font-family:"Barlow SC",sans-serif;font-weight:600;font-size:.82rem;letter-spacing:.03em;padding:.3rem .6rem;border-radius:3px}
+.m1{grid-column:1/-1;aspect-ratio:4/3}
+.m2,.m3{aspect-ratio:3/4}
+.m4{grid-column:1/-1;aspect-ratio:16/10}
+@media(min-width:980px){
+  .mosaico{grid-template-columns:1.25fr .75fr .9fr;grid-template-rows:280px 280px;gap:.8rem}
+  .m1{grid-column:1;grid-row:1/3;aspect-ratio:auto}
+  .m2{grid-column:2;grid-row:1/3;aspect-ratio:auto}
+  .m3{grid-column:3;grid-row:1;aspect-ratio:auto}
+  .m4{grid-column:3;grid-row:2;aspect-ratio:auto}
+}
+.lista{list-style:none;display:grid;gap:.85rem;margin-top:1.6rem}
+.lista li{display:flex;gap:.7rem;align-items:flex-start}
+.lista .ic{color:var(--terra);margin-top:.2rem}
+@media(min-width:640px){.lista.dos{grid-template-columns:1fr 1fr;gap:.85rem 2rem}}
+
+/* Eventos */
+.eventos{background:var(--vino);color:var(--claro);position:relative;overflow:hidden}
+.eventos .intro{color:var(--claro-2)}
+.eventos .malla{display:grid;gap:2.5rem}
+@media(min-width:980px){.eventos .malla{grid-template-columns:1fr 1.05fr;gap:4rem;align-items:center}}
+.tipos{display:grid;gap:0;margin-top:2rem;border-top:1px solid rgba(202,162,98,.28)}
+.tipos div{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;padding:1.1rem 0;border-bottom:1px solid rgba(202,162,98,.28)}
+.tipos .ic{grid-row:1/3;color:var(--oro);width:1.6em;height:1.6em;margin-top:.15rem}
+.tipos h3{font-size:1.35rem;color:var(--oro-2)}
+.tipos p{color:var(--claro-2);font-size:.98rem}
+.eventos .acciones{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.collage{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.collage img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.collage .a{grid-column:1/-1;aspect-ratio:4/3}
+.collage .b,.collage .c{aspect-ratio:3/4}
+@media(min-width:980px){.collage{grid-template-columns:1fr 1fr;grid-template-rows:260px 260px 200px}.collage .a{grid-column:1;grid-row:1/3;aspect-ratio:auto}.collage .b{grid-column:2;grid-row:1;aspect-ratio:auto}.collage .c{grid-column:2;grid-row:2/4;aspect-ratio:auto}.collage .d{grid-column:1;grid-row:3}}
+.collage .d{display:none}
+@media(min-width:980px){.collage .d{display:block}}
+
+/* Espacios */
+.espacios .malla{display:grid;gap:1.4rem;margin-top:2.6rem}
+@media(min-width:760px){.espacios .malla{grid-template-columns:repeat(3,1fr)}}
+.espacio{display:grid;grid-template-rows:auto 1fr;background:#fff;border:1px solid var(--cal-2);border-radius:6px;overflow:hidden}
+.espacio img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.espacio div{padding:1.15rem 1.2rem 1.35rem}
+.espacio h3{font-size:1.4rem;color:var(--vino)}
+.espacio p{color:var(--tinta-2);font-size:.98rem;margin-top:.35rem}
+.equipo{display:grid;gap:1.5rem;margin-top:3.5rem;align-items:center}
+.equipo img{width:100%;border-radius:6px;aspect-ratio:4/3;object-fit:cover}
+.equipo .lema{font-family:"Marcellus",serif;font-size:clamp(1.45rem,3.4vw,2.1rem);line-height:1.25;color:var(--vino);max-width:24ch}
+.equipo p{color:var(--tinta-2);margin-top:1rem;max-width:46ch}
+@media(min-width:980px){.equipo{grid-template-columns:1.1fr .9fr;gap:4rem}}
+
+/* Hospedaje */
+.hospedaje{background:var(--cal-2)}
+.hospedaje .malla{display:grid;gap:2.5rem}
+@media(min-width:980px){.hospedaje .malla{grid-template-columns:.85fr 1.15fr;gap:4rem;align-items:center}}
+.cuartos{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.cuartos img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.cuartos .x{grid-column:1/-1;aspect-ratio:16/10}
+.cuartos .y,.cuartos .z{aspect-ratio:1}
+.hospedaje .acciones{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+
+/* De noche: el fondo pasa del vino del atardecer al azul de la noche */
+.noche{background:var(--vino-2);color:var(--claro);transition:background-color 1.6s var(--ease);padding-bottom:0}
+.noche.oscura{background:var(--noche)}
+.noche .intro{color:var(--claro-2)}
+.tira{display:flex;gap:.7rem;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:2.6rem;padding:0 1.25rem 2.5rem;scrollbar-width:thin;scrollbar-color:var(--oro-3) transparent}
+.tira figure{flex:0 0 72%;scroll-snap-align:center;aspect-ratio:9/16;max-height:640px;border-radius:6px;overflow:hidden;position:relative}
+.tira img{width:100%;height:100%;object-fit:cover}
+.tira figcaption{position:absolute;left:.8rem;bottom:.8rem;right:.8rem;font-family:"Barlow SC",sans-serif;font-weight:600;font-size:.85rem;letter-spacing:.04em;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+@media(min-width:760px){.tira{justify-content:center;padding-inline:max(1.25rem,calc((100% - 1200px)/2))}.tira figure{flex-basis:calc((100% - 2.1rem)/4)}}
+
+/* Opiniones */
+.opiniones{background:var(--noche);color:var(--claro)}
+.opiniones .cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem}
+.nota{display:flex;align-items:center;gap:1rem}
+.nota strong{font-family:"Marcellus",serif;font-weight:400;font-size:3.6rem;line-height:1;color:var(--oro-2)}
+.nota span{color:var(--claro-2);font-size:.95rem;line-height:1.4}
+.estrellas{display:flex;gap:.15rem;color:var(--oro)}
+.estrellas .ic{width:1.05em;height:1.05em}
+.citas{display:grid;gap:1.2rem;margin-top:2.4rem}
+@media(min-width:880px){.citas{grid-template-columns:repeat(3,1fr)}}
+.citas figure{padding:1.5rem 1.4rem;border-radius:6px;background:var(--noche-2);border:1px solid rgba(202,162,98,.18)}
+.citas blockquote{font-size:1.06rem;line-height:1.55}
+.citas figcaption{margin-top:1rem;font-size:.88rem;color:var(--claro-2)}
+
+/* Ubicación */
+.ubica .malla{display:grid;gap:2rem}
+@media(min-width:980px){.ubica .malla{grid-template-columns:.9fr 1.1fr;gap:3.5rem;align-items:center}}
+.dir{display:flex;gap:.7rem;font-size:1.1rem;margin-top:1.3rem}
+.dir .ic{color:var(--terra);margin-top:.25rem}
+.ubica .acciones{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.8rem}
+.ubica iframe{width:100%;aspect-ratio:4/3;border:0;border-radius:6px;background:var(--cal-2)}
+
+/* Cierre */
+.cierre{position:relative;color:#fff;padding:0;overflow:hidden;background:var(--noche)}
+.cierre img{width:100%;height:min(80svh,640px);object-fit:cover;object-position:50% 40%}
+.cierre::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,24,48,.2),rgba(15,24,48,.82))}
+.cierre .wrap{position:absolute;inset:auto 0 3rem;z-index:2}
+.cierre h2{font-size:clamp(2rem,6vw,3.6rem);max-width:15ch}
+.cierre p{margin:.8rem 0 1.5rem;color:var(--claro);max-width:44ch}
+
+/* Pie */
+footer{background:var(--vino);color:var(--claro-2);padding:3.5rem 0 6.5rem;font-size:.95rem}
+footer .malla{display:grid;gap:2rem}
+@media(min-width:880px){footer .malla{grid-template-columns:1.4fr 1fr 1fr}}
+footer .logo{width:170px;height:auto}
+footer h4{font-family:"Barlow SC",sans-serif;font-weight:600;letter-spacing:.06em;color:var(--oro-2);font-size:.85rem;margin-bottom:.7rem}
+footer ul{list-style:none;display:grid;gap:.45rem}
+footer a{text-decoration:none}
+footer a:hover{color:var(--oro-2);text-decoration:underline;text-underline-offset:3px}
+.credito{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem;margin-top:2.6rem;padding-top:1.4rem;border-top:1px solid rgba(202,162,98,.2);font-size:.84rem}
+
+/* WhatsApp flotante */
+.wa{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:.55rem;background:#1f7a4d;color:#fff;text-decoration:none;border-radius:999px;padding:.85rem 1.15rem;font-weight:600;box-shadow:0 12px 26px -10px rgba(10,40,25,.6);transition:transform .35s var(--ease),background-color .3s}
+.wa:hover{transform:translateY(-3px);background:#1a6a43}
+.wa .ic{width:1.45em;height:1.45em}
+@media(max-width:520px){.wa b{display:none}.wa{padding:.95rem}}
+
+/* Aparición al bajar (solo si el visitante no pidió menos movimiento) */
+@media(prefers-reduced-motion:no-preference){
+  .sube{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .sube.ve{opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.noche{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- Íconos de línea (estilo Lucide), se usan con <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.2A8.3 8.3 0 1 1 8 19.4z"/><path d="M9 8.6c0 3.4 2.9 6.4 6.3 6.4l1.2-1.4-1.9-1-1 .9a4.6 4.6 0 0 1-2.6-2.6l.9-1-1-1.9z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+  <symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 7c1.5 0 2.5-1 4-1s2.5 1 4 1 2.5-1 4-1 2.5 1 4 1 2.5-1 4-1"/><path d="M2 12c1.5 0 2.5-1 4-1s2.5 1 4 1 2.5-1 4-1 2.5 1 4 1 2.5-1 4-1"/><path d="M2 17c1.5 0 2.5-1 4-1s2.5 1 4 1 2.5-1 4-1 2.5 1 4 1 2.5-1 4-1"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20"/><path d="M6 8v9"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+  <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7l4 3-1.5 5h-5L8 10z"/><path d="M12 2v5M16 10l5-2M14.5 15l3 4.5M9.5 15l-3 4.5M8 10L3 8"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 22v-7M8 15h8a4 4 0 0 0 1.2-7.8A5 5 0 0 0 7 7.2 4 4 0 0 0 8 15z"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17h14M5 17a2 2 0 1 0 4 0m6 0a2 2 0 1 0 4 0M3 17v-4l2-5h14l2 5v4"/><path d="M3 13h18"/></symbol>
+  <symbol id="i-cake" viewBox="0 0 24 24"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1M2 21h20M7 8v3M12 8v3M17 8v3M7 4h.01M12 4h.01M17 4h.01"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+  <symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="14" r="7"/><path d="M9 3h6l-1.5 4h-3z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<p class="aviso"><b>Propuesta de página web preparada por Kodeva</b> para Quinta El Molino. Es una versión de muestra, no la página oficial del negocio.</p>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Quinta El Molino, inicio">
+      <img src="img/molino.webp" alt="" width="192" height="240">
+      <span><small>QUINTA &amp; RESTAURANTE</small><strong>EL MOLINO</strong></span>
+    </a>
+    <nav aria-label="Secciones">
+      <ul>
+        <li><a href="#dia">La quinta</a></li>
+        <li><a href="#eventos">Eventos</a></li>
+        <li><a href="#hospedaje">Hospedaje</a></li>
+        <li><a href="#noche">De noche</a></li>
+        <li><a href="#ubicacion">Ubicación</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-oro" href="#cotizar">Cotizar fecha</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+<!-- PORTADA con el cotizador -->
+<section class="portada" aria-labelledby="t-portada" style="padding:0">
+  <div class="foto">
+    <picture>
+      <source media="(min-width:760px)" srcset="img/piscina-salon.webp" width="1564" height="773">
+      <img src="img/piscinas-cerro.webp" alt="Piscinas de Quinta El Molino rodeadas de palmeras y zonas verdes" width="709" height="947" fetchpriority="high">
+    </picture>
+  </div>
+  <div class="wrap texto">
+    <div class="lado-texto">
+      <h1 id="t-portada">Su evento, entre piscinas y zonas verdes.</h1>
+      <p class="baja">Quinta El Molino, en Lagos del Coyol de La Garita, recibe celebraciones de 30 a más de 400 personas. Piscinas, jacuzzi, cancha, salón, restaurante y hospedaje en el mismo lugar.</p>
+      <div class="acciones">
+        <a class="btn btn-oro" href="#cotizar"><svg class="ic"><use href="#i-wa"/></svg>Cotizar mi fecha</a>
+        <a class="btn btn-linea" href="#dia">Conocer la quinta<svg class="ic"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+
+    <form class="cot" id="cotizar" novalidate aria-labelledby="t-cot">
+      <h2 id="t-cot">Consulte su fecha</h2>
+      <p class="sub">Escoja lo básico y le llega el mensaje listo a WhatsApp.</p>
+      <fieldset class="campo">
+        <legend>¿Qué va a celebrar?</legend>
+        <div class="op">
+          <label><input type="radio" name="tipo" value="Cumpleaños" checked><span>Cumpleaños</span></label>
+          <label><input type="radio" name="tipo" value="Boda"><span>Boda</span></label>
+          <label><input type="radio" name="tipo" value="Graduación"><span>Graduación</span></label>
+          <label><input type="radio" name="tipo" value="Evento de empresa"><span>Empresa</span></label>
+          <label><input type="radio" name="tipo" value="Reunión familiar"><span>Familiar</span></label>
+          <label><input type="radio" name="tipo" value="Otro evento"><span>Otro</span></label>
+        </div>
+      </fieldset>
+      <div class="fila">
+        <div class="campo">
+          <label class="lbl" for="inv">Personas</label>
+          <div class="rango"><input type="range" id="inv" min="30" max="400" step="10" value="80"><output id="inv-o" for="inv">80</output></div>
+        </div>
+        <div class="campo">
+          <label class="lbl" for="fecha">Fecha</label>
+          <input type="date" id="fecha">
+        </div>
+      </div>
+      <div class="campo">
+        <label class="chk"><input type="checkbox" id="hosp"><span>Me interesa hospedaje para invitados</span></label>
+        <label class="chk"><input type="checkbox" id="paq"><span>Quiero que ustedes se encarguen de todo</span></label>
+      </div>
+      <div class="campo">
+        <label class="lbl" for="nombre">Su nombre</label>
+        <input type="text" id="nombre" placeholder="Ej.: Andrea Solís" autocomplete="name">
+      </div>
+      <div class="vista" aria-live="polite"><b>MENSAJE QUE SE ENVIARÁ</b><span id="vista"></span></div>
+      <button class="btn btn-vino" type="submit"><svg class="ic"><use href="#i-wa"/></svg>Enviar por WhatsApp</button>
+    </form>
+
+    <ul class="datos lado" aria-label="Lo que tiene Quinta El Molino">
+      <li><svg class="ic"><use href="#i-users"/></svg><span><b>30 a 400+</b>personas por evento</span></li>
+      <li><svg class="ic"><use href="#i-waves"/></svg><span><b>Piscinas</b>y jacuzzi</span></li>
+      <li><svg class="ic"><use href="#i-bed"/></svg><span><b>Hospedaje</b>en la quinta</span></li>
+      <li><svg class="ic"><use href="#i-plane"/></svg><span><b>Menos de 15 min</b>del aeropuerto</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- DE DÍA -->
+<section class="dia" id="dia" aria-labelledby="t-dia">
+  <div class="wrap">
+    <div class="cab sube">
+      <h2 class="titulo" id="t-dia">De día, la quinta es para disfrutar al aire libre.</h2>
+      <div>
+        <p class="intro">Amplios espacios en contacto con la naturaleza, con la flora y la fauna de la zona. Ideal para compartir en familia, con amigos o para una actividad grande.</p>
+        <ul class="lista dos">
+          <li><svg class="ic"><use href="#i-waves"/></svg>Piscinas y jacuzzi</li>
+          <li><svg class="ic"><use href="#i-ball"/></svg>Cancha de fútbol</li>
+          <li><svg class="ic"><use href="#i-tree"/></svg>Zonas verdes amplias</li>
+          <li><svg class="ic"><use href="#i-car"/></svg>Parqueo amplio</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mosaico sube">
+      <figure class="m1"><img src="img/piscina-grupo.webp" alt="Grupo disfrutando junto a la piscina de la quinta" width="709" height="947" loading="lazy" style="object-position:50% 70%"><figcaption>Piscinas</figcaption></figure>
+      <figure class="m2"><img src="img/jacuzzi.webp" alt="Piscina y jacuzzi con vista a los árboles" width="440" height="947" loading="lazy"><figcaption>Jacuzzi</figcaption></figure>
+      <figure class="m3"><img src="img/zona-verde.webp" alt="Zona verde con palmeras y juegos para niños" width="709" height="947" loading="lazy" style="object-position:50% 40%"><figcaption>Zonas verdes</figcaption></figure>
+      <figure class="m4"><img src="img/hospedaje.webp" alt="Camino entre jardines hacia el edificio de hospedaje" width="440" height="947" loading="lazy" style="object-position:50% 55%"><figcaption>Jardines</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTOS -->
+<section class="eventos" id="eventos" aria-labelledby="t-eventos">
+  <div class="wrap malla">
+    <div class="sube">
+      <h2 class="titulo" id="t-eventos">Cada celebración, a su manera.</h2>
+      <p class="intro">Fiestas personalizadas, con la decoración, la comida, la música y el ambiente que usted quiera. Tenemos paquetes empresariales y familiares; si prefiere, nosotros nos encargamos de todo y usted solo llega a disfrutar.</p>
+      <div class="tipos">
+        <div><svg class="ic"><use href="#i-cake"/></svg><h3>Familia y amigos</h3><p>Cumpleaños, cumpleaños infantiles, aniversarios, baby showers, revelaciones de sexo, despedidas de soltero o una parrillada con amigos.</p></div>
+        <div><svg class="ic"><use href="#i-ring"/></svg><h3>Bodas y graduaciones</h3><p>Matrimonios y graduaciones con espacio para todos sus invitados.</p></div>
+        <div><svg class="ic"><use href="#i-brief"/></svg><h3>Empresas</h3><p>Cierres de año, reuniones, capacitaciones y presentaciones de producto.</p></div>
+      </div>
+      <div class="acciones">
+        <a class="btn btn-oro" href="#cotizar" data-tipo="Evento de empresa"><svg class="ic"><use href="#i-brief"/></svg>Cotizar evento de empresa</a>
+        <a class="btn btn-linea" href="#cotizar" data-tipo="Cumpleaños">Cotizar fiesta familiar</a>
+      </div>
+    </div>
+    <div class="collage sube" aria-label="Eventos en Quinta El Molino">
+      <img class="a" src="img/salon-montado.webp" alt="Salón montado con mesas, manteles y sillas vestidas de azul y blanco" width="709" height="947" loading="lazy">
+      <img class="b" src="img/mesas-navidad.webp" alt="Mesas decoradas en verde, rojo y blanco para un evento de fin de año" width="709" height="947" loading="lazy" style="object-position:50% 60%">
+      <img class="c" src="img/buffet.webp" alt="Equipo de la quinta atendiendo un buffet" width="709" height="947" loading="lazy">
+      <img class="d" src="img/centro-mesa.webp" alt="Centro de mesa con flores" width="709" height="947" loading="lazy" style="object-position:50% 30%">
+    </div>
+  </div>
+</section>
+
+<!-- ESPACIOS -->
+<section class="espacios" id="espacios" aria-labelledby="t-esp">
+  <div class="wrap">
+    <h2 class="titulo sube" id="t-esp">Espacios techados para comer, bailar y compartir.</h2>
+    <p class="intro sube">Si llueve o hace mucho sol, el evento sigue bajo techo, con vista a las piscinas y las zonas verdes.</p>
+    <div class="malla">
+      <article class="espacio sube"><img src="img/salon.webp" alt="Salón techado amplio con piso de terracota y vista a la piscina" width="530" height="947" loading="lazy" style="object-position:50% 60%"><div><h3>Salón</h3><p>Amplio y abierto hacia las piscinas, para montar las mesas a su gusto.</p></div></article>
+      <article class="espacio sube"><img src="img/cocina-salon.webp" alt="Barra y cocina equipada junto al salón" width="531" height="947" loading="lazy" style="object-position:30% 55%"><div><h3>Cocina equipada</h3><p>Junto al salón, para que la comida salga caliente a las mesas.</p></div></article>
+      <article class="espacio sube"><img src="img/restaurante.webp" alt="Restaurante con mesas de madera y vista a la piscina" width="701" height="947" loading="lazy"><div><h3>Restaurante</h3><p>Mesas de madera con vista a la piscina.</p></div></article>
+    </div>
+    <div class="equipo sube">
+      <img src="img/equipo.webp" alt="Parte del equipo de Quinta El Molino junto a un buffet de frutas" width="1264" height="947" loading="lazy">
+      <div>
+        <h3 class="lema">Nosotros nos encargamos de todo.</h3>
+        <p>Un equipo que atiende su evento de principio a fin, para que usted y sus invitados solo se dediquen a celebrar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOSPEDAJE -->
+<section class="hospedaje" id="hospedaje" aria-labelledby="t-hosp">
+  <div class="wrap malla">
+    <div class="sube">
+      <h2 class="titulo" id="t-hosp">Quédese a dormir en la quinta.</h2>
+      <p class="intro">Apartamentos y habitaciones completamente equipados, en un lugar seguro y de confianza. Para descansar en pareja o en familia, o para que los invitados de fuera no tengan que manejar de vuelta.</p>
+      <ul class="lista">
+        <li><svg class="ic"><use href="#i-home"/></svg>Apartamentos con cocina y comedor</li>
+        <li><svg class="ic"><use href="#i-waves"/></svg>Piscinas y zonas verdes a pocos pasos</li>
+        <li><svg class="ic"><use href="#i-plane"/></svg>A menos de 15 minutos del Aeropuerto Juan Santamaría</li>
+      </ul>
+      <div class="acciones">
+        <a class="btn btn-vino" href="#" data-wa-hosp><svg class="ic"><use href="#i-wa"/></svg>Consultar hospedaje</a>
+      </div>
+    </div>
+    <div class="cuartos sube">
+      <img class="x" src="img/apartamento.webp" alt="Apartamento con cocina, comedor y salida a la zona verde" width="947" height="947" loading="lazy" style="object-position:50% 45%">
+      <img class="y" src="img/habitacion.webp" alt="Habitación con cama matrimonial y abanico de techo" width="947" height="947" loading="lazy">
+      <img class="z" src="img/habitacion-2.webp" alt="Habitación con cama, ventana y abanico de techo" width="947" height="947" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- DE NOCHE -->
+<section class="noche" id="noche" aria-labelledby="t-noche">
+  <div class="wrap sube">
+    <h2 class="titulo" id="t-noche">Y cuando cae la tarde, la quinta se enciende.</h2>
+    <p class="intro">Atardeceres entre palmeras, luces colgantes sobre las zonas verdes y las piscinas iluminadas. El mismo lugar, con otro ambiente para la fiesta.</p>
+  </div>
+  <div class="tira" aria-label="Fotos de la quinta al atardecer y de noche">
+    <figure><img src="img/atardecer.webp" alt="Atardecer entre palmeras con luces encendidas" width="530" height="947" loading="lazy"><figcaption>Atardecer</figcaption></figure>
+    <figure><img src="img/noche-aerea.webp" alt="Vista de noche de las piscinas, los jardines y las luces colgantes" width="530" height="947" loading="lazy"><figcaption>Jardines iluminados</figcaption></figure>
+    <figure><img src="img/piscina-luces.webp" alt="Piscina iluminada de noche con luces colgantes al fondo" width="530" height="947" loading="lazy"><figcaption>Piscinas de noche</figcaption></figure>
+    <figure><img src="img/piscina-noche.webp" alt="Piscina iluminada junto al salón de noche" width="709" height="947" loading="lazy"><figcaption>Junto al salón</figcaption></figure>
+  </div>
+</section>
+
+<!-- OPINIONES -->
+<section class="opiniones" aria-labelledby="t-op">
+  <div class="wrap">
+    <div class="cab">
+      <h2 class="titulo" id="t-op">Lo que dicen quienes ya celebraron aquí.</h2>
+      <div class="nota">
+        <strong>4,6</strong>
+        <span><span class="estrellas" aria-hidden="true"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></span>88 opiniones en Google</span>
+      </div>
+    </div>
+    <div class="citas">
+      <figure class="sube"><blockquote>“Demasiado lindo. Cocinan rico. Excelente para realizar actividades masivas.”</blockquote><figcaption>Carmen R., en Google</figcaption></figure>
+      <figure class="sube"><blockquote>“Muy bonito lugar para cualquier actividad, muy tranquilo y agradable.”</blockquote><figcaption>Johnny R., en Google</figcaption></figure>
+      <figure class="sube"><blockquote>“Lindas instalaciones para disfrutar en familia, reuniones, espacios para juegos. Recomendado.”</blockquote><figcaption>Maritza C., en Facebook</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- UBICACIÓN -->
+<section class="ubica" id="ubicacion" aria-labelledby="t-ubi">
+  <div class="wrap malla">
+    <div class="sube">
+      <h2 class="titulo" id="t-ubi">En Lagos del Coyol, La Garita de Alajuela.</h2>
+      <p class="dir"><svg class="ic"><use href="#i-pin"/></svg><span>De la Fiesta del Maíz, 600 m sureste, calle Bosque Encantado. Lagos del Coyol, La Garita de Alajuela.</span></p>
+      <div class="acciones">
+        <a class="btn btn-vino" href="https://www.google.com/maps/search/?api=1&amp;query=9.9918481,-84.3091007" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Google Maps</a>
+        <a class="btn btn-borde" href="https://waze.com/ul?ll=9.9918481,-84.3091007&amp;navigate=yes" target="_blank" rel="noopener"><svg class="ic"><use href="#i-nav"/></svg>Waze</a>
+      </div>
+    </div>
+    <iframe class="sube" title="Mapa de Quinta El Molino en Lagos del Coyol, La Garita" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=9.9918481,-84.3091007&amp;z=16&amp;output=embed"></iframe>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section class="cierre" aria-labelledby="t-cierre">
+  <img src="img/piscina-noche-2.webp" alt="" width="530" height="947" loading="lazy">
+  <div class="wrap">
+    <h2 id="t-cierre">¿Ya tiene fecha para su celebración?</h2>
+    <p>Escríbanos y le confirmamos si su fecha está libre.</p>
+    <a class="btn btn-oro" href="#cotizar"><svg class="ic"><use href="#i-wa"/></svg>Consultar mi fecha</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="malla">
+      <div>
+        <img class="logo" src="img/logo.webp" alt="Quinta &amp; Restaurante El Molino" width="700" height="610" loading="lazy">
+        <p style="margin-top:1rem;max-width:38ch">Quinta para eventos, restaurante y hospedaje en Lagos del Coyol, La Garita de Alajuela.</p>
+      </div>
+      <div>
+        <h4>CONTACTO</h4>
+        <ul>
+          <li><a href="#" data-wa>WhatsApp 8805 4029</a></li>
+          <li><a href="tel:+50688054029">Llamar al 8805 4029</a></li>
+          <li>La Garita, Alajuela</li>
+        </ul>
+      </div>
+      <div>
+        <h4>REDES</h4>
+        <ul>
+          <li><a href="https://www.facebook.com/QuintaMolino" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/quintaelmolinocr/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="credito">
+      <span>© 2026 Quinta El Molino. Propuesta no oficial.</span>
+      <span>Diseñado por Kevin Campos Vega · Kodeva</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="#" data-wa aria-label="Escribir por WhatsApp"><svg class="ic"><use href="#i-wa"/></svg><b>WhatsApp</b></a>
+
+<script>
+// ===== Configuración: número de WhatsApp del negocio (sin espacios, con 506) =====
+const WHATSAPP = "50688054029";
+
+const wa = (txt) => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(txt);
+document.querySelectorAll("[data-wa]").forEach(a => {
+  a.href = wa("Hola, vi su página y quiero consultar por un evento en Quinta El Molino.");
+  a.target = "_blank"; a.rel = "noopener";
+});
+document.querySelectorAll("[data-wa-hosp]").forEach(a => {
+  a.href = wa("Hola, quiero consultar por hospedaje en Quinta El Molino.");
+  a.target = "_blank"; a.rel = "noopener";
+});
+
+// ===== Cotizador: arma el mensaje de WhatsApp =====
+const form = document.getElementById("cotizar"), inv = document.getElementById("inv"), invO = document.getElementById("inv-o");
+const fecha = document.getElementById("fecha"), nombre = document.getElementById("nombre"), vista = document.getElementById("vista");
+const hosp = document.getElementById("hosp"), paq = document.getElementById("paq");
+const hoy = new Date(); fecha.min = hoy.toISOString().slice(0,10);
+const personas = () => inv.value === inv.max ? "400 o más" : "unas " + inv.value;
+function fechaTexto(v){
+  if(!v) return "por definir";
+  const [a,m,d] = v.split("-").map(Number);
+  return new Date(a, m-1, d).toLocaleDateString("es-CR", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+}
+function mensaje(){
+  const n = nombre.value.trim(), extras = [];
+  if(hosp.checked) extras.push("me interesa hospedaje para invitados");
+  if(paq.checked) extras.push("quiero que ustedes se encarguen de todo");
+  return "Hola, " + (n ? "soy " + n + ". " : "") + "Quiero consultar una fecha en Quinta El Molino.\n" +
+    "Evento: " + form.tipo.value + "\nPersonas: " + personas() + "\nFecha: " + fechaTexto(fecha.value) +
+    (extras.length ? "\nAdemás: " + extras.join(" y ") : "");
+}
+function actualizar(){ invO.textContent = inv.value === inv.max ? "400+" : inv.value; vista.textContent = mensaje(); }
+form.addEventListener("input", actualizar);
+form.addEventListener("change", actualizar);
+form.addEventListener("submit", ev => { ev.preventDefault(); window.open(wa(mensaje()), "_blank", "noopener"); });
+// Botones de otras secciones que llegan al cotizador con el tipo de evento ya marcado
+document.querySelectorAll("[data-tipo]").forEach(a => a.addEventListener("click", () => {
+  const r = form.querySelector('input[name=tipo][value="' + a.dataset.tipo + '"]'); if(r) r.checked = true;
+  actualizar();
+}));
+actualizar();
+
+// ===== Aparición suave al bajar y el paso del atardecer a la noche =====
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("ve"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".sube").forEach(el => io.observe(el));
+const noche = document.getElementById("noche");
+new IntersectionObserver(es => es.forEach(e => noche.classList.toggle("oscura", e.isIntersecting)), {threshold:.45}).observe(noche);
+</script>
+</body>
+</html>

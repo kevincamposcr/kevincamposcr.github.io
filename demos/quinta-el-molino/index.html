@@ -85,9 +85,11 @@ p{text-wrap:pretty}
 .datos .ic{color:var(--oro);margin-top:.1rem;width:1.4em;height:1.4em}
 .datos b{display:block;color:var(--claro);font-weight:600;font-size:1.02rem}
 @media(min-width:980px){
-  .portada .foto{height:min(86svh,820px)}
-  .portada .foto img{object-position:50% 50%}
-  .portada .texto{display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:end;margin-top:-22rem}
+  /* En compu la foto cubre toda la portada y el texto y el cotizador van encima */
+  .portada .foto{position:absolute;inset:0;height:auto;min-height:0}
+  .portada .foto img{object-position:50% 80%}
+  .portada .foto::after{background:linear-gradient(90deg,rgba(43,25,21,.62) 0%,rgba(43,25,21,.25) 45%,rgba(43,25,21,0) 70%),linear-gradient(180deg,rgba(43,25,21,.1) 0%,rgba(43,25,21,0) 40%,rgba(74,31,27,.7) 82%,var(--vino) 100%)}
+  .portada .texto{display:grid;grid-template-columns:1.1fr .9fr;gap:3.5rem;align-items:end;margin-top:0;padding-top:clamp(5rem,12vh,8rem);min-height:calc(100svh - 108px)}
   .datos{grid-template-columns:repeat(4,1fr)}
   .portada .lado{grid-column:1/-1}
 }
@@ -123,7 +125,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.6}
 .vista{margin-top:1.2rem;border-radius:4px;background:var(--cal-2);padding:.85rem 1rem;font-size:.88rem;color:var(--tinta-2);white-space:pre-line;border:1px dashed rgba(74,31,27,.25)}
 .vista b{display:block;font-family:"Barlow SC",sans-serif;color:var(--vino);font-weight:600;margin-bottom:.25rem;font-size:.78rem;letter-spacing:.06em}
 .cot .btn{width:100%;margin-top:1rem}
-@media(min-width:980px){.cot{padding:2rem 2rem 1.8rem;margin-bottom:-6rem;position:relative;z-index:3}}
+@media(min-width:980px){.cot{padding:1.8rem 2rem 1.6rem;position:relative;z-index:3}}
 
 /* Secciones */
 section{padding:5rem 0}
@@ -132,7 +134,7 @@ section{padding:5rem 0}
 
 /* De día */
 .dia{padding-top:6rem}
-@media(min-width:980px){.dia{padding-top:10rem}}
+
 .dia .cab{display:grid;gap:1rem}
 @media(min-width:980px){.dia .cab{grid-template-columns:1fr 1fr;align-items:end;gap:3rem}}
 .mosaico{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:2.6rem}

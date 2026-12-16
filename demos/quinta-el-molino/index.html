@@ -30,7 +30,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:var(--vino-3) var(--cal-2)}
 body{font-family:"Barlow",system-ui,sans-serif;background:var(--cal);color:var(--tinta);line-height:1.6;font-size:1.0625rem;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 button,input,select{font:inherit;color:inherit}
 ::selection{background:var(--oro);color:var(--vino)}
@@ -86,10 +86,10 @@ p{text-wrap:pretty}
 .datos b{display:block;color:var(--claro);font-weight:600;font-size:1.02rem}
 @media(min-width:980px){
   /* En compu la foto cubre toda la portada y el texto y el cotizador van encima */
-  .portada .foto{position:absolute;inset:0;height:auto;min-height:0}
+  .portada .foto{position:absolute;inset:0 0 auto 0;height:max(640px,calc(100svh - 108px));min-height:0}
   .portada .foto img{object-position:50% 80%}
-  .portada .foto::after{background:linear-gradient(90deg,rgba(12,10,8,.62) 0%,rgba(12,10,8,.25) 45%,rgba(12,10,8,0) 70%),linear-gradient(180deg,rgba(12,10,8,.1) 0%,rgba(12,10,8,0) 40%,rgba(21,17,14,.7) 82%,var(--vino) 100%)}
-  .portada .texto{display:grid;grid-template-columns:1.1fr .9fr;gap:3.5rem;align-items:end;margin-top:0;padding-top:clamp(5rem,12vh,8rem);min-height:calc(100svh - 108px)}
+  .portada .foto::after{background:linear-gradient(90deg,rgba(12,10,8,.7) 0%,rgba(12,10,8,.45) 38%,rgba(12,10,8,0) 64%),linear-gradient(180deg,rgba(12,10,8,.2) 0%,rgba(12,10,8,0) 40%,rgba(21,17,14,0) 72%,var(--vino) 100%)}
+  .portada .texto{display:grid;grid-template-columns:1.1fr .9fr;gap:3.5rem;align-items:start;margin-top:0;padding-top:clamp(2rem,5vh,4rem);min-height:calc(100svh - 108px)}
   .datos{grid-template-columns:repeat(4,1fr)}
   .portada .lado{grid-column:1/-1}
 }
@@ -323,8 +323,8 @@ footer a:hover{color:var(--oro-2);text-decoration:underline;text-underline-offse
 <section class="portada" aria-labelledby="t-portada" style="padding:0">
   <div class="foto">
     <picture>
-      <source media="(min-width:760px)" srcset="img/piscina-salon.webp" width="1564" height="773">
-      <img src="img/piscinas-cerro.webp" alt="Piscinas de Quinta El Molino rodeadas de palmeras y zonas verdes" width="709" height="947" fetchpriority="high">
+      <source media="(min-width:760px)" srcset="img/portada-compu.webp" width="1920" height="1323">
+      <img src="img/portada-cel.webp" alt="Piscinas y jacuzzi de Quinta El Molino vistos desde arriba, con palmeras y cielo azul" width="747" height="1600" fetchpriority="high">
     </picture>
   </div>
   <div class="wrap texto">
@@ -398,10 +398,10 @@ footer a:hover{color:var(--oro-2);text-decoration:underline;text-underline-offse
       </div>
     </div>
     <div class="mosaico sube">
-      <figure class="m1"><img src="img/piscina-grupo.webp" alt="Grupo disfrutando junto a la piscina de la quinta" width="709" height="947" loading="lazy" style="object-position:50% 70%"><figcaption>Piscinas</figcaption></figure>
-      <figure class="m2"><img src="img/jacuzzi.webp" alt="Piscina y jacuzzi con vista a los árboles" width="440" height="947" loading="lazy"><figcaption>Jacuzzi</figcaption></figure>
-      <figure class="m3"><img src="img/zona-verde.webp" alt="Zona verde con palmeras y juegos para niños" width="709" height="947" loading="lazy" style="object-position:50% 40%"><figcaption>Zonas verdes</figcaption></figure>
-      <figure class="m4"><img src="img/hospedaje.webp" alt="Camino entre jardines hacia el edificio de hospedaje" width="440" height="947" loading="lazy" style="object-position:50% 55%"><figcaption>Jardines</figcaption></figure>
+      <figure class="m1"><img src="img/dia-piscina.webp" alt="Piscina principal de la quinta con el salón y las palmeras al fondo" width="960" height="665" loading="lazy" style="object-position:50% 70%"><figcaption>Piscinas</figcaption></figure>
+      <figure class="m2"><img src="img/dia-jacuzzi.webp" alt="Jacuzzi entre palmeras en un día despejado" width="800" height="1291" loading="lazy"><figcaption>Jacuzzi</figcaption></figure>
+      <figure class="m3"><img src="img/dia-arbol.webp" alt="Árbol grande con hamaca sobre una zona verde amplia" width="960" height="720" loading="lazy" style="object-position:38% 50%"><figcaption>Zonas verdes</figcaption></figure>
+      <figure class="m4"><img src="img/dia-jardin.webp" alt="Camino entre palmeras y jardines hacia el salón" width="960" height="639" loading="lazy" style="object-position:30% 50%"><figcaption>Jardines</figcaption></figure>
     </div>
   </div>
 </section>
@@ -423,10 +423,10 @@ footer a:hover{color:var(--oro-2);text-decoration:underline;text-underline-offse
       </div>
     </div>
     <div class="collage sube" aria-label="Eventos en Quinta El Molino">
-      <img class="a" src="img/salon-montado.webp" alt="Salón montado con mesas, manteles y sillas vestidas de azul y blanco" width="709" height="947" loading="lazy">
-      <img class="b" src="img/mesas-navidad.webp" alt="Mesas decoradas en verde, rojo y blanco para un evento de fin de año" width="709" height="947" loading="lazy" style="object-position:50% 60%">
-      <img class="c" src="img/buffet.webp" alt="Equipo de la quinta atendiendo un buffet" width="709" height="947" loading="lazy">
-      <img class="d" src="img/centro-mesa.webp" alt="Centro de mesa con flores" width="709" height="947" loading="lazy" style="object-position:50% 30%">
+      <img class="a" src="img/ev-salon.webp" alt="Salón montado de noche con manteles blancos y lazos azules" width="1000" height="1333" loading="lazy" style="object-position:50% 75%">
+      <img class="b" src="img/ev-decoracion.webp" alt="Decoración temática con globos, barril y rueda de carreta" width="1100" height="825" loading="lazy" style="object-position:62% 50%">
+      <img class="c" src="img/ev-mesas.webp" alt="Mesas decoradas en rojo y verde junto a la piscina" width="900" height="1200" loading="lazy">
+      <img class="d" src="img/ev-flores.webp" alt="Centro de mesa con flores" width="700" height="933" loading="lazy" style="object-position:50% 40%">
     </div>
   </div>
 </section>
@@ -437,12 +437,12 @@ footer a:hover{color:var(--oro-2);text-decoration:underline;text-underline-offse
     <h2 class="titulo sube" id="t-esp">Espacios techados para comer y celebrar.</h2>
     <p class="intro sube">Si llueve o hace mucho sol, el evento sigue bajo techo, con vista a las piscinas y las zonas verdes.</p>
     <div class="malla">
-      <article class="espacio sube"><img src="img/salon.webp" alt="Salón techado amplio con piso de terracota y vista a la piscina" width="530" height="947" loading="lazy" style="object-position:50% 88%"><div><h3>Salón</h3><p>Amplio y abierto hacia las piscinas, para montar las mesas a su gusto.</p></div></article>
-      <article class="espacio sube"><img src="img/cocina-salon.webp" alt="Barra y cocina equipada junto al salón" width="531" height="947" loading="lazy" style="object-position:30% 88%"><div><h3>Cocina equipada</h3><p>Junto al salón, para que la comida salga caliente a las mesas.</p></div></article>
-      <article class="espacio sube"><img src="img/restaurante.webp" alt="Restaurante con mesas de madera y vista a la piscina" width="701" height="947" loading="lazy" style="object-position:50% 80%"><div><h3>Restaurante</h3><p>Mesas de madera con vista a la piscina.</p></div></article>
+      <article class="espacio sube"><img src="img/esp-salon.webp" alt="Salón techado amplio, abierto a la piscina y los jardines" width="900" height="1125" loading="lazy"><div><h3>Salón</h3><p>Amplio y abierto hacia las piscinas, para montar las mesas a su gusto.</p></div></article>
+      <article class="espacio sube"><img src="img/esp-barra.webp" alt="Barra techada junto al salón" width="545" height="681" loading="lazy"><div><h3>Barra y cocina</h3><p>Junto al salón, para que la comida salga caliente a las mesas.</p></div></article>
+      <article class="espacio sube"><img src="img/esp-restaurante.webp" alt="Restaurante con mesas de madera y vista a la piscina" width="900" height="1125" loading="lazy"><div><h3>Restaurante</h3><p>Mesas de madera con vista a la piscina.</p></div></article>
     </div>
     <div class="equipo sube">
-      <img src="img/equipo.webp" alt="Parte del equipo de Quinta El Molino junto a un buffet de frutas" width="1264" height="947" loading="lazy">
+      <img src="img/eq-equipo.webp" alt="Parte del equipo de Quinta El Molino junto a un buffet de frutas" width="1280" height="960" loading="lazy">
       <div>
         <h3 class="lema">Nosotros nos encargamos de todo.</h3>
         <p>Un equipo que atiende su evento de principio a fin, para que usted y sus invitados solo se dediquen a celebrar.</p>
@@ -467,9 +467,9 @@ footer a:hover{color:var(--oro-2);text-decoration:underline;text-underline-offse
       </div>
     </div>
     <div class="cuartos sube">
-      <img class="x" src="img/apartamento.webp" alt="Apartamento con cocina, comedor y salida a la zona verde" width="947" height="947" loading="lazy" style="object-position:50% 45%">
-      <img class="y" src="img/habitacion.webp" alt="Habitación con cama matrimonial y abanico de techo" width="947" height="947" loading="lazy">
-      <img class="z" src="img/habitacion-2.webp" alt="Habitación con cama, ventana y abanico de techo" width="947" height="947" loading="lazy">
+      <img class="x" src="img/hos-apartamento.webp" alt="Apartamento con cocina, comedor y salida a la zona verde" width="1200" height="1200" loading="lazy" style="object-position:50% 45%">
+      <img class="y" src="img/hos-habitacion-1.webp" alt="Habitación con cama matrimonial y abanico de techo" width="800" height="800" loading="lazy">
+      <img class="z" src="img/hos-habitacion-2.webp" alt="Habitación con cama, ventana y abanico de techo" width="800" height="800" loading="lazy">
     </div>
   </div>
 </section>
@@ -481,10 +481,10 @@ footer a:hover{color:var(--oro-2);text-decoration:underline;text-underline-offse
     <p class="intro">Atardeceres entre palmeras, luces colgantes sobre las zonas verdes y las piscinas iluminadas. El mismo lugar, con otro ambiente para la fiesta.</p>
   </div>
   <div class="tira" aria-label="Fotos de la quinta al atardecer y de noche">
-    <figure><img src="img/atardecer.webp" alt="Atardecer entre palmeras con luces encendidas" width="530" height="947" loading="lazy"><figcaption>Atardecer</figcaption></figure>
-    <figure><img src="img/noche-aerea.webp" alt="Vista de noche de las piscinas, los jardines y las luces colgantes" width="530" height="947" loading="lazy"><figcaption>Jardines iluminados</figcaption></figure>
-    <figure><img src="img/piscina-luces.webp" alt="Piscina iluminada de noche con luces colgantes al fondo" width="530" height="947" loading="lazy"><figcaption>Piscinas de noche</figcaption></figure>
-    <figure><img src="img/piscina-noche.webp" alt="Piscina iluminada junto al salón de noche" width="709" height="947" loading="lazy"><figcaption>Junto al salón</figcaption></figure>
+    <figure><img src="img/noc-atardecer.webp" alt="Atardecer entre dos palmeras con las luces encendidas" width="540" height="960" loading="lazy"><figcaption>Atardecer</figcaption></figure>
+    <figure><img src="img/noc-aerea.webp" alt="Vista de noche de las piscinas, los jardines y las luces colgantes" width="540" height="960" loading="lazy"><figcaption>Jardines iluminados</figcaption></figure>
+    <figure><img src="img/noc-piscina.webp" alt="Piscina iluminada de noche con luces colgantes al fondo" width="540" height="960" loading="lazy"><figcaption>Piscinas de noche</figcaption></figure>
+    <figure><img src="img/noc-salon.webp" alt="Piscina y salón iluminados de noche" width="649" height="1153" loading="lazy"><figcaption>Junto al salón</figcaption></figure>
   </div>
 </section>
 
@@ -523,7 +523,7 @@ footer a:hover{color:var(--oro-2);text-decoration:underline;text-underline-offse
 
 <!-- CIERRE -->
 <section class="cierre" aria-labelledby="t-cierre">
-  <img src="img/piscina-noche-2.webp" alt="" width="530" height="947" loading="lazy">
+  <img src="img/cierre.webp" alt="" width="540" height="960" loading="lazy">
   <div class="wrap">
     <h2 id="t-cierre">¿Ya tiene fecha para su celebración?</h2>
     <p>Escríbanos y le confirmamos si su fecha está libre.</p>

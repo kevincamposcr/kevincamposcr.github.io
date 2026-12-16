@@ -239,6 +239,12 @@ section{padding:5rem 0}
 .cierre .wrap{position:absolute;inset:auto 0 3rem;z-index:2}
 .cierre h2{font-size:clamp(2rem,6vw,3.6rem);max-width:15ch}
 .cierre p{margin:.8rem 0 1.5rem;color:var(--claro);max-width:44ch}
+@media(min-width:980px){
+  .cierre{display:flex;align-items:center;gap:4rem;padding:6rem max(1.25rem,calc((100% - 1200px)/2))}
+  .cierre::after{display:none}
+  .cierre img{order:2;width:40%;height:560px;border-radius:6px;object-position:50% 50%}
+  .cierre .wrap{position:static;order:1;flex:1;width:auto;margin:0}
+}
 
 /* Pie */
 footer{background:var(--vino);color:var(--claro-2);padding:3.5rem 0 6.5rem;font-size:.95rem}
@@ -428,12 +434,12 @@ footer a:hover{color:var(--oro-2);text-decoration:underline;text-underline-offse
 <!-- ESPACIOS -->
 <section class="espacios" id="espacios" aria-labelledby="t-esp">
   <div class="wrap">
-    <h2 class="titulo sube" id="t-esp">Espacios techados para comer, bailar y compartir.</h2>
+    <h2 class="titulo sube" id="t-esp">Espacios techados para comer y celebrar.</h2>
     <p class="intro sube">Si llueve o hace mucho sol, el evento sigue bajo techo, con vista a las piscinas y las zonas verdes.</p>
     <div class="malla">
-      <article class="espacio sube"><img src="img/salon.webp" alt="Salón techado amplio con piso de terracota y vista a la piscina" width="530" height="947" loading="lazy" style="object-position:50% 60%"><div><h3>Salón</h3><p>Amplio y abierto hacia las piscinas, para montar las mesas a su gusto.</p></div></article>
-      <article class="espacio sube"><img src="img/cocina-salon.webp" alt="Barra y cocina equipada junto al salón" width="531" height="947" loading="lazy" style="object-position:30% 55%"><div><h3>Cocina equipada</h3><p>Junto al salón, para que la comida salga caliente a las mesas.</p></div></article>
-      <article class="espacio sube"><img src="img/restaurante.webp" alt="Restaurante con mesas de madera y vista a la piscina" width="701" height="947" loading="lazy"><div><h3>Restaurante</h3><p>Mesas de madera con vista a la piscina.</p></div></article>
+      <article class="espacio sube"><img src="img/salon.webp" alt="Salón techado amplio con piso de terracota y vista a la piscina" width="530" height="947" loading="lazy" style="object-position:50% 88%"><div><h3>Salón</h3><p>Amplio y abierto hacia las piscinas, para montar las mesas a su gusto.</p></div></article>
+      <article class="espacio sube"><img src="img/cocina-salon.webp" alt="Barra y cocina equipada junto al salón" width="531" height="947" loading="lazy" style="object-position:30% 88%"><div><h3>Cocina equipada</h3><p>Junto al salón, para que la comida salga caliente a las mesas.</p></div></article>
+      <article class="espacio sube"><img src="img/restaurante.webp" alt="Restaurante con mesas de madera y vista a la piscina" width="701" height="947" loading="lazy" style="object-position:50% 80%"><div><h3>Restaurante</h3><p>Mesas de madera con vista a la piscina.</p></div></article>
     </div>
     <div class="equipo sube">
       <img src="img/equipo.webp" alt="Parte del equipo de Quinta El Molino junto a un buffet de frutas" width="1264" height="947" loading="lazy">
@@ -588,7 +594,7 @@ function mensaje(){
   const n = nombre.value.trim(), extras = [];
   if(hosp.checked) extras.push("me interesa hospedaje para invitados");
   if(paq.checked) extras.push("quiero que ustedes se encarguen de todo");
-  return "Hola, " + (n ? "soy " + n + ". " : "") + "Quiero consultar una fecha en Quinta El Molino.\n" +
+  return "Hola" + (n ? ", soy " + n + "." : ".") + " Quiero consultar una fecha en Quinta El Molino.\n" +
     "Evento: " + form.tipo.value + "\nPersonas: " + personas() + "\nFecha: " + fechaTexto(fecha.value) +
     (extras.length ? "\nAdemás: " + extras.join(" y ") : "");
 }

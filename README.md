@@ -17,14 +17,7 @@ Sitio en línea: **https://kevincamposcr.github.io**
 | `demos/taller-hermanos-solis/` | Taller mecánico bilingüe (español / inglés): diagnóstico interactivo, orden de trabajo, seguimiento por placa y cotización |
 | `demos/autos-del-valle/` | Agencia de carros usados: catálogo con filtros, consulta por WhatsApp por carro y calculadora de cuota |
 | `demos/cafe-el-mirador/` | Tienda de café: carrito, envíos y pago por SINPE Móvil o tarjeta |
-| `demos/smiledent-grecia/` | Demo a medida para una clínica real (no aparece en el portafolio) |
 | `demos/physio-grecia/` | Propuesta a medida para Physio Terapia Física (Grecia y San Ramón): tratamientos explicados, buscador por molestia, dos sedes y solicitud de cita (no aparece en el portafolio) |
-| `demos/moto-repuestos-rg/` | Propuesta a medida para Moto Repuestos RG (Grecia): catálogo por categorías sin carrito, consulta de precio y cotización por WhatsApp (no aparece en el portafolio) |
-| `demos/mi-lavanderia-grecia/` | Propuesta a medida para Mi Lavandería (Grecia): servicios, calculadora de autoservicio, paso a paso y cotización para negocios (no aparece en el portafolio) |
-| `demos/arte-arburola/` | Propuesta a medida para Arte Arburola (Grecia): catálogo de cabañas con precios de referencia, casitas infantiles, galería de obras y cotización por WhatsApp (no aparece en el portafolio) |
-| `demos/pet-ville-palmares/` | Propuesta a medida para Clínica Veterinaria Pet Ville (Palmares): servicios, exóticos, hotel, equipo, horario en vivo y cita por WhatsApp (no aparece en el portafolio) |
-| `demos/dr-maroto-naranjo/` | Propuesta a medida para Clínica Veterinaria Dr. Maroto (Naranjo): emergencias, diagnóstico, odontología, estética con antes y después, y cita por WhatsApp (no aparece en el portafolio) |
-| `demos/dra-melissa-alfaro-sarchi/` | Propuesta a medida para Clínica Veterinaria Dra. Melissa Alfaro (Sarchí): servicios, microchip, peluquería, equipo y cita por WhatsApp (no aparece en el portafolio) |
 | `demos/millwork-fpc-el-tejar/` | Propuesta a medida para Millwork FPC (El Tejar, Cartago): muebles a la medida, proyectos reales, materiales, horario y cotización por WhatsApp (no aparece en el portafolio) |
 | `demos/muebleria-richard-guapiles/` | Propuesta a medida para Mueblería Richard (Guápiles, Limón): cocinas, baños, puertas, oficinas, galería con visor y cotización por WhatsApp (no aparece en el portafolio) |
 | `demos/muebleria-hermanos-barboza-san-rafael/` | Propuesta a medida para Mueblería Hermanos Barboza (San Rafael de Heredia): muebles en madera y metal, galería con filtros, proceso y cotización por WhatsApp (no aparece en el portafolio) |

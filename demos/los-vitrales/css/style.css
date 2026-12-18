@@ -463,3 +463,31 @@ section[id] { scroll-margin-top: 80px; }
 @media (max-width: 719.98px) { .location__actions .btn { max-width: none; } }
 .location__actions .btn { white-space: nowrap; }
 @media (min-width: 720px) { .location__actions .btn { flex: 1 1 auto; max-width: none; padding-inline: 20px; } }
+
+/* =====================================================================
+   Paleta cálida, en la línea de Los Cedros: papel y crema, un solo
+   dorado suave, secciones oscuras en ciruela casi neutra. Los colores
+   del colibrí quedan solo como un hilo fino en las tiras y los pasos.
+   ===================================================================== */
+:root {
+  --ink: #241F2E; --ink-2: #2D2738; --lead: #2A2433;
+  --porcelain: #FAF7F0; --porcelain-2: #F3EEE2;
+  --text: #221E2B; --muted: #625C6B;
+  --on-ink: #F6F2EA; --on-ink-muted: #C4BDCB;
+  --amber: #C8A96B; --amber-hi: #D6BC85;
+}
+.btn--amber { color: #221E2B; box-shadow: 0 10px 24px -14px rgba(200,169,107,.6); }
+.hero::before { background: radial-gradient(55% 60% at 78% 42%, rgba(200,169,107,.10), transparent 70%); }
+.facts .ico, .site-footer__contact .ico { color: var(--amber); }
+.window { box-shadow: 0 0 0 1.5px rgba(246,242,234,.14), 0 0 0 9px var(--lead), 0 0 0 10px rgba(246,242,234,.08), 0 50px 90px -40px rgba(0,0,0,.6); }
+.jewel-strip { opacity: .55; }
+.closing { background: #F3EEE2; }
+.closing h2, .closing p { color: #221E2B; }
+.closing .btn--ink { background: #241F2E; }
+.triptych li { color: #221E2B; }
+.triptych .step-n, .triptych p { color: #221E2B; }
+.triptych li:nth-child(1) { background: #CBBFDD !important; }
+.triptych li:nth-child(2) { background: #AFCFCF !important; }
+.triptych li:nth-child(3) { background: #E3B9C3 !important; }
+.sec--porcelain .leaded, .sec--porcelain2 .leaded { background: var(--lead); box-shadow: 0 30px 60px -36px rgba(36,31,46,.4); }
+.js .mosaic figure:not(.is-lit)::after { opacity: .3; }

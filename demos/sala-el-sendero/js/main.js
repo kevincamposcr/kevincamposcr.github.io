@@ -6,9 +6,9 @@
 (() => {
   'use strict';
 
-  // Número de WhatsApp de PRUEBA. Cambiar por el del salón en la versión final
+  // Número de WhatsApp del salón (+506 8388 4374)
   // (formato internacional sin "+", por ejemplo 50683884374).
-  const WA_NUMBER = '50670323812';
+  const WA_NUMBER = '50683884374';
 
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));

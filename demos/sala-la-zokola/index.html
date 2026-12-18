@@ -133,6 +133,7 @@ section{position:relative}
 .card .flag{position:absolute;top:-.8rem;right:1.2rem;background:var(--gold);color:#2a1219;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:.35rem .8rem;border-radius:999px}
 .pk .nota{margin-top:2.4rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.18);padding-top:1.6rem;color:#d3bfc3}
 .pk .nota p{max-width:52ch}
+@media(max-width:799px){.hero .bg img{object-position:34% 50%}}
 @media(min-width:800px){.pk .head{grid-template-columns:1.2fr 1fr;align-items:end}.cards{grid-template-columns:repeat(3,1fr);gap:1.2rem}.card{padding:2.4rem 2rem 2rem}}
 
 /* proceso */
@@ -226,7 +227,7 @@ dialog img{max-width:100%;max-height:100%;object-fit:contain;border-radius:3px}
 
 <main id="top">
 <section class="hero">
-  <div class="bg" data-par="0.18"><img src="img/hero.webp" alt="Pareja besándose bajo un arco morado con las montañas de Puriscal al fondo" fetchpriority="high" width="1357" height="896"></div>
+  <div class="bg" data-par="0.18"><img src="img/hero.webp" alt="Terraza mirador de La Zokola vista desde arriba al atardecer, con luces y las montañas de Puriscal" fetchpriority="high" width="1536" height="951"></div>
   <div class="wrap in">
     <div class="tag fade">Puriscal, a una hora de San José</div>
     <h1>
@@ -259,7 +260,7 @@ dialog img{max-width:100%;max-height:100%;object-fit:contain;border-radius:3px}
           <a class="pill dark" data-wa href="#">Preguntar por disponibilidad</a>
         </div>
       </div>
-      <div class="ph rv d1"><img src="img/g-novia.webp" alt="Novia caminando por el jardín entre pétalos con las montañas detrás" data-par="-0.06" loading="lazy" width="951" height="951"></div>
+      <div class="ph rv d1"><img src="img/g-baile.webp" alt="Pareja bailando frente a una cortina de luces dentro del salón" data-par="-0.06" loading="lazy" width="587" height="783"></div>
     </div>
     <div class="stats">
       <div class="rv"><b>1 h</b><span>desde San José</span></div>
@@ -271,7 +272,7 @@ dialog img{max-width:100%;max-height:100%;object-fit:contain;border-radius:3px}
 
 <section class="stack" id="celebraciones">
   <article class="panel">
-    <img src="img/bodas.webp" alt="Terraza blanca con arco morado y sillas montadas para una boda, vista desde arriba" loading="lazy" style="object-position:50% 40%">
+    <img src="img/bodas.webp" alt="Novios saliendo de la ceremonia entre pétalos, con el arco morado y las montañas detrás" loading="lazy" style="object-position:50% 40%">
     <div class="wrap in">
       <div class="n">01</div>
       <h3>Bodas</h3>
@@ -282,7 +283,7 @@ dialog img{max-width:100%;max-height:100%;object-fit:contain;border-radius:3px}
     </div>
   </article>
   <article class="panel">
-    <img src="img/quince.webp" alt="Quinceañera con vestido verde esmeralda entre vegetación" loading="lazy" style="object-position:50% 35%">
+    <img src="img/quince.webp" alt="Quinceañera con vestido verde azulado entre plantas tropicales" loading="lazy" style="object-position:50% 45%">
     <div class="wrap in">
       <div class="n">02</div>
       <h3>Quince <em>años</em></h3>
@@ -293,7 +294,7 @@ dialog img{max-width:100%;max-height:100%;object-fit:contain;border-radius:3px}
     </div>
   </article>
   <article class="panel">
-    <img src="img/eventos.webp" alt="Salón con ventanales y mesas redondas montadas con flores" loading="lazy" style="object-position:50% 50%">
+    <img src="img/eventos.webp" alt="Arco hexagonal con cortina de luces y tela dorada para una celebración" loading="lazy" style="object-position:50% 50%">
     <div class="wrap in">
       <div class="n">03</div>
       <h3>Cumpleaños y <em>más</em></h3>
@@ -330,16 +331,16 @@ dialog img{max-width:100%;max-height:100%;object-fit:contain;border-radius:3px}
       <p class="rv d2">Toque cualquier foto para verla en grande.</p>
     </div>
     <div class="bento" id="gal">
-      <button class="bt w rv" type="button"><img src="img/g-mirador.webp" alt="Arco de flores con mesa y sillas frente a las montañas" loading="lazy"><span>El mirador</span></button>
-      <button class="bt rv" type="button"><img src="img/g-novia.webp" alt="Novia caminando hacia el altar entre pétalos" loading="lazy"><span>Hacia el altar</span></button>
-      <button class="bt rv" type="button"><img src="img/g-deco.webp" alt="Mesa dulce con arco de madera, flores y luces" loading="lazy"><span>Decoración</span></button>
+      <button class="bt w rv" type="button"><img src="img/g-aereo.webp" alt="Terraza de ceremonias vista desde arriba, con arco morado, pétalos y sillas" loading="lazy"><span>La terraza</span></button>
+      <button class="bt rv" type="button"><img src="img/g-atardecer.webp" alt="Ceremonia al atardecer con luces colgantes y las montañas al fondo" loading="lazy"><span>Atardecer en la terraza</span></button>
+      <button class="bt rv" type="button"><img src="img/g-novia.webp" alt="Novia caminando hacia el altar por el jardín" loading="lazy"><span>Hacia el altar</span></button>
       <button class="bt rv" type="button"><img src="img/g-mesa.webp" alt="Mesa con pastel y cupcakes decorados con musgo" loading="lazy"><span>Mesa dulce</span></button>
-      <button class="bt rv" type="button"><img src="img/g-detalle.webp" alt="Arreglo floral en una silla junto al pasillo de la ceremonia" loading="lazy"><span>Detalles</span></button>
+      <button class="bt rv" type="button"><img src="img/g-mirador.webp" alt="Arco de flores con mesa y sillas blancas frente a las montañas" loading="lazy"><span>El mirador</span></button>
       <button class="bt rv" type="button"><img src="img/g-entrada.webp" alt="Entrada del salón con puertas de madera y arco de flores" loading="lazy"><span>La entrada</span></button>
-      <button class="bt w rv" type="button"><img src="img/g-ceremonia.webp" alt="Ceremonia en la terraza con arco morado" loading="lazy"><span>Ceremonia en la terraza</span></button>
-      <button class="bt rv" type="button"><img src="img/g-salon.webp" alt="Arco de madera hexagonal con tela dorada dentro del salón" loading="lazy"><span>El salón</span></button>
-      <button class="bt rv" type="button"><img src="img/g-entorno.webp" alt="Paisaje de montañas y cafetales alrededor de la sala" loading="lazy"><span>El entorno</span></button>
-      <button class="bt rv" type="button"><img src="img/eventos.webp" alt="Salón con ventanales y mesas redondas montadas con flores" loading="lazy"><span>Para sus eventos</span></button>
+      <button class="bt w rv" type="button"><img src="img/g-beso.webp" alt="Pareja besándose bajo un arco morado en la terraza" loading="lazy"><span>Ceremonia en la terraza</span></button>
+      <button class="bt rv" type="button"><img src="img/g-deco.webp" alt="Mesa dulce con arco de madera, flores y luces" loading="lazy"><span>Decoración</span></button>
+      <button class="bt rv" type="button"><img src="img/g-paisaje.webp" alt="Cielo azul y montañas verdes vistos desde la sala" loading="lazy"><span>El entorno</span></button>
+      <button class="bt rv" type="button"><img src="img/g-eventos.webp" alt="Mesa redonda con mantel negro, servilletas rosadas y arreglo de flores" loading="lazy"><span>Para sus eventos</span></button>
     </div>
   </div>
 </section>
@@ -357,7 +358,7 @@ dialog img{max-width:100%;max-height:100%;object-fit:contain;border-radius:3px}
 </section>
 
 <section class="big">
-  <img src="img/g-mirador.webp" alt="" loading="lazy" aria-hidden="true">
+  <img src="img/hero.webp" alt="" loading="lazy" aria-hidden="true">
   <div class="wrap in">
     <span class="tag">Su próxima celebración</span>
     <h2>¿Qué fecha <em>tiene en mente?</em></h2>

@@ -388,7 +388,7 @@ html:not(.js) .lit .lw{opacity:1}
 /* ---------- Opiniones ---------- */
 .rev{background:var(--night);color:var(--paper);padding:clamp(80px,11vw,170px) 0;overflow:hidden}
 .rev__grid{display:grid;gap:clamp(40px,6vw,90px);position:relative}
-.rev__num{font-family:var(--serif);font-weight:300;font-size:clamp(7rem,22vw,19rem);line-height:.8;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(217,187,139,.55)}
+.rev__num{font-family:var(--serif);font-weight:300;font-size:clamp(7rem,22vw,19rem);line-height:.8;letter-spacing:-.04em;color:var(--champ);font-weight:400}
 .rev__num small{font-size:.38em;letter-spacing:0;color:var(--champ);-webkit-text-stroke:0;margin-left:.06em}
 .rev__lbl{margin-top:1.4rem;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(251,248,241,.7);max-width:30ch;line-height:1.7}
 .quotes{display:grid;gap:clamp(28px,3vw,44px);align-content:center}

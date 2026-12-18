@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sala de Eventos La Zokola | Bodas y quince años con vista a las montañas en Puriscal</title>
-<meta name="description" content="Sala de eventos en San Antonio de Puriscal, a una hora de San José. Bodas, quince años, graduaciones y cumpleaños con terraza mirador, jardín y paquetes completos. Consulte su fecha por WhatsApp.">
+<title>Sala de Eventos La Zokola | Paquetes de boda y quince años en Puriscal</title>
+<meta name="description" content="Sala de Eventos La Zokola, a 1 hora de San José, entre las montañas de Puriscal. Paquetes de boda y de quince años. Consulte al 8345 0262.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -131,6 +131,11 @@ section{position:relative}
 .card li::before{content:"";flex:none;width:14px;height:1px;background:var(--gold);margin-top:.8em}
 .card .pill{margin-top:auto;align-self:flex-start}
 .card .flag{position:absolute;top:-.8rem;right:1.2rem;background:var(--gold);color:#2a1219;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:.35rem .8rem;border-radius:999px}
+.ptabs{display:flex;gap:.6rem;margin-bottom:2rem}
+.ptabs button{font:inherit;font-size:.9rem;font-weight:500;color:#ecdde0;background:transparent;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.65rem 1.3rem;cursor:pointer;transition:background .2s,color .2s}
+.ptabs button.on{background:var(--gold);border-color:var(--gold);color:#2a1219}
+.ptabs button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.cards[hidden]{display:none}
 .pk .nota{margin-top:2.4rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.18);padding-top:1.6rem;color:#d3bfc3}
 .pk .nota p{max-width:52ch}
 @media(max-width:799px){.hero .bg img{object-position:34% 50%}}
@@ -227,7 +232,7 @@ dialog img{max-width:100%;max-height:100%;object-fit:contain;border-radius:3px}
 
 <main id="top">
 <section class="hero">
-  <div class="bg" data-par="0.18"><img src="img/hero.webp" alt="Terraza mirador de La Zokola vista desde arriba al atardecer, con luces y las montañas de Puriscal" fetchpriority="high" width="1536" height="951"></div>
+  <div class="bg" data-par="0.18"><img src="img/hero.webp" alt="Terraza de La Zokola vista desde arriba al atardecer, con luces y las montañas de Puriscal" fetchpriority="high" width="1536" height="951"></div>
   <div class="wrap in">
     <div class="tag fade">Puriscal, a una hora de San José</div>
     <h1>
@@ -236,7 +241,7 @@ dialog img{max-width:100%;max-height:100%;object-fit:contain;border-radius:3px}
       <span class="ln"><span>de fondo.</span></span>
     </h1>
     <div class="hero-foot fade">
-      <p>Terraza mirador, jardín y salón para bodas, quince años, graduaciones y cumpleaños.</p>
+      <p>A solo 1 hora de San José, rodeados de vegetación y con una vista espectacular. Paquetes de boda y de quince años.</p>
       <div class="cta">
         <a class="pill" data-wa href="#"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-.8.8a4 4 0 0 1-1.8-1.8l.8-.8-1-2z"/></svg>Escribir por WhatsApp</a>
         <a class="pill ghost" href="#paquetes">Ver paquetes</a>
@@ -246,7 +251,7 @@ dialog img{max-width:100%;max-height:100%;object-fit:contain;border-radius:3px}
 </section>
 
 <div class="mq" aria-hidden="true"><div>
-  <span>Bodas<i></i></span><span>Quince años<i></i></span><span>Graduaciones<i></i></span><span>Cumpleaños<i></i></span><span>Su próxima fecha<i></i></span><span>Bodas<i></i></span><span>Quince años<i></i></span><span>Graduaciones<i></i></span><span>Cumpleaños<i></i></span><span>Su próxima fecha<i></i></span><span>Bodas<i></i></span><span>Quince años<i></i></span><span>Graduaciones<i></i></span><span>Cumpleaños<i></i></span><span>Su próxima fecha<i></i></span>
+  <span>Bodas<i></i></span><span>Quince años<i></i></span><span>Fiestas infantiles<i></i></span><span>Baby showers<i></i></span><span>Paquetes navideños<i></i></span><span>Bodas<i></i></span><span>Quince años<i></i></span><span>Fiestas infantiles<i></i></span><span>Baby showers<i></i></span><span>Paquetes navideños<i></i></span><span>Bodas<i></i></span><span>Quince años<i></i></span><span>Fiestas infantiles<i></i></span><span>Baby showers<i></i></span><span>Paquetes navideños<i></i></span>
 </div></div>
 
 <section class="mani">
@@ -254,13 +259,13 @@ dialog img{max-width:100%;max-height:100%;object-fit:contain;border-radius:3px}
     <div class="g">
       <div>
         <div class="tag rv" style="color:var(--gold);margin-bottom:1.4rem">El lugar</div>
-        <h2 class="rv d1">Entre las montañas de Puriscal, su celebración tiene el mejor <em>fondo.</em></h2>
+        <h2 class="rv d1">Entre las montañas de Puriscal, con una <em>vista espectacular.</em></h2>
         <div class="side rv d2" style="margin-top:2.4rem">
-          <p>Rodeada de vegetación, con una terraza mirador para ceremonias, jardín y un salón con ventanales. Sus paquetes incluyen mobiliario, alimentación y coordinación para que usted solo disfrute.</p>
+          <p>A solo 1 hora de San José, rodeada de vegetación, se encuentra la Sala de Eventos La Zokola. Ofrece el servicio completo para que su evento sea una experiencia inolvidable.</p>
           <a class="pill dark" data-wa href="#">Preguntar por disponibilidad</a>
         </div>
       </div>
-      <div class="ph rv d1"><img src="img/g-baile.webp" alt="Pareja bailando frente a una cortina de luces dentro del salón" data-par="-0.06" loading="lazy" width="587" height="783"></div>
+      <div class="ph rv d1"><img src="img/g-baile.webp" alt="Pareja bailando frente a una cortina de luces" data-par="-0.06" loading="lazy" width="587" height="783"></div>
     </div>
     <div class="stats">
       <div class="rv"><b>1 h</b><span>desde San José</span></div>
@@ -272,13 +277,13 @@ dialog img{max-width:100%;max-height:100%;object-fit:contain;border-radius:3px}
 
 <section class="stack" id="celebraciones">
   <article class="panel">
-    <img src="img/bodas.webp" alt="Novios saliendo de la ceremonia entre pétalos, con el arco morado y las montañas detrás" loading="lazy" style="object-position:50% 40%">
+    <img src="img/bodas.webp" alt="Novios saliendo de la ceremonia entre pétalos, con las montañas detrás" loading="lazy" style="object-position:50% 40%">
     <div class="wrap in">
       <div class="n">01</div>
       <h3>Bodas</h3>
       <div class="row">
-        <p>Ceremonia en la terraza mirador, con arco, flores y las montañas como altar.</p>
-        <a class="pill" data-wa data-ev="una boda" href="#">Cotizar mi boda</a>
+        <p>Paquetes de boda a la medida, a 1 hora de San José.</p>
+        <a class="pill" data-wa data-ev="una boda" href="#">Consultar por mi boda</a>
       </div>
     </div>
   </article>
@@ -288,7 +293,7 @@ dialog img{max-width:100%;max-height:100%;object-fit:contain;border-radius:3px}
       <div class="n">02</div>
       <h3>Quince <em>años</em></h3>
       <div class="row">
-        <p>Un escenario natural para sus fotos y su fiesta, con paquetes pensados para este día.</p>
+        <p>Paquetes de quince años: Básico, Intermedio y Premium.</p>
         <a class="pill" data-wa data-ev="unos quince años" href="#">Consultar fecha</a>
       </div>
     </div>
@@ -297,10 +302,10 @@ dialog img{max-width:100%;max-height:100%;object-fit:contain;border-radius:3px}
     <img src="img/eventos.webp" alt="Arco hexagonal con cortina de luces y tela dorada para una celebración" loading="lazy" style="object-position:50% 50%">
     <div class="wrap in">
       <div class="n">03</div>
-      <h3>Cumpleaños y <em>más</em></h3>
+      <h3>Fiestas <em>y más</em></h3>
       <div class="row">
-        <p>Cumpleaños, graduaciones y celebraciones en un salón luminoso, con mobiliario y alimentación.</p>
-        <a class="pill" data-wa data-ev="una celebración" href="#">Reservar mi fecha</a>
+        <p>Fiestas infantiles, baby showers, primeras comuniones y paquetes navideños para empresas.</p>
+        <a class="pill" data-wa data-ev="una celebración" href="#">Consultar mi fecha</a>
       </div>
     </div>
   </article>
@@ -309,17 +314,31 @@ dialog img{max-width:100%;max-height:100%;object-fit:contain;border-radius:3px}
 <section class="pk" id="paquetes">
   <div class="wrap">
     <div class="head">
-      <div><div class="tag rv" style="color:var(--gold);margin-bottom:1.2rem">Paquetes</div><h2 class="rv d1">Escoja el paquete y nosotros nos <em>encargamos.</em></h2></div>
-      <p class="rv d2">Tres opciones, cada una incluye todo lo de la anterior. Escríbanos y le cotizamos según su fecha y la cantidad de invitados.</p>
+      <div><div class="tag rv" style="color:var(--gold);margin-bottom:1.2rem">Paquetes</div><h2 class="rv d1">Escoja su <em>paquete.</em></h2></div>
+      <p class="rv d2">Un juego de paquetes para bodas y otro para quince años. Cada paquete incluye al anterior. Consulte por WhatsApp o al 8345 0262.</p>
     </div>
-    <div class="cards">
-      <article class="card rv"><div class="no">01</div><h3>Básico</h3><ul><li>Uso de las instalaciones</li><li>Mobiliario</li><li>Vajilla y cristalería</li><li>Alimentación completa</li><li>Servicio de saloneros</li><li>Mantelería y servilletas de tela</li><li>Logística y coordinación de la recepción</li><li>Montaje y desmontaje</li></ul><a class="pill ghost" data-wa data-ev="el Paquete Básico" href="#">Cotizar este paquete</a></article>
-      <article class="card hl rv"><span class="flag">Más pedido</span><div class="no">02</div><h3>Intermedio</h3><div class="inc">Todo lo del Paquete Básico, más:</div><ul><li>Decoración</li><li>Animación con DJ y animador</li><li>Pastel de cumpleaños</li><li>Mesa dulce</li><li>Fotógrafo</li></ul><a class="pill" data-wa data-ev="el Paquete Intermedio" href="#">Cotizar este paquete</a></article>
-      <article class="card rv"><div class="no">03</div><h3>Premium</h3><div class="inc">Todo lo del Paquete Intermedio, más:</div><ul><li>Sillas Tiffany</li><li>Photobooth con impresiones instantáneas</li><li>Show con personajes Pillos CR</li><li>Show con robots LED</li><li>Carnaval</li><li>Juego de pólvora</li></ul><a class="pill ghost" data-wa data-ev="el Paquete Premium" href="#">Cotizar este paquete</a></article>
+    <div class="ptabs rv" role="tablist" aria-label="Tipo de evento">
+      <button type="button" role="tab" class="on" aria-selected="true" data-t="boda">Bodas</button>
+      <button type="button" role="tab" aria-selected="false" data-t="q15">Quince años</button>
     </div>
+    <div class="cards" data-set="boda">
+      <article class="card rv"><div class="no">01</div><h3>Básico</h3><ul><li>Uso de las instalaciones</li><li>Mobiliario</li><li>Vajilla y cristalería</li><li>Alimentación completa</li><li>Servicio de saloneros</li><li>Mantelería</li><li>Servilletas de tela</li><li>Logística y coordinación de la recepción</li><li>Montaje y desmontaje</li></ul><a class="pill ghost" data-wa data-ev="el Paquete Básico de boda" href="#">Cotizar este paquete</a></article>
+      <article class="card rv"><div class="no">02</div><h3>Intermedio</h3><div class="inc">Paquete Básico, más:</div><ul><li>Decoración</li><li>Animación dj y animador</li><li>Pastel de bodas</li><li>Bouquet para la novia</li><li>Boutonnier para el novio</li><li>Fotógrafo</li></ul><a class="pill ghost" data-wa data-ev="el Paquete Intermedio de boda" href="#">Cotizar este paquete</a></article>
+      <article class="card rv"><div class="no">03</div><h3>Premium</h3><div class="inc">Paquete Intermedio, más:</div><ul><li>Sillas Tiffany</li><li>Photobooth con impresiones instantáneas</li><li>Carnaval</li><li>Pólvora fría</li></ul><a class="pill ghost" data-wa data-ev="el Paquete Premium de boda" href="#">Cotizar este paquete</a></article>
+    </div>
+    <div class="cards" data-set="q15" hidden>
+      <article class="card rv"><div class="no">01</div><h3>Básico</h3><ul><li>Uso de las instalaciones</li><li>Mobiliario</li><li>Vajilla y cristalería</li><li>Alimentación completa</li><li>Servicio de saloneros</li><li>Mantelería</li><li>Servilletas de tela</li><li>Logística y coordinación de la recepción</li><li>Montaje y desmontaje</li></ul><a class="pill ghost" data-wa data-ev="el Paquete Básico de quince años" href="#">Cotizar este paquete</a></article>
+      <article class="card rv"><div class="no">02</div><h3>Intermedio</h3><div class="inc">Paquete Básico, más:</div><ul><li>Decoración</li><li>Animación dj y animador</li><li>Pastel de cumpleaños</li><li>Mesa dulce</li><li>Fotógrafo</li></ul><a class="pill ghost" data-wa data-ev="el Paquete Intermedio de quince años" href="#">Cotizar este paquete</a></article>
+      <article class="card rv"><div class="no">03</div><h3>Premium</h3><div class="inc">Paquete Intermedio, más:</div><ul><li>Sillas Tiffany</li><li>Photobooth con impresiones instantáneas</li><li>Show con personajes pillos Cr</li><li>Show con Robots Led</li><li>Carnaval</li><li>Juego de pólvora</li></ul><a class="pill ghost" data-wa data-ev="el Paquete Premium de quince años" href="#">Cotizar este paquete</a></article>
+    </div>
+    <script>
+    (function(){var tb=document.querySelectorAll('.ptabs button'),st=document.querySelectorAll('.cards[data-set]');
+    tb.forEach(function(b){b.addEventListener('click',function(){tb.forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
+    st.forEach(function(c){c.hidden=c.dataset.set!==b.dataset.t})})})})();
+    </script>
     <div class="nota rv">
-      <p>¿Quince años o un evento a su medida? También armamos paquetes para quinceañeras y celebraciones personalizadas.</p>
-      <a class="pill" data-wa data-ev="un paquete a mi medida" href="#">Pedir cotización</a>
+      <p>Paquetes de boda a la medida. Consulte por nuestros paquetes.</p>
+      <a class="pill" data-wa data-ev="un paquete" href="#">Consultar por WhatsApp</a>
     </div>
   </div>
 </section>
@@ -327,32 +346,20 @@ dialog img{max-width:100%;max-height:100%;object-fit:contain;border-radius:3px}
 <section class="space" id="galeria">
   <div class="wrap">
     <div class="head">
-      <div><div class="tag rv" style="color:var(--gold);margin-bottom:1.2rem">Galería</div><h2 class="rv d1">Terraza, jardín y <em>mucha luz.</em></h2></div>
+      <div><div class="tag rv" style="color:var(--gold);margin-bottom:1.2rem">Galería</div><h2 class="rv d1">Así celebran en <em>La Zokola.</em></h2></div>
       <p class="rv d2">Toque cualquier foto para verla en grande.</p>
     </div>
     <div class="bento" id="gal">
-      <button class="bt w rv" type="button"><img src="img/g-aereo.webp" alt="Terraza de ceremonias vista desde arriba, con arco morado, pétalos y sillas" loading="lazy"><span>La terraza</span></button>
-      <button class="bt rv" type="button"><img src="img/g-atardecer.webp" alt="Ceremonia al atardecer con luces colgantes y las montañas al fondo" loading="lazy"><span>Atardecer en la terraza</span></button>
+      <button class="bt w rv" type="button"><img src="img/g-aereo.webp" alt="Ceremonia vista desde arriba, con arco morado, pétalos y sillas" loading="lazy"><span>Ceremonia</span></button>
+      <button class="bt rv" type="button"><img src="img/g-atardecer.webp" alt="Ceremonia al atardecer con luces colgantes y las montañas al fondo" loading="lazy"><span>Atardecer</span></button>
       <button class="bt rv" type="button"><img src="img/g-novia.webp" alt="Novia caminando hacia el altar por el jardín" loading="lazy"><span>Hacia el altar</span></button>
       <button class="bt rv" type="button"><img src="img/g-mesa.webp" alt="Mesa con pastel y cupcakes decorados con musgo" loading="lazy"><span>Mesa dulce</span></button>
-      <button class="bt rv" type="button"><img src="img/g-mirador.webp" alt="Arco de flores con mesa y sillas blancas frente a las montañas" loading="lazy"><span>El mirador</span></button>
-      <button class="bt rv" type="button"><img src="img/g-entrada.webp" alt="Entrada del salón con puertas de madera y arco de flores" loading="lazy"><span>La entrada</span></button>
-      <button class="bt w rv" type="button"><img src="img/g-beso.webp" alt="Pareja besándose bajo un arco morado en la terraza" loading="lazy"><span>Ceremonia en la terraza</span></button>
+      <button class="bt rv" type="button"><img src="img/g-mirador.webp" alt="Arco de flores con mesa y sillas blancas frente a las montañas" loading="lazy"><span>Arco de flores</span></button>
+      <button class="bt rv" type="button"><img src="img/g-entrada.webp" alt="Entrada del salón con puertas de madera y arco de flores" loading="lazy"><span>Entrada del salón</span></button>
+      <button class="bt w rv" type="button"><img src="img/g-beso.webp" alt="Pareja besándose bajo un arco morado" loading="lazy"><span>Beso bajo el arco</span></button>
       <button class="bt rv" type="button"><img src="img/g-deco.webp" alt="Mesa dulce con arco de madera, flores y luces" loading="lazy"><span>Decoración</span></button>
-      <button class="bt rv" type="button"><img src="img/g-paisaje.webp" alt="Cielo azul y montañas verdes vistos desde la sala" loading="lazy"><span>El entorno</span></button>
-      <button class="bt rv" type="button"><img src="img/g-eventos.webp" alt="Mesa redonda con mantel negro, servilletas rosadas y arreglo de flores" loading="lazy"><span>Para sus eventos</span></button>
-    </div>
-  </div>
-</section>
-
-<section class="how" id="reservar">
-  <div class="wrap">
-    <div class="tag rv" style="color:var(--gold);margin-bottom:1.2rem">Cómo reservar</div>
-    <h2 class="rv d1">Tres pasos y su fecha queda <em style="color:var(--moss)">lista.</em></h2>
-    <div class="steps">
-      <div class="step rv"><div class="no">1</div><div><h3>Escríbanos</h3><p>Cuéntenos por WhatsApp qué celebra, la fecha y cuántos invitados esperan.</p></div></div>
-      <div class="step rv d1"><div class="no">2</div><div><h3>Escoja su paquete</h3><p>Le confirmamos disponibilidad y armamos juntos el paquete que mejor le calce.</p></div></div>
-      <div class="step rv d2"><div class="no">3</div><div><h3>Celebre</h3><p>Usted se encarga de la alegría; la terraza y el salón ya están esperando.</p></div></div>
+      <button class="bt rv" type="button"><img src="img/g-paisaje.webp" alt="Cielo azul y montañas verdes" loading="lazy"><span>Las montañas</span></button>
+      <button class="bt rv" type="button"><img src="img/g-eventos.webp" alt="Mesa redonda con mantel negro, servilletas rosadas y arreglo de flores" loading="lazy"><span>Mesa montada</span></button>
     </div>
   </div>
 </section>
@@ -362,7 +369,7 @@ dialog img{max-width:100%;max-height:100%;object-fit:contain;border-radius:3px}
   <div class="wrap in">
     <span class="tag">Su próxima celebración</span>
     <h2>¿Qué fecha <em>tiene en mente?</em></h2>
-    <p>Escríbanos y le respondemos por WhatsApp.</p>
+    <p>Consulte por nuestros paquetes. Tel. 8345 0262.</p>
     <a class="pill" data-wa href="#"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-.8.8a4 4 0 0 1-1.8-1.8l.8-.8-1-2z"/></svg>Escribir por WhatsApp</a>
   </div>
 </section>
@@ -373,7 +380,7 @@ dialog img{max-width:100%;max-height:100%;object-fit:contain;border-radius:3px}
       <div class="tag rv" style="color:var(--gold);margin-bottom:1.2rem">Ubicación</div>
       <h2 class="rv d1">A una hora de <em style="color:var(--moss)">San José.</em></h2>
       <dl class="rv d2">
-        <div><dt>Dirección</dt><dd>San Antonio de Puriscal, Charcón Río Viejo. 1.5 km al sureste de San Antonio hacia Charcón.</dd></div>
+        <div><dt>Dirección</dt><dd>San Antonio de Puriscal, Charcón Río Viejo (1.5 km al sureste hacia Charcón).</dd></div>
         <div><dt>WhatsApp</dt><dd>8345 0262</dd></div>
         <div><dt>Correo</dt><dd>lazokola01@gmail.com</dd></div>
         <div><dt>Redes</dt><dd>Facebook: Sala de eventos la Zokola · Instagram: eventos_lazokola</dd></div>

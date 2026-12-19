@@ -5,17 +5,22 @@
   'use strict';
 
   /* ---------- CONFIGURACIÓN (lo único que se cambia) ----------
-     Número de WhatsApp en formato internacional, sin "+" ni espacios.
-     DEMO: es un número de prueba. Reemplazar por el del negocio. */
-  var WA_NUMBER = '50670323812';
+     Número oficial de WhatsApp del negocio (8920 7038), en formato
+     internacional, sin "+" ni espacios. */
+  var WA_NUMBER = '50689207038';
 
   /* Mensajes predefinidos según el botón (data-wa="...") */
   var WA_MSG = {
     general: 'Hola, quiero consultar disponibilidad en La Quinta de las Flores.',
     hospedaje: 'Hola, me interesa el hospedaje en La Quinta de las Flores. Quiero consultar disponibilidad para ___ personas.',
+    cabanas: 'Hola, me interesa hospedarme en las cabañas de La Quinta de las Flores. Quiero consultar disponibilidad para ___ personas.',
+    casa: 'Hola, me interesa la casa grande de La Quinta de las Flores. Quiero consultar disponibilidad para ___ personas.',
+    'parejas-hospedaje': 'Hola, quiero consultar el hospedaje para parejas en La Quinta de las Flores.',
+    'parejas-pase': 'Hola, quiero consultar el pase del día para parejas en La Quinta de las Flores.',
+    catering: 'Hola, quiero cotizar el servicio de catering para un evento en La Quinta de las Flores.',
     salon: 'Hola, quiero cotizar el salón de eventos de La Quinta de las Flores para una actividad.',
     pase: 'Hola, quiero consultar por el pase del día en La Quinta de las Flores.',
-    alimentacion: 'Hola, quiero consultar las opciones de alimentación para mi actividad en La Quinta de las Flores.'
+    alimentacion: 'Hola, quiero consultar las opciones de alimentación para mi estadía en La Quinta de las Flores.'
   };
 
   var d = document;
@@ -177,6 +182,7 @@
 
   /* ---------- Galería: filtros ---------- */
   var items = $$('.gal__i');
+  var lbItems = $$('.gal__i, .cab-gal__i');
   $$('.filters button').forEach(function (b) {
     b.addEventListener('click', function () {
       $$('.filters button').forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-selected', 'false'); });
@@ -194,7 +200,11 @@
   /* ---------- Visor de fotos ---------- */
   var lb = $('#lb'), lbImg = $('#lbImg'), lbCap = $('#lbCap'), lbCount = $('#lbCount');
   var cur = 0, list = [], lastFocus = null;
-  function visible() { return items.filter(function (a) { return !a.hidden; }); }
+  /* La lista del visor es la del grupo (galería general o cabañas) de la foto abierta */
+  function visible(a) {
+    var g = a.closest('[data-lbgroup]');
+    return lbItems.filter(function (x) { return x.closest('[data-lbgroup]') === g && !x.hidden; });
+  }
   function show(i) {
     cur = (i + list.length) % list.length;
     var a = list[cur];
@@ -207,7 +217,7 @@
     lbCount.textContent = (cur + 1) + ' / ' + list.length;
   }
   function openLb(a) {
-    list = visible(); lastFocus = d.activeElement;
+    list = visible(a); lastFocus = d.activeElement;
     lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
     d.body.style.overflow = 'hidden';
     show(list.indexOf(a));
@@ -218,7 +228,7 @@
     d.body.style.overflow = '';
     if (lastFocus) lastFocus.focus();
   }
-  items.forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); openLb(a); }); });
+  lbItems.forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); openLb(a); }); });
   $('#lbX').addEventListener('click', closeLb);
   $('#lbP').addEventListener('click', function () { show(cur - 1); });
   $('#lbN').addEventListener('click', function () { show(cur + 1); });

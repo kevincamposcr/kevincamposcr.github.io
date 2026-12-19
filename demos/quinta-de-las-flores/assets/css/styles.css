@@ -120,7 +120,7 @@ h1 em,h2 em,.brand em,.band__q em,.intro p em{font-style:italic;font-weight:400;
 .btn--header::before{background:var(--rose)}
 .burger{margin-left:auto;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line)}
 .burger .ic{width:22px;height:22px}
-@media (min-width:1120px){
+@media (min-width:1200px){
   .nav{display:flex}
   .burger{display:none}
 }
@@ -133,10 +133,10 @@ h1 em,h2 em,.brand em,.band__q em,.intro p em{font-style:italic;font-weight:400;
 .menu.open{clip-path:circle(150% at calc(100% - 48px) 48px);visibility:visible;transition:clip-path .8s var(--ease)}
 .menu__x{position:absolute;top:22px;right:var(--pad);width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line-l);border-radius:50%}
 .menu nav{display:grid;gap:6px}
-.menu nav a{display:flex;align-items:baseline;gap:18px;font-family:var(--serif);font-size:clamp(2rem,9vw,3rem);line-height:1.2;opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.menu nav a{display:flex;align-items:baseline;gap:18px;font-family:var(--serif);font-size:clamp(1.7rem,7vw,2.6rem);line-height:1.2;opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .menu nav a span{font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;color:var(--brass-l)}
 .menu.open nav a{opacity:1;transform:none}
-.menu.open nav a:nth-child(1){transition-delay:.25s}.menu.open nav a:nth-child(2){transition-delay:.31s}.menu.open nav a:nth-child(3){transition-delay:.37s}.menu.open nav a:nth-child(4){transition-delay:.43s}.menu.open nav a:nth-child(5){transition-delay:.49s}.menu.open nav a:nth-child(6){transition-delay:.55s}
+.menu.open nav a:nth-child(1){transition-delay:.25s}.menu.open nav a:nth-child(2){transition-delay:.31s}.menu.open nav a:nth-child(3){transition-delay:.37s}.menu.open nav a:nth-child(4){transition-delay:.43s}.menu.open nav a:nth-child(5){transition-delay:.49s}.menu.open nav a:nth-child(6){transition-delay:.55s}.menu.open nav a:nth-child(7){transition-delay:.61s}.menu.open nav a:nth-child(8){transition-delay:.67s}
 .menu .btn{align-self:flex-start}
 
 /* ---------- Imágenes con paralaje (sobredimensionadas para no dejar bordes) ---------- */
@@ -224,7 +224,7 @@ h1 em,h2 em,.brand em,.band__q em,.intro p em{font-style:italic;font-weight:400;
 .card__body .ic{grid-row:span 2;grid-column:3;width:44px;height:44px;padding:12px;border:1px solid var(--line);border-radius:50%;transition:background .4s var(--ease),color .4s var(--ease),transform .4s var(--ease)}
 .card:hover .card__body .ic{background:var(--forest);color:var(--cream);transform:rotate(45deg)}
 @media (min-width:600px){.cards{grid-template-columns:1fr 1fr}}
-@media (min-width:1100px){.cards{grid-template-columns:repeat(4,1fr);gap:26px}.card__body b{font-size:1.5rem}}
+@media (min-width:1000px){.cards{grid-template-columns:repeat(3,1fr);gap:34px 30px}.card__body b{font-size:1.65rem}}
 
 /* ---------- Componentes de ficha ---------- */
 .feat{display:grid;gap:0;margin:34px 0 38px;border-top:1px solid var(--line)}
@@ -295,16 +295,8 @@ h1 em,h2 em,.brand em,.band__q em,.intro p em{font-style:italic;font-weight:400;
 
 /* ---------- 04 Alimentación ---------- */
 .food{background:var(--sand)}
-.food__grid{display:grid;gap:60px;align-items:center}
-.food__copy h2{margin-bottom:26px}
 .feat--plain{border-color:rgba(16,36,29,.18)}
 .feat--plain li{border-color:rgba(16,36,29,.18)}
-.food__media{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
-.food__media figure{overflow:hidden;border-radius:4px;background:var(--cream)}
-.food__media img{width:100%;height:100%;object-fit:cover}
-.food__a{aspect-ratio:3/4}
-.food__b{aspect-ratio:3/4;margin-top:15%}
-@media (min-width:900px){.food__grid{grid-template-columns:1.05fr .95fr;gap:96px}.food__media{order:-1}}
 
 /* ---------- Banda del entorno ---------- */
 .band{position:relative;min-height:clamp(380px,62vh,640px);display:grid;place-items:center;overflow:hidden;color:var(--cream);text-align:center}
@@ -335,7 +327,7 @@ h1 em,h2 em,.brand em,.band__q em,.intro p em{font-style:italic;font-weight:400;
 @media (hover:none){.gal__cap{display:none}}
 
 /* ---------- Visor ---------- */
-.lb{position:fixed;inset:0;z-index:300;background:rgba(8,20,15,.95);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:20px;opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility 0s linear .4s}
+.lb{position:fixed;inset:0;z-index:300;background:#08140f;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:20px;opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility 0s linear .4s}
 .lb.open{opacity:1;visibility:visible;transition:opacity .4s var(--ease)}
 .lb__fig{display:grid;justify-items:center;gap:14px;min-width:0}
 .lb__fig img{max-width:100%;max-height:78vh;width:auto;height:auto;object-fit:contain;border-radius:3px;transition:opacity .3s}
@@ -430,3 +422,52 @@ h1 em,h2 em,.brand em,.band__q em,.intro p em{font-style:italic;font-weight:400;
   .js .reveal,.js .reveal-img img,.split .wi{opacity:1;transform:none;clip-path:none;scale:1}
   .intro{display:none!important}
 }
+
+/* ---------- Espacios para fotos pendientes ---------- */
+.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;background:var(--cream);border:1.5px dashed rgba(16,36,29,.32);color:var(--moss);overflow:hidden}
+.ph .ic{width:34px;height:34px;color:var(--brass)}
+.ph span{font-size:.74rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;line-height:1.5;max-width:22ch}
+.ph--dark{background:rgba(244,239,228,.06);border-color:rgba(244,239,228,.4);color:var(--cream)}
+.ph--dark .ic{color:var(--brass-l)}
+
+/* ---------- 01 Cabañas: galería conjunta ---------- */
+.cab-gal{columns:2;column-gap:12px}
+.cab-gal__i{display:block;margin-bottom:12px;break-inside:avoid;overflow:hidden;border-radius:4px;background:var(--sand);cursor:zoom-in}
+.cab-gal__i img{width:100%;height:auto;transition:transform 1.2s var(--ease)}
+.cab-gal__i:hover img{transform:scale(1.04)}
+.cab-gal__note{margin-top:6px;font-size:.84rem;color:rgba(16,36,29,.62)}
+
+/* ---------- 02 Casa grande ---------- */
+.house{background:var(--cream)}
+.house__media .day__a{aspect-ratio:5/4}
+.house .day__b.ph{border:8px solid var(--cream);border-radius:6px;background:var(--sand);gap:8px;padding:14px}
+.house .day__b.ph .ic{width:28px;height:28px}
+.house .day__b.ph span{font-size:.66rem;letter-spacing:.1em}
+.house .feat li:last-child{border-bottom:1px solid var(--line)}
+
+/* ---------- 04 enlace a parejas ---------- */
+.more{margin-top:22px;font-size:.92rem;color:rgba(16,36,29,.72)}
+.more a{color:var(--rose);border-bottom:1px solid currentColor;padding-bottom:1px}
+
+/* ---------- 05 Parejas ---------- */
+.couples{background:var(--paper)}
+.couples .ticket{background:var(--cream);margin-top:30px}
+.couples__btns{display:flex;flex-wrap:wrap;gap:12px}
+.duo{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:start}
+.duo__a{position:relative;aspect-ratio:3/4.2;overflow:hidden;border-radius:4px;background:var(--sand)}
+.duo__a img{width:100%;height:100%;object-fit:cover}
+.duo__b{aspect-ratio:3/4;margin-top:22%;border-radius:4px}
+@media (min-width:900px){.couples__grid{align-items:center}}
+
+/* ---------- 06 Alimentación: huéspedes y catering ---------- */
+.food__head{max-width:640px;margin-bottom:clamp(40px,6vw,72px)}
+.food__head h2{margin-bottom:24px}
+.food__two{display:grid;gap:56px}
+.foodcard{display:flex;flex-direction:column;align-items:flex-start}
+.foodcard__img{width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:4px;background:var(--cream);margin-bottom:28px}
+.foodcard__img img{width:100%;height:100%;object-fit:cover}
+.foodcard h3{font-size:clamp(1.9rem,3.2vw,2.5rem);margin-bottom:14px}
+.foodcard__p{font-weight:300;max-width:46ch;color:rgba(16,36,29,.82)}
+.foodcard .feat{width:100%;margin:26px 0 32px}
+.foodcard .btn{margin-top:auto}
+@media (min-width:900px){.food__two{grid-template-columns:1fr 1fr;gap:72px}}

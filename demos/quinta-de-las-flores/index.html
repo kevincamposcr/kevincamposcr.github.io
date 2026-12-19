@@ -26,6 +26,8 @@
   "name": "La Quinta de las Flores",
   "description": "Hospedaje, pase del día, salón de eventos y alimentación en un espacio privado en Cartago, Costa Rica.",
   "address": { "@type": "PostalAddress", "addressLocality": "Palo Verde", "addressRegion": "Cartago", "addressCountry": "CR" },
+  "telephone": "+50689207038",
+  "geo": { "@type": "GeoCoordinates", "latitude": 9.7853087, "longitude": -83.9477155 },
   "sameAs": ["https://www.facebook.com/p/La-Quinta-de-las-Flores-100089058352882/"]
 }
 </script>
@@ -64,6 +66,7 @@
     <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9 10c0 3 2 5 5 5l1.4-1.5-2-1-1 .8c-.8-.4-1.5-1.1-1.9-1.9l.8-1-1-2Z"/></g></symbol>
     <symbol id="i-facebook" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></g></symbol>
     <symbol id="i-nav" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></g></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3.5"/></g></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></g></symbol>
   </defs>
 </svg>
@@ -78,7 +81,7 @@
 
 <!-- ===== AVISO DE DEMO (se puede cerrar) ===== -->
 <div class="notice" id="notice" role="note">
-  <p><strong>Propuesta demostrativa.</strong> <span class="n-long">Diseño preliminar para La Quinta de las Flores. El botón de WhatsApp usa un número de prueba; en la versión final se conecta con el número oficial del negocio.</span><span class="n-short">WhatsApp de prueba hasta conectar el número oficial.</span></p>
+  <p><strong>Propuesta demostrativa.</strong> <span class="n-long">Diseño preliminar para La Quinta de las Flores. Los espacios marcados esperan las fotos del negocio y los datos se revisan juntos antes de publicar.</span><span class="n-short">Fotos y datos por revisar antes de publicar.</span></p>
   <button type="button" class="notice__x" id="noticeX" aria-label="Cerrar aviso"><svg class="ic"><use href="#i-x"/></svg></button>
 </div>
 
@@ -90,14 +93,15 @@
       <span class="brand__txt">La Quinta <em>de las Flores</em></span>
     </a>
     <nav class="nav" aria-label="Principal">
-      <a href="#hospedaje">Hospedaje</a>
-      <a href="#salon">Salón de eventos</a>
+      <a href="#cabanas">Cabañas</a>
+      <a href="#casa-grande">Casa grande</a>
+      <a href="#salon">Salón</a>
       <a href="#pases">Pases del día</a>
+      <a href="#parejas">Parejas</a>
       <a href="#alimentacion">Alimentación</a>
-      <a href="#galeria">Galería</a>
       <a href="#ubicacion">Ubicación</a>
     </nav>
-    <a class="btn btn--sm btn--header wa" data-wa="general" href="https://wa.me/50670323812" target="_blank" rel="noopener">
+    <a class="btn btn--sm btn--header wa" data-wa="general" href="https://wa.me/50689207038" target="_blank" rel="noopener">
       <span>Consultar fecha</span>
     </a>
     <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
@@ -110,14 +114,16 @@
 <div class="menu" id="menu" aria-hidden="true">
   <button class="menu__x" id="menuX" type="button" aria-label="Cerrar menú"><svg class="ic"><use href="#i-x"/></svg></button>
   <nav aria-label="Móvil">
-    <a href="#hospedaje"><span>01</span>Hospedaje</a>
-    <a href="#salon"><span>02</span>Salón de eventos</a>
-    <a href="#pases"><span>03</span>Pases del día</a>
-    <a href="#alimentacion"><span>04</span>Alimentación</a>
-    <a href="#galeria"><span>05</span>Galería</a>
-    <a href="#ubicacion"><span>06</span>Ubicación</a>
+    <a href="#cabanas"><span>01</span>Cabañas</a>
+    <a href="#casa-grande"><span>02</span>Casa grande</a>
+    <a href="#salon"><span>03</span>Salón de eventos</a>
+    <a href="#pases"><span>04</span>Pases del día</a>
+    <a href="#parejas"><span>05</span>Parejas</a>
+    <a href="#alimentacion"><span>06</span>Alimentación</a>
+    <a href="#galeria"><span>07</span>Galería</a>
+    <a href="#ubicacion"><span>08</span>Ubicación</a>
   </nav>
-  <a class="btn btn--light wa" data-wa="general" href="https://wa.me/50670323812" target="_blank" rel="noopener"><span>Escribir por WhatsApp</span></a>
+  <a class="btn btn--light wa" data-wa="general" href="https://wa.me/50689207038" target="_blank" rel="noopener"><span>Escribir por WhatsApp</span></a>
 </div>
 
 <main id="inicio">
@@ -130,7 +136,7 @@
       <h1 class="split">Celebra y descansa en un rincón <em>solo para tu grupo</em></h1>
       <p class="hero__lead reveal" style="--d:.5s">Hospedaje, pase del día y salón de eventos con piscina privada, rodeados de las montañas de Cartago.</p>
       <div class="hero__cta reveal" style="--d:.65s">
-        <a class="btn btn--solid wa" data-wa="general" href="https://wa.me/50670323812" target="_blank" rel="noopener"><span>Consultar fecha</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--solid wa" data-wa="general" href="https://wa.me/50689207038" target="_blank" rel="noopener"><span>Consultar fecha</span><svg class="ic"><use href="#i-arrow"/></svg></a>
         <a class="btn btn--ghost" href="#espacios"><span>Ver los espacios</span></a>
       </div>
     </div>
@@ -163,16 +169,20 @@
 <!-- ===== CINTA ===== -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker__track">
-    <span>Hospedaje</span><svg class="ic"><use href="#i-flower"/></svg>
-    <span>Pase del día</span><svg class="ic"><use href="#i-flower"/></svg>
+    <span>Cabañas</span><svg class="ic"><use href="#i-flower"/></svg>
+    <span>Casa grande</span><svg class="ic"><use href="#i-flower"/></svg>
     <span>Salón de eventos</span><svg class="ic"><use href="#i-flower"/></svg>
+    <span>Pase del día</span><svg class="ic"><use href="#i-flower"/></svg>
+    <span>Parejas</span><svg class="ic"><use href="#i-flower"/></svg>
     <span>Alimentación</span><svg class="ic"><use href="#i-flower"/></svg>
     <span>Piscina privada</span><svg class="ic"><use href="#i-flower"/></svg>
     <span>Terraza y pérgola</span><svg class="ic"><use href="#i-flower"/></svg>
     <span>Mesa de billar</span><svg class="ic"><use href="#i-flower"/></svg>
-    <span>Hospedaje</span><svg class="ic"><use href="#i-flower"/></svg>
-    <span>Pase del día</span><svg class="ic"><use href="#i-flower"/></svg>
+    <span>Cabañas</span><svg class="ic"><use href="#i-flower"/></svg>
+    <span>Casa grande</span><svg class="ic"><use href="#i-flower"/></svg>
     <span>Salón de eventos</span><svg class="ic"><use href="#i-flower"/></svg>
+    <span>Pase del día</span><svg class="ic"><use href="#i-flower"/></svg>
+    <span>Parejas</span><svg class="ic"><use href="#i-flower"/></svg>
     <span>Alimentación</span><svg class="ic"><use href="#i-flower"/></svg>
     <span>Piscina privada</span><svg class="ic"><use href="#i-flower"/></svg>
     <span>Terraza y pérgola</span><svg class="ic"><use href="#i-flower"/></svg>
@@ -193,68 +203,108 @@
       <p class="lead reveal">La Quinta de las Flores es un espacio privado en las montañas de Palo Verde, Cartago, pensado para tus actividades y para descansar. La piscina es privada y exclusiva para tu grupo, rodeada de amplias zonas verdes.</p>
       <dl class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">
         <div class="reveal" style="--d:.1s"><dt><span data-count="27">27</span></dt><dd>personas como máximo en hospedaje</dd></div>
-        <div class="reveal" style="--d:.2s"><dt><span data-count="4">4</span></dt><dd>formas de disfrutar la quinta</dd></div>
+        <div class="reveal" style="--d:.2s"><dt><span data-count="6">6</span></dt><dd>formas de disfrutar la quinta</dd></div>
       </dl>
     </div>
   </div>
 </section>
 
-<!-- ===== CUATRO ESPACIOS ===== -->
+<!-- ===== ESPACIOS ===== -->
 <section class="section spaces" id="espacios">
   <div class="wrap">
     <header class="sec-head">
       <p class="eyebrow reveal"><span class="eyebrow__line"></span>Nuestros espacios</p>
-      <h2 class="reveal">Cuatro formas de <em>vivir La Quinta</em></h2>
+      <h2 class="reveal">Elige cómo <em>vivir La Quinta</em></h2>
     </header>
     <ul class="cards">
-      <li class="reveal" style="--d:0s"><a href="#hospedaje" class="card">
+      <li class="reveal" style="--d:0s"><a href="#cabanas" class="card">
         <span class="card__img"><img src="assets/img/q271.webp" width="768" height="960" alt="Cabaña de techo verde sobre la ladera" loading="lazy"></span>
-        <span class="card__body"><i>01</i><b>Hospedaje</b><small>Cabañas y casa grande</small><svg class="ic"><use href="#i-arrow-ur"/></svg></span>
+        <span class="card__body"><i>01</i><b>Cabañas</b><small>Asignadas según disponibilidad</small><svg class="ic"><use href="#i-arrow-ur"/></svg></span>
       </a></li>
-      <li class="reveal" style="--d:.1s"><a href="#salon" class="card">
+      <li class="reveal" style="--d:.1s"><a href="#casa-grande" class="card">
+        <span class="card__img"><img src="assets/img/q008.webp" width="1222" height="893" alt="Jardín y pérgola blanca frente a la casa grande" loading="lazy"></span>
+        <span class="card__body"><i>02</i><b>Casa grande</b><small>Hasta 27 personas</small><svg class="ic"><use href="#i-arrow-ur"/></svg></span>
+      </a></li>
+      <li class="reveal" style="--d:.2s"><a href="#salon" class="card">
         <span class="card__img"><img src="assets/img/q172.webp" width="768" height="960" alt="Mesas del salón con sillas blancas y lazos dorados" loading="lazy"></span>
-        <span class="card__body"><i>02</i><b>Salón de eventos</b><small>Con piscina temperada</small><svg class="ic"><use href="#i-arrow-ur"/></svg></span>
+        <span class="card__body"><i>03</i><b>Salón de eventos</b><small>Con piscina temperada</small><svg class="ic"><use href="#i-arrow-ur"/></svg></span>
       </a></li>
-      <li class="reveal" style="--d:.2s"><a href="#pases" class="card">
+      <li class="reveal" style="--d:0s"><a href="#pases" class="card">
         <span class="card__img"><img src="assets/img/q186.webp" width="960" height="540" alt="Piscina con flotadores y baranda de madera" loading="lazy"></span>
-        <span class="card__body"><i>03</i><b>Pases del día</b><small>Piscina solo para tu grupo</small><svg class="ic"><use href="#i-arrow-ur"/></svg></span>
+        <span class="card__body"><i>04</i><b>Pases del día</b><small>Piscina solo para tu grupo</small><svg class="ic"><use href="#i-arrow-ur"/></svg></span>
       </a></li>
-      <li class="reveal" style="--d:.3s"><a href="#alimentacion" class="card">
+      <li class="reveal" style="--d:.1s"><a href="#parejas" class="card">
+        <span class="card__img"><img src="assets/img/q312.webp" width="960" height="720" alt="Balcón de una cabaña con vista al bosque" loading="lazy"></span>
+        <span class="card__body"><i>05</i><b>Parejas</b><small>Hospedaje y pase del día</small><svg class="ic"><use href="#i-arrow-ur"/></svg></span>
+      </a></li>
+      <li class="reveal" style="--d:.2s"><a href="#alimentacion" class="card">
         <span class="card__img"><img src="assets/img/q202.webp" width="960" height="720" alt="Mesa de frutas y bocas para una celebración" loading="lazy"></span>
-        <span class="card__body"><i>04</i><b>Alimentación</b><small>Servicio de catering</small><svg class="ic"><use href="#i-arrow-ur"/></svg></span>
+        <span class="card__body"><i>06</i><b>Alimentación</b><small>Para huéspedes y catering</small><svg class="ic"><use href="#i-arrow-ur"/></svg></span>
       </a></li>
     </ul>
   </div>
 </section>
 
-<!-- ===== 01 HOSPEDAJE ===== -->
-<section class="section lodging" id="hospedaje">
+<!-- ===== 01 CABAÑAS ===== -->
+<section class="section lodging" id="cabanas">
   <div class="wrap split-sec">
     <div class="split-sec__copy sticky">
-      <p class="eyebrow reveal"><span class="eyebrow__num">01</span><span class="eyebrow__line"></span>Hospedaje</p>
+      <p class="eyebrow reveal"><span class="eyebrow__num">01</span><span class="eyebrow__line"></span>Cabañas</p>
       <h2 class="reveal">Despierta entre <em>montañas</em></h2>
-      <p class="lead reveal">Cabañas privadas y una casa grande para grupos de 2 hasta 27 personas, rodeadas de naturaleza y con la piscina a tu disposición.</p>
+      <p class="lead reveal">Cabañas privadas rodeadas de naturaleza, con la piscina a tu disposición. La cabaña se asigna según la disponibilidad de tu fecha y la cantidad de huéspedes.</p>
       <ul class="feat reveal">
-        <li><svg class="ic"><use href="#i-home"/></svg><span><b>Casa grande</b>Hasta 27 personas, con piscina temperada, mesa de billar y pantalla</span></li>
+        <li><svg class="ic"><use href="#i-calendar"/></svg><span><b>Asignación según tu grupo</b>Te confirmamos cuál cabaña te toca al consultar fecha y número de personas</span></li>
         <li><svg class="ic"><use href="#i-bed"/></svg><span><b>Cabañas privadas</b>Equipadas y con balcón</span></li>
         <li><svg class="ic"><use href="#i-pool"/></svg><span><b>Piscina privada</b>Solo para tu grupo durante la estadía</span></li>
         <li><svg class="ic"><use href="#i-mountain"/></svg><span><b>Vista a la montaña</b>Terrazas, balcones y jardines</span></li>
       </ul>
-      <a class="btn btn--solid wa reveal" data-wa="hospedaje" href="https://wa.me/50670323812" target="_blank" rel="noopener"><span>Consultar hospedaje</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--solid wa reveal" data-wa="cabanas" href="https://wa.me/50689207038" target="_blank" rel="noopener"><span>Consultar cabañas</span><svg class="ic"><use href="#i-arrow"/></svg></a>
     </div>
-    <div class="mosaic">
-      <figure class="mosaic__a reveal-img"><img src="assets/img/q090.webp" width="1222" height="1528" alt="Cabaña de techo inclinado entre árboles" loading="lazy" data-parallax="0.05"></figure>
-      <figure class="mosaic__b reveal-img" style="--d:.15s"><img src="assets/img/q240.webp" width="960" height="669" alt="Sala de la cabaña con sofá y cocineta frente al bosque" loading="lazy"></figure>
-      <figure class="mosaic__c reveal-img" style="--d:.3s"><img src="assets/img/q288.webp" width="960" height="540" alt="Cabaña de techo verde rodeada de vegetación" loading="lazy"></figure>
+    <div class="cab-gal-wrap reveal">
+      <div class="cab-gal" data-lbgroup="cabanas" aria-label="Galería conjunta de las cabañas">
+        <a href="assets/img/q090.webp" class="cab-gal__i" data-cap="Cabaña entre montañas"><img src="assets/img/q090.webp" width="1222" height="1528" alt="Cabaña de techo inclinado entre árboles, con las montañas de fondo" loading="lazy"></a>
+        <a href="assets/img/q271.webp" class="cab-gal__i" data-cap="Cabaña de techo verde"><img src="assets/img/q271.webp" width="768" height="960" alt="Cabaña de techo verde sobre la ladera" loading="lazy"></a>
+        <a href="assets/img/q240.webp" class="cab-gal__i" data-cap="Sala de la cabaña"><img src="assets/img/q240.webp" width="960" height="669" alt="Sala de la cabaña con sofá y cocineta frente al bosque" loading="lazy"></a>
+        <a href="assets/img/q123.webp" class="cab-gal__i" data-cap="Cabaña junto al sendero"><img src="assets/img/q123.webp" width="622" height="640" alt="Cabaña de techo verde junto a un sendero de cemento" loading="lazy"></a>
+        <a href="assets/img/q288.webp" class="cab-gal__i" data-cap="Cabaña en la ladera"><img src="assets/img/q288.webp" width="960" height="540" alt="Cabaña de techo verde rodeada de vegetación" loading="lazy"></a>
+        <a href="assets/img/q310.webp" class="cab-gal__i" data-cap="Interior con balcón"><img src="assets/img/q310.webp" width="960" height="720" alt="Interior de la cabaña con sofá y ventanal al balcón" loading="lazy"></a>
+        <a href="assets/img/q246.webp" class="cab-gal__i" data-cap="Cabaña y jardín"><img src="assets/img/q246.webp" width="960" height="720" alt="Cabaña con jardín y árboles" loading="lazy"></a>
+        <a href="assets/img/q312.webp" class="cab-gal__i" data-cap="Balcón con vista"><img src="assets/img/q312.webp" width="960" height="720" alt="Balcón de la cabaña con baranda y vista al bosque" loading="lazy"></a>
+        <a href="assets/img/q311.webp" class="cab-gal__i" data-cap="Vista desde la cabaña"><img src="assets/img/q311.webp" width="960" height="720" alt="Vista al valle desde el ventanal de la cabaña" loading="lazy"></a>
+      </div>
+      <p class="cab-gal__note">Una sola galería para todas las cabañas. Toca una foto para ampliarla.</p>
     </div>
   </div>
 </section>
 
-<!-- ===== 02 SALÓN DE EVENTOS ===== -->
+<!-- ===== 02 CASA GRANDE ===== -->
+<section class="section house" id="casa-grande">
+  <div class="wrap day__grid">
+    <div class="day__media house__media">
+      <figure class="day__a reveal-img"><img src="assets/img/q008.webp" width="1222" height="893" alt="Jardín y pérgola blanca frente a la casa grande" loading="lazy"></figure>
+      <!-- FOTO PENDIENTE: reemplazar este bloque .ph por la foto de la casa grande que envíe la clienta -->
+      <figure class="day__b ph" role="img" aria-label="Espacio reservado para una foto de la casa grande"><svg class="ic"><use href="#i-camera"/></svg><span>Foto de la casa grande por agregar</span></figure>
+    </div>
+    <div class="day__copy">
+      <p class="eyebrow reveal"><span class="eyebrow__num">02</span><span class="eyebrow__line"></span>Casa grande</p>
+      <h2 class="reveal">Una casa para <em>todo el grupo</em></h2>
+      <p class="lead reveal">Hospedaje para grupos grandes, de hasta 27 personas, con espacio para compartir, jugar y disfrutar la piscina juntos.</p>
+      <ul class="feat reveal">
+        <li><svg class="ic"><use href="#i-users"/></svg><span><b>Hasta 27 personas</b>Para familias y grupos grandes</span></li>
+        <li><svg class="ic"><use href="#i-billiard"/></svg><span><b>Mesa de billar</b>Para pasar el rato en grupo</span></li>
+        <li><svg class="ic"><use href="#i-screen"/></svg><span><b>Pantalla de 65 pulgadas</b>Para ver películas o partidos</span></li>
+        <li><svg class="ic"><use href="#i-thermo"/></svg><span><b>Piscina temperada</b>Privada, solo para tu grupo</span></li>
+      </ul>
+      <a class="btn btn--solid wa reveal" data-wa="casa" href="https://wa.me/50689207038" target="_blank" rel="noopener"><span>Consultar casa grande</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03 SALÓN DE EVENTOS ===== -->
 <section class="section hall" id="salon">
   <div class="wrap hall__head">
     <div>
-      <p class="eyebrow reveal"><span class="eyebrow__num">02</span><span class="eyebrow__line"></span>Salón de eventos</p>
+      <p class="eyebrow reveal"><span class="eyebrow__num">03</span><span class="eyebrow__line"></span>Salón de eventos</p>
       <h2 class="reveal">Un salón para <em>celebrar en grande</em></h2>
     </div>
     <div>
@@ -269,6 +319,8 @@
       <figure><img src="assets/img/q232.webp" width="768" height="960" alt="Mesa preparada junto a los ventanales del salón" loading="lazy"><figcaption>Mesa lista para celebrar</figcaption></figure>
       <figure><img src="assets/img/q124.webp" width="1224" height="889" alt="Rancho de madera con barra y vista a la montaña" loading="lazy"><figcaption>Rancho con vista</figcaption></figure>
       <figure><img src="assets/img/q233.webp" width="960" height="720" alt="Salón armado para una cena de fin de año" loading="lazy"><figcaption>Cena de fin de año</figcaption></figure>
+      <!-- FOTOS PENDIENTES: agregar aquí más fotos del salón que envíe la clienta -->
+      <figure class="ph ph--dark" role="img" aria-label="Espacio reservado para más fotos del salón"><svg class="ic"><use href="#i-camera"/></svg><span>Más fotos del salón por agregar</span></figure>
     </div>
     <div class="rail-ctrl wrap">
       <div class="rail-bar"><span id="railBar"></span></div>
@@ -288,12 +340,12 @@
       <li><svg class="ic"><use href="#i-music"/></svg>Animación y discomóvil</li>
     </ul>
     <div class="hall__cta reveal">
-      <a class="btn btn--light wa" data-wa="salon" href="https://wa.me/50670323812" target="_blank" rel="noopener"><span>Cotizar mi evento</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--light wa" data-wa="salon" href="https://wa.me/50689207038" target="_blank" rel="noopener"><span>Cotizar mi evento</span><svg class="ic"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 </section>
 
-<!-- ===== 03 PASES DEL DÍA ===== -->
+<!-- ===== 04 PASES DEL DÍA ===== -->
 <section class="section day" id="pases">
   <div class="wrap day__grid">
     <div class="day__media">
@@ -301,7 +353,7 @@
       <figure class="day__b reveal-img" style="--d:.2s"><img src="assets/img/q186.webp" width="960" height="540" alt="Piscina con flotadores y baranda de madera" loading="lazy"></figure>
     </div>
     <div class="day__copy">
-      <p class="eyebrow reveal"><span class="eyebrow__num">03</span><span class="eyebrow__line"></span>Pases del día</p>
+      <p class="eyebrow reveal"><span class="eyebrow__num">04</span><span class="eyebrow__line"></span>Pases del día</p>
       <h2 class="reveal">Un día completo, <em>solo para ustedes</em></h2>
       <p class="lead reveal">Llegan, se instalan y disfrutan del día sin compartir la piscina con nadie más. Ideal para familias, cumpleaños y grupos de amigos.</p>
       <blockquote class="pull reveal">No es una piscina pública.</blockquote>
@@ -310,28 +362,66 @@
         <div><svg class="ic"><use href="#i-users"/></svg><span><small>Grupos</small><b>De 2 hasta 27 personas</b></span></div>
         <div><svg class="ic"><use href="#i-lock"/></svg><span><small>Uso de la piscina</small><b>Exclusivo para tu grupo</b></span></div>
       </div>
-      <a class="btn btn--solid wa reveal" data-wa="pase" href="https://wa.me/50670323812" target="_blank" rel="noopener"><span>Reservar pase del día</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--solid wa reveal" data-wa="pase" href="https://wa.me/50689207038" target="_blank" rel="noopener"><span>Reservar pase del día</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+      <p class="more reveal">¿Van solo dos? <a href="#parejas">Mira la opción para parejas</a></p>
     </div>
   </div>
 </section>
 
-<!-- ===== 04 ALIMENTACIÓN ===== -->
-<section class="section food" id="alimentacion">
-  <div class="wrap food__grid">
-    <div class="food__copy">
-      <p class="eyebrow reveal"><span class="eyebrow__num">04</span><span class="eyebrow__line"></span>Alimentación</p>
-      <h2 class="reveal">Buena mesa para <em>tu grupo</em></h2>
-      <p class="lead reveal">Catering y opciones de alimentación para tu celebración, según el tipo de evento y la cantidad de personas.</p>
-      <ul class="feat feat--plain reveal">
-        <li><svg class="ic"><use href="#i-utensils"/></svg><span><b>Servicio de catering</b>Alimentación para tu actividad</span></li>
-        <li><svg class="ic"><use href="#i-gift"/></svg><span><b>Decoración</b>Para cumpleaños y celebraciones</span></li>
-        <li><svg class="ic"><use href="#i-check"/></svg><span><b>Opciones según tu evento</b>Consulta lo disponible para tu fecha</span></li>
-      </ul>
-      <a class="btn btn--solid wa reveal" data-wa="alimentacion" href="https://wa.me/50670323812" target="_blank" rel="noopener"><span>Consultar alimentación</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+<!-- ===== 05 PAREJAS ===== -->
+<section class="section couples" id="parejas">
+  <div class="wrap split-sec couples__grid">
+    <div class="split-sec__copy">
+      <p class="eyebrow reveal"><span class="eyebrow__num">05</span><span class="eyebrow__line"></span>Parejas</p>
+      <h2 class="reveal">Una escapada <em>para dos</em></h2>
+      <p class="lead reveal">Si van solo ustedes dos, también tienen su lugar: hospedaje en cabaña o un pase del día, con la piscina privada solo para la pareja.</p>
+      <div class="ticket reveal">
+        <div><svg class="ic"><use href="#i-bed"/></svg><span><small>Opción 1</small><b>Hospedaje para parejas</b></span></div>
+        <div><svg class="ic"><use href="#i-sun"/></svg><span><small>Opción 2</small><b>Pase del día para parejas</b></span></div>
+      </div>
+      <div class="couples__btns reveal">
+        <a class="btn btn--solid wa" data-wa="parejas-hospedaje" href="https://wa.me/50689207038" target="_blank" rel="noopener"><span>Hospedaje para dos</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost wa" data-wa="parejas-pase" href="https://wa.me/50689207038" target="_blank" rel="noopener"><span>Pase del día para dos</span></a>
+      </div>
     </div>
-    <div class="food__media">
-      <figure class="food__a reveal-img"><img src="assets/img/q202.webp" width="960" height="720" alt="Mesa con brochetas de fruta, sandía tallada y bocas" loading="lazy"></figure>
-      <figure class="food__b reveal-img" style="--d:.2s"><img src="assets/img/q201.webp" width="960" height="720" alt="Montaje de mesas con servilletas rosadas y frutas" loading="lazy"></figure>
+    <div class="duo">
+      <figure class="duo__a reveal-img"><img src="assets/img/q312.webp" width="960" height="720" alt="Balcón de una cabaña con baranda y vista al bosque" loading="lazy"></figure>
+      <!-- FOTO PENDIENTE: reemplazar este bloque .ph por una foto para parejas que envíe la clienta -->
+      <figure class="duo__b ph" role="img" aria-label="Espacio reservado para una foto de la opción para parejas"><svg class="ic"><use href="#i-camera"/></svg><span>Foto para parejas por agregar</span></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 06 ALIMENTACIÓN ===== -->
+<section class="section food" id="alimentacion">
+  <div class="wrap">
+    <header class="food__head">
+      <p class="eyebrow reveal"><span class="eyebrow__num">06</span><span class="eyebrow__line"></span>Alimentación</p>
+      <h2 class="reveal">Buena mesa para <em>cada ocasión</em></h2>
+      <p class="lead reveal">Son dos servicios distintos: la alimentación para quienes se hospedan y el catering para celebraciones y eventos.</p>
+    </header>
+    <div class="food__two">
+      <article class="foodcard reveal">
+        <!-- FOTO PENDIENTE: reemplazar este bloque .ph por una foto de la alimentación para huéspedes -->
+        <figure class="foodcard__img ph" role="img" aria-label="Espacio reservado para una foto de la alimentación para huéspedes"><svg class="ic"><use href="#i-camera"/></svg><span>Foto de alimentación para huéspedes por agregar</span></figure>
+        <h3>Alimentación para tu estadía</h3>
+        <p class="foodcard__p">Para quienes se hospedan en las cabañas o en la casa grande. Cuéntanos fechas y cantidad de personas y te decimos qué opciones hay para tu estadía.</p>
+        <ul class="feat feat--plain">
+          <li><svg class="ic"><use href="#i-utensils"/></svg><span><b>Mientras te hospedas</b>Opciones de alimentación para tu grupo</span></li>
+          <li><svg class="ic"><use href="#i-calendar"/></svg><span><b>Según tu fecha</b>Consulta lo disponible por WhatsApp</span></li>
+        </ul>
+        <a class="btn btn--solid wa" data-wa="alimentacion" href="https://wa.me/50689207038" target="_blank" rel="noopener"><span>Consultar para mi estadía</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="foodcard reveal" style="--d:.15s">
+        <figure class="foodcard__img"><img src="assets/img/q202.webp" width="960" height="720" alt="Mesa con brochetas de fruta, sandía tallada y bocas" loading="lazy"></figure>
+        <h3>Catering para tu celebración</h3>
+        <p class="foodcard__p">Servicio de catering para cumpleaños, reuniones y actividades en el salón, según el tipo de evento y la cantidad de personas.</p>
+        <ul class="feat feat--plain">
+          <li><svg class="ic"><use href="#i-utensils"/></svg><span><b>Servicio de catering</b>Alimentación para tu actividad</span></li>
+          <li><svg class="ic"><use href="#i-gift"/></svg><span><b>Decoración</b>Para cumpleaños y celebraciones</span></li>
+        </ul>
+        <a class="btn btn--solid wa" data-wa="catering" href="https://wa.me/50689207038" target="_blank" rel="noopener"><span>Cotizar catering</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+      </article>
     </div>
   </div>
 </section>
@@ -357,10 +447,11 @@
         <button type="button" data-f="pool" role="tab" aria-selected="false">Piscina</button>
         <button type="button" data-f="hall" role="tab" aria-selected="false">Salón</button>
         <button type="button" data-f="cabin" role="tab" aria-selected="false">Cabañas</button>
+        <button type="button" data-f="food" role="tab" aria-selected="false">Alimentación</button>
         <button type="button" data-f="land" role="tab" aria-selected="false">Entorno</button>
       </div>
     </header>
-    <div class="gal" id="gal">
+    <div class="gal" id="gal" data-lbgroup="galeria">
       <a href="assets/img/q172.webp" class="gal__i" data-cat="hall" data-cap="Montaje con lazos dorados"><img src="assets/img/q172.webp" width="768" height="960" alt="Montaje con lazos dorados" loading="lazy"><span class="gal__cap">Montaje con lazos dorados</span></a>
       <a href="assets/img/q090.webp" class="gal__i" data-cat="cabin" data-cap="Cabaña entre montañas"><img src="assets/img/q090.webp" width="1222" height="1528" alt="Cabaña entre montañas" loading="lazy"><span class="gal__cap">Cabaña entre montañas</span></a>
       <a href="assets/img/q118.webp" class="gal__i" data-cat="land" data-cap="Vista a la montaña"><img src="assets/img/q118.webp" width="1224" height="893" alt="Vista a la montaña" loading="lazy"><span class="gal__cap">Vista a la montaña</span></a>
@@ -378,13 +469,22 @@
       <a href="assets/img/q288.webp" class="gal__i" data-cat="cabin" data-cap="Cabaña en la ladera"><img src="assets/img/q288.webp" width="960" height="540" alt="Cabaña en la ladera" loading="lazy"><span class="gal__cap">Cabaña en la ladera</span></a>
       <a href="assets/img/q008.webp" class="gal__i" data-cat="land" data-cap="Jardín y pérgola"><img src="assets/img/q008.webp" width="1222" height="893" alt="Jardín y pérgola" loading="lazy"><span class="gal__cap">Jardín y pérgola</span></a>
       <a href="assets/img/q186.webp" class="gal__i" data-cat="pool" data-cap="Piscina privada"><img src="assets/img/q186.webp" width="960" height="540" alt="Piscina privada" loading="lazy"><span class="gal__cap">Piscina privada</span></a>
-      <a href="assets/img/q202.webp" class="gal__i" data-cat="hall" data-cap="Mesa de frutas y bocas"><img src="assets/img/q202.webp" width="960" height="720" alt="Mesa de frutas y bocas" loading="lazy"><span class="gal__cap">Mesa de frutas y bocas</span></a>
+      <a href="assets/img/q202.webp" class="gal__i" data-cat="food" data-cap="Mesa de frutas y bocas"><img src="assets/img/q202.webp" width="960" height="720" alt="Mesa de frutas y bocas" loading="lazy"><span class="gal__cap">Mesa de frutas y bocas</span></a>
       <a href="assets/img/q246.webp" class="gal__i" data-cat="cabin" data-cap="Cabaña y jardín"><img src="assets/img/q246.webp" width="960" height="720" alt="Cabaña y jardín" loading="lazy"><span class="gal__cap">Cabaña y jardín</span></a>
       <a href="assets/img/q345.webp" class="gal__i" data-cat="land" data-cap="Luz de la tarde"><img src="assets/img/q345.webp" width="768" height="960" alt="Luz de la tarde" loading="lazy"><span class="gal__cap">Luz de la tarde</span></a>
       <a href="assets/img/q310.webp" class="gal__i" data-cat="cabin" data-cap="Interior con balcón"><img src="assets/img/q310.webp" width="960" height="720" alt="Interior con balcón" loading="lazy"><span class="gal__cap">Interior con balcón</span></a>
       <a href="assets/img/q111.webp" class="gal__i" data-cat="land" data-cap="Zona verde y valle"><img src="assets/img/q111.webp" width="1224" height="1530" alt="Zona verde y valle" loading="lazy"><span class="gal__cap">Zona verde y valle</span></a>
       <a href="assets/img/q233.webp" class="gal__i" data-cat="hall" data-cap="Cena de fin de año"><img src="assets/img/q233.webp" width="960" height="720" alt="Cena de fin de año" loading="lazy"><span class="gal__cap">Cena de fin de año</span></a>
       <a href="assets/img/q077.webp" class="gal__i" data-cat="land" data-cap="Vista desde el balcón"><img src="assets/img/q077.webp" width="1223" height="898" alt="Vista desde el balcón" loading="lazy"><span class="gal__cap">Vista desde el balcón</span></a>
+      <a href="assets/img/q015.webp" class="gal__i" data-cat="land" data-cap="Bosque desde la propiedad"><img src="assets/img/q015.webp" width="1005" height="1257" alt="Bosque desde la propiedad" loading="lazy"><span class="gal__cap">Bosque desde la propiedad</span></a>
+      <a href="assets/img/q109.webp" class="gal__i" data-cat="land" data-cap="Camino entre los jardines"><img src="assets/img/q109.webp" width="1222" height="1014" alt="Camino entre los jardines" loading="lazy"><span class="gal__cap">Camino entre los jardines</span></a>
+      <a href="assets/img/q123.webp" class="gal__i" data-cat="cabin" data-cap="Cabaña junto al sendero"><img src="assets/img/q123.webp" width="622" height="640" alt="Cabaña junto al sendero" loading="lazy"><span class="gal__cap">Cabaña junto al sendero</span></a>
+      <a href="assets/img/q181.webp" class="gal__i" data-cat="land" data-cap="Camino entre la vegetación"><img src="assets/img/q181.webp" width="768" height="960" alt="Camino entre la vegetación" loading="lazy"><span class="gal__cap">Camino entre la vegetación</span></a>
+      <a href="assets/img/q184.webp" class="gal__i" data-cat="land" data-cap="Construcción sobre la ladera"><img src="assets/img/q184.webp" width="768" height="960" alt="Construcción sobre la ladera" loading="lazy"><span class="gal__cap">Construcción sobre la ladera</span></a>
+      <a href="assets/img/q205.webp" class="gal__i" data-cat="land" data-cap="Sendero y rancho"><img src="assets/img/q205.webp" width="769" height="960" alt="Sendero y rancho" loading="lazy"><span class="gal__cap">Sendero y rancho</span></a>
+      <a href="assets/img/q311.webp" class="gal__i" data-cat="cabin" data-cap="Vista desde la cabaña"><img src="assets/img/q311.webp" width="960" height="720" alt="Vista desde la cabaña" loading="lazy"><span class="gal__cap">Vista desde la cabaña</span></a>
+      <a href="assets/img/q201.webp" class="gal__i" data-cat="food" data-cap="Montaje con servilletas rosadas"><img src="assets/img/q201.webp" width="960" height="720" alt="Montaje con servilletas rosadas" loading="lazy"><span class="gal__cap">Montaje con servilletas rosadas</span></a>
+      <a href="assets/img/q314.webp" class="gal__i" data-cat="food" data-cap="Bocas y fruta para celebrar"><img src="assets/img/q314.webp" width="960" height="720" alt="Bocas y fruta para celebrar" loading="lazy"><span class="gal__cap">Bocas y fruta para celebrar</span></a>
     </div>
   </div>
 </section>
@@ -415,7 +515,9 @@
       <details open><summary>¿La piscina es solo para mi grupo?<svg class="ic"><use href="#i-plus"/></svg></summary><p>Sí. La piscina es privada y exclusiva para tu grupo: no es una piscina pública.</p></details>
       <details><summary>¿Cuántas personas caben?<svg class="ic"><use href="#i-plus"/></svg></summary><p>El hospedaje es para grupos de 2 hasta 27 personas. Para eventos y pases del día, escríbenos con el tamaño de tu grupo y te confirmamos.</p></details>
       <details><summary>¿Puedo ir solo por el día?<svg class="ic"><use href="#i-plus"/></svg></summary><p>Sí, ofrecemos pase del día con piscina privada. Escríbenos con la fecha y la cantidad de personas y te confirmamos horario y disponibilidad.</p></details>
-      <details><summary>¿Tienen servicio de alimentación?<svg class="ic"><use href="#i-plus"/></svg></summary><p>Contamos con servicio de catering. Consulta por WhatsApp las opciones disponibles para tu fecha y tipo de actividad.</p></details>
+      <details><summary>¿Cómo se asignan las cabañas?<svg class="ic"><use href="#i-plus"/></svg></summary><p>Según la disponibilidad de tu fecha y la cantidad de huéspedes. Escríbenos con ambos datos y te confirmamos cuál cabaña te corresponde.</p></details>
+      <details><summary>¿Tienen opción para parejas?<svg class="ic"><use href="#i-plus"/></svg></summary><p>Sí, hay hospedaje y pase del día para parejas. Escríbenos con la fecha que te interesa y te contamos los detalles.</p></details>
+      <details><summary>¿Cuál es la diferencia entre alimentación y catering?<svg class="ic"><use href="#i-plus"/></svg></summary><p>La alimentación es para quienes se hospedan en las cabañas o en la casa grande. El catering es el servicio para celebraciones y eventos. En ambos casos, consulta por WhatsApp las opciones para tu fecha.</p></details>
       <details><summary>¿Cómo reservo mi fecha?<svg class="ic"><use href="#i-plus"/></svg></summary><p>Por WhatsApp. Cuéntanos fecha, cantidad de personas y qué quieres celebrar, y te respondemos con la disponibilidad.</p></details>
     </div>
   </div>
@@ -429,15 +531,15 @@
       <h2 class="reveal">Cómo <em>llegar</em></h2>
       <ul class="info reveal">
         <li><svg class="ic"><use href="#i-pin"/></svg><span><b>Palo Verde, Cartago</b>Costa Rica</span></li>
-        <li><svg class="ic"><use href="#i-chat"/></svg><span><b>Reservas por WhatsApp</b>Respondemos tu consulta con disponibilidad</span></li>
+        <li><svg class="ic"><use href="#i-chat"/></svg><span><b>8920 7038</b>Reservas por WhatsApp</span></li>
       </ul>
       <div class="where__btns reveal">
-        <a class="btn btn--solid" href="https://www.google.com/maps/search/?api=1&query=La+Quinta+de+las+Flores+Palo+Verde+Cartago+Costa+Rica" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg><span>Abrir en Google Maps</span></a>
-        <a class="btn btn--ghost" href="https://waze.com/ul?q=La%20Quinta%20de%20las%20Flores%20Cartago&navigate=yes" target="_blank" rel="noopener"><svg class="ic"><use href="#i-nav"/></svg><span>Ir con Waze</span></a>
+        <a class="btn btn--solid" href="https://www.google.com/maps/place/La+Quinta+de+las+Flores/@9.7853087,-83.9477155,17z/data=!4m6!3m5!1s0x8fa11f9ef79ea257:0x777769b77d17ea64!8m2!3d9.7853087!4d-83.9477155" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg><span>Abrir en Google Maps</span></a>
+        <a class="btn btn--ghost" href="https://waze.com/ul?ll=9.7853087%2C-83.9477155&navigate=yes&zoom=17" target="_blank" rel="noopener"><svg class="ic"><use href="#i-nav"/></svg><span>Ir con Waze</span></a>
       </div>
     </div>
     <div class="where__map reveal">
-      <iframe title="Mapa de La Quinta de las Flores, Palo Verde, Cartago" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=La+Quinta+de+las+Flores+Palo+Verde+Cartago+Costa+Rica&output=embed"></iframe>
+      <iframe title="Mapa de La Quinta de las Flores, Palo Verde, Cartago" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=9.7853087,-83.9477155&z=16&output=embed"></iframe>
     </div>
   </div>
 </section>
@@ -449,7 +551,7 @@
     <svg class="closing__flower reveal"><use href="#i-flower"/></svg>
     <h2 class="reveal">Tu próxima celebración empieza <em>aquí</em></h2>
     <p class="reveal">Escríbenos y reserva tu fecha en La Quinta de las Flores.</p>
-    <a class="btn btn--light wa reveal" data-wa="general" href="https://wa.me/50670323812" target="_blank" rel="noopener"><span>Escribir por WhatsApp</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+    <a class="btn btn--light wa reveal" data-wa="general" href="https://wa.me/50689207038" target="_blank" rel="noopener"><span>Escribir por WhatsApp</span><svg class="ic"><use href="#i-arrow"/></svg></a>
   </div>
 </section>
 
@@ -460,18 +562,20 @@
   <div class="wrap footer__grid">
     <div class="footer__brand">
       <a href="#inicio" class="brand brand--light"><svg class="brand__mark"><use href="#i-flower"/></svg><span class="brand__txt">La Quinta <em>de las Flores</em></span></a>
-      <p>Hospedaje, pase del día, salón de eventos y alimentación en un espacio privado entre montañas, en Palo Verde, Cartago.</p>
+      <p>Cabañas, casa grande, pase del día, salón de eventos y alimentación en un espacio privado entre montañas, en Palo Verde, Cartago.</p>
     </div>
     <nav class="footer__col" aria-label="Espacios">
       <h4>Espacios</h4>
-      <a href="#hospedaje">Hospedaje</a>
+      <a href="#cabanas">Cabañas</a>
+      <a href="#casa-grande">Casa grande</a>
       <a href="#salon">Salón de eventos</a>
       <a href="#pases">Pases del día</a>
+      <a href="#parejas">Parejas</a>
       <a href="#alimentacion">Alimentación</a>
     </nav>
     <div class="footer__col">
       <h4>Contacto</h4>
-      <a class="wa" data-wa="general" href="https://wa.me/50670323812" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>WhatsApp <small>(número de prueba)</small></a>
+      <a class="wa" data-wa="general" href="https://wa.me/50689207038" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>WhatsApp 8920 7038</a>
       <a href="https://www.facebook.com/p/La-Quinta-de-las-Flores-100089058352882/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-facebook"/></svg>Facebook</a>
       <a href="#ubicacion"><svg class="ic"><use href="#i-pin"/></svg>Palo Verde, Cartago</a>
     </div>
@@ -483,7 +587,7 @@
 </footer>
 
 <!-- WhatsApp flotante -->
-<a class="fab wa" data-wa="general" href="https://wa.me/50670323812" target="_blank" rel="noopener" aria-label="Reservar por WhatsApp">
+<a class="fab wa" data-wa="general" href="https://wa.me/50689207038" target="_blank" rel="noopener" aria-label="Reservar por WhatsApp">
   <svg class="ic"><use href="#i-chat"/></svg><span>Reservar por WhatsApp</span>
 </a>
 

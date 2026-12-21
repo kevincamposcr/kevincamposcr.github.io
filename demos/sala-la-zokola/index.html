@@ -88,7 +88,7 @@ section{position:relative}
 .mani .side p{color:var(--mute);max-width:42ch;margin-bottom:1.8rem}
 .mani .ph{aspect-ratio:4/5;overflow:hidden;border-radius:4px;margin-top:2.5rem}
 .mani .ph img{width:100%;height:116%;object-fit:cover;will-change:transform}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:clamp(3rem,7vw,5rem);border-top:1px solid #e8dad5;padding-top:2rem}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:clamp(3rem,7vw,5rem);border-top:1px solid #e8dad5;padding-top:2rem}
 .stats b{display:block;font-family:Newsreader,serif;font-weight:300;font-size:clamp(2.4rem,7vw,4.6rem);line-height:1;color:var(--f2)}
 .stats span{font-size:.82rem;color:var(--mute);display:block;margin-top:.5rem;line-height:1.4}
 
@@ -119,7 +119,11 @@ section{position:relative}
 /* paquetes */
 .pk{background:linear-gradient(180deg,#1b1217,#26141c);color:#fff;padding:clamp(5rem,12vw,9rem) 0}
 .pk .head{display:grid;gap:1.4rem;margin-bottom:3rem}
-.pk h2{font-size:clamp(2.2rem,6vw,5rem);max-width:15ch}
+.pk h2{font-size:clamp(1.8rem,3.4vw,3rem);line-height:1.12;max-width:24ch}
+.pk h2 em{display:block;margin-top:.5rem}
+.panel.fiesta::after{background:linear-gradient(180deg,rgba(18,9,13,.2),rgba(18,9,13,0) 45%,rgba(18,9,13,.8))}
+@media(min-width:800px){.panel.fiesta::after{display:none}.panel.fiesta img{left:auto;right:4%;top:50%;width:62%;height:auto;aspect-ratio:1496/841;transform:translateY(-50%);border-radius:6px}.panel.fiesta .in{justify-content:center;padding-bottom:0;pointer-events:none}.panel.fiesta .in>*{max-width:27%;pointer-events:auto}.panel.fiesta h3{font-size:clamp(3rem,6vw,6rem)}.panel.fiesta .row{flex-direction:column;align-items:flex-start}}
+@media(max-width:799px){.panel.fiesta img{top:17%;height:auto;aspect-ratio:1496/841}}
 .pk .head p{color:#d3bfc3;max-width:42ch}
 .cards{display:grid;gap:1rem}
 .card{position:relative;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:2rem 1.6rem 1.8rem;background:rgba(255,255,255,.035)}
@@ -200,6 +204,7 @@ dialog img{max-width:100%;max-height:100%;object-fit:contain;border-radius:3px}
 .js .rv.d1{transition-delay:.1s}.js .rv.d2{transition-delay:.2s}.js .rv.d3{transition-delay:.3s}
 
 @media(min-width:800px){
+ .stats{grid-template-columns:repeat(4,1fr)}
  .links{display:flex}
  .mani .g{grid-template-columns:1.3fr .9fr;gap:6rem;align-items:start}
  .mani .ph{margin-top:0}
@@ -285,6 +290,7 @@ dialog img{max-width:100%;max-height:100%;object-fit:contain;border-radius:3px}
       <div class="rv"><b>1 h</b><span>desde San José</span></div>
       <div class="rv d1"><b>3</b><span>paquetes para escoger</span></div>
       <div class="rv d2"><b>2.4 mil</b><span>seguidores en Facebook</span></div>
+      <div class="rv d3"><b>449</b><span>seguidores en Instagram</span></div>
     </div>
   </div>
 </section>
@@ -312,8 +318,8 @@ dialog img{max-width:100%;max-height:100%;object-fit:contain;border-radius:3px}
       </div>
     </div>
   </article>
-  <article class="panel">
-    <img src="img/eventos.webp" alt="Arco hexagonal con cortina de luces y tela dorada para una celebración" loading="lazy" style="object-position:50% 50%">
+  <article class="panel fiesta">
+    <img src="img/fiestas-quince.jpg" alt="Decoración de quince años con globos rosados y dorados, números 15 iluminados y pastel" loading="lazy" style="object-position:50% 50%">
     <div class="wrap in">
       <div class="n">03</div>
       <h3>Fiestas <em>y más</em></h3>
@@ -328,7 +334,7 @@ dialog img{max-width:100%;max-height:100%;object-fit:contain;border-radius:3px}
 <section class="pk" id="paquetes">
   <div class="wrap">
     <div class="head">
-      <div><div class="tag rv" style="color:var(--gold);margin-bottom:1.2rem">Paquetes</div><h2 class="rv d1">Escoja su <em>paquete.</em></h2></div>
+      <div><div class="tag rv" style="color:var(--gold);margin-bottom:1.2rem">Paquetes</div><h2 class="rv d1">Hacemos de tu boda, quince años, reunión familiar o evento corporativo, un momento inolvidable. <em>¡Contáctanos y armamos tu paquete!</em></h2></div>
       <p class="rv d2">Un juego de paquetes para bodas y otro para quince años. Cada paquete incluye al anterior. Consulte por WhatsApp o al 8345 0262.</p>
     </div>
     <div class="ptabs rv" role="tablist" aria-label="Tipo de evento">
@@ -401,7 +407,7 @@ dialog img{max-width:100%;max-height:100%;object-fit:contain;border-radius:3px}
       <dl class="rv d2">
         <div><dt>Dirección</dt><dd>San Antonio de Puriscal, Charcón Río Viejo (1.5 km al sureste hacia Charcón).</dd></div>
         <div><dt>WhatsApp</dt><dd>8345 0262</dd></div>
-        <div><dt>Correo</dt><dd>lazokola01@gmail.com</dd></div>
+        <div><dt>Correo</dt><dd>laurafonsecac@gmail.com</dd></div>
         <div><dt>Redes</dt><dd>Facebook: Sala de eventos la Zokola · Instagram: eventos_lazokola</dd></div>
       </dl>
       <div class="btns rv d2">

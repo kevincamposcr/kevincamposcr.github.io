@@ -8,15 +8,16 @@ Sitio en línea: **https://kevincamposcr.github.io**
 
 | Carpeta / archivo | Qué es |
 |---|---|
-| `index.html` | Página principal: probador de páginas en un teléfono, formación, proyectos (un cliente real y cinco muestras), servicios (sin precios, se cotiza cada caso), ficha técnica, proceso, sobre mí, preguntas frecuentes y contacto |
+| `index.html` | Página principal: probador de páginas en un teléfono, formación, proyectos (tres clientes reales y una muestra), servicios (sin precios, se cotiza cada caso), ficha técnica, proceso, sobre mí, preguntas frecuentes y contacto |
 | `assets/fonts/` | Fuente propia del portafolio (Funnel Sans, licencia OFL) |
 | `assets/img/` | Foto de Kevin, capturas de cada proyecto (`-escritorio.webp`, `-celular.webp` y `-largo.webp` para la laptop) e imagen para compartir en redes (`og.jpg`) |
 | Salón Los Cedros (cliente real) | Vive en su propio dominio, https://www.loscedroseventos.com/. En el portafolio solo están sus capturas: `assets/img/salon-los-cedros-*.webp` |
+| Laboratorio Clínico Poás (cliente real) | Vive en su propio dominio, https://labclinicopoas.com/. En el portafolio solo están sus capturas: `assets/img/laboratorio-clinico-poas-*.webp` |
 | `demos/bruma-cafe/` | Cafetería: carta con fotos, pedidos para recoger o delivery por WhatsApp, menú administrable con Google Sheets |
-| `demos/barberia-norte/` | Barbería: precios, galería y reserva de citas con horas disponibles |
-| `demos/veterinaria-patitas/` | Veterinaria: ficha de cita, emergencias, consejos y preguntas frecuentes |
-| `demos/taller-hermanos-solis/` | Taller mecánico bilingüe (español / inglés): diagnóstico interactivo, orden de trabajo, seguimiento por placa y cotización |
-| `demos/autos-del-valle/` | Agencia de carros usados: catálogo con filtros, consulta por WhatsApp por carro y calculadora de cuota |
+| `demos/barberia-norte/` | Barbería: precios, galería y reserva de citas con horas disponibles (ya no aparece en el portafolio) |
+| `demos/veterinaria-patitas/` | Veterinaria: ficha de cita, emergencias, consejos y preguntas frecuentes (ya no aparece en el portafolio) |
+| `demos/taller-hermanos-solis/` | Taller mecánico bilingüe (español / inglés): diagnóstico interactivo, orden de trabajo, seguimiento por placa y cotización (ya no aparece en el portafolio) |
+| `demos/autos-del-valle/` | Agencia de carros usados: catálogo con filtros, consulta por WhatsApp por carro y calculadora de cuota (ya no aparece en el portafolio) |
 | `demos/cafe-el-mirador/` | Tienda de café con pago con tarjeta (ya no aparece en el portafolio) |
 | `demos/smiledent-grecia/` | Demo a medida para una clínica real (no aparece en el portafolio) |
 

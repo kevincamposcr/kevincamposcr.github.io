@@ -165,7 +165,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:-.025em;line-hei
 /* ---------- la laptop: el escenario fijo de los proyectos (solo computadora) ---------- */
 .dive{display:none}
 @media (min-width:1024px) and (prefers-reduced-motion:no-preference){
-  .dive{display:block;position:relative;height:calc(100vh + 4620px)}
+  .dive{display:block;position:relative;height:calc(100vh + 3380px)}
   .proyectos{display:none}
 }
 .escena{position:sticky;top:0;height:100vh;min-height:640px;overflow:hidden;isolation:isolate;background:var(--papel);
@@ -456,7 +456,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:-.025em;line-hei
 <section class="dive" id="dive" aria-label="Proyectos">
   <div class="escena" id="escena">
     <div class="oscuro" aria-hidden="true"></div>
-    <div class="dive-cab"><h2>Proyectos</h2><p>Dos clientes reales y cinco muestras. Baje y entre a cada página.</p></div>
+    <div class="dive-cab"><h2>Proyectos</h2><p>Tres clientes reales y una muestra. Baje y entre a cada página.</p></div>
     <div class="laptop" id="laptop">
       <a class="tapa" id="tapa" href="demos/bruma-cafe/" target="_blank" rel="noopener" aria-label="Abrir el proyecto">
         <span class="camara" aria-hidden="true"></span>
@@ -473,21 +473,21 @@ h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:-.025em;line-hei
       <a class="ver" id="inVer" href="demos/bruma-cafe/" target="_blank" rel="noopener">Abrir el proyecto<svg class="i"><use href="#i-flecha"/></svg></a>
       <div class="pasa">
         <button class="redondo" id="antes" aria-label="Proyecto anterior"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-        <span class="cuenta num" id="cuenta">01 / 06</span>
+        <span class="cuenta num" id="cuenta">01 / 04</span>
         <button class="redondo lleno" id="despues" aria-label="Proyecto siguiente"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
     </div>
     <div class="pista" id="pista"><i aria-hidden="true"></i>Baje para entrar</div>
-    <p class="dive-aviso" id="diveAviso">Los Cedros y El Sendero son clientes reales. Las demás son muestras con negocios ficticios y fotos de Pexels.</p>
+    <p class="dive-aviso" id="diveAviso">Los Cedros, el Laboratorio Clínico Poás y El Sendero son clientes reales. Bruma Café es una muestra con un negocio ficticio y fotos de Pexels.</p>
   </div>
 </section>
 <section class="proyectos"><div class="wrap">
   <div class="sec-top rv">
     <h2>Proyectos</h2>
-    <p>Dos clientes reales y cinco muestras, cada una con su propia identidad. Cada página está pensada para lo que ese negocio necesita vender. Ábralas y pruébelas: todo funciona como en una página real.</p>
+    <p>Tres clientes reales y una muestra, cada una con su propia identidad. Cada página está pensada para lo que ese negocio necesita vender. Ábralas y pruébelas: todo funciona como en una página real.</p>
   </div>
   <div id="casos"></div>
-  <p class="aviso rv">Los salones de eventos Los Cedros y El Sendero son clientes reales y sus páginas están en línea. Los demás son proyectos de muestra con negocios ficticios, hechos para enseñar mi trabajo; sus fotos son de Pexels, con licencia libre.</p>
+  <p class="aviso rv">Los salones de eventos Los Cedros y El Sendero y el Laboratorio Clínico Poás son clientes reales y sus páginas están en línea. Bruma Café es un proyecto de muestra con un negocio ficticio, hecho para enseñar mi trabajo; sus fotos son de Pexels, con licencia libre.</p>
 </div></section>
 </div>
 
@@ -644,24 +644,15 @@ const PROYECTOS = [
   {c:"salon-los-cedros", url:"https://www.loscedroseventos.com/", real:true, n:"Salón Los Cedros", corto:"Salón de eventos", clave:"Dominio propio", tipo:"Salón de eventos en San Pedro de Poás", fondo:"#e3e5da",
    d:"Página en línea con su propio dominio para un salón de bodas, baby showers y cumpleaños. Muestra el salón y la terraza con sus fotos y videos, y cada consulta de fecha llega directo a su WhatsApp.",
    f:["En línea en loscedroseventos.com","Fotos y videos del propio salón","Consulta de fechas por WhatsApp"]},
+  {c:"laboratorio-clinico-poas", url:"https://labclinicopoas.com/", real:true, n:"Laboratorio Clínico Poás", corto:"Laboratorio", clave:"Dominio propio", tipo:"Laboratorio clínico en San Pedro de Poás", fondo:"#dce4ec",
+   d:"Página en línea con su propio dominio para un laboratorio con más de 28 años en Poás. Muestra los exámenes y paquetes, explica cómo prepararse, y cada consulta llega directo a su WhatsApp.",
+   f:["En línea en labclinicopoas.com","Exámenes, paquetes y servicio a domicilio","Consultas por WhatsApp"]},
   {c:"sala-el-sendero", url:"https://www.salonelsendero.com/", real:true, n:"Sala El Sendero", corto:"Sala de eventos", clave:"Dominio propio", tipo:"Salón de eventos en San Juan Arriba", fondo:"#dfe5d6",
    d:"Página en línea con su propio dominio para un salón de bodas, quinceaños y cumpleaños. Muestra el jardín, la terraza y el salón con sus fotos, y cada consulta de fecha llega directo a su WhatsApp.",
    f:["En línea en salonelsendero.com","Fotos del propio salón por tipo de celebración","Consulta de fechas por WhatsApp"]},
   {c:"bruma-cafe", n:"Bruma Café", corto:"Cafetería", clave:"Pedidos por WhatsApp", tipo:"Cafetería de especialidad", fondo:"#dfe4df",
    d:"Carta digital con foto de cada producto. El cliente escoge tamaño, leche y extras, y el pedido le llega ordenado al WhatsApp del café.",
-   f:["Pedidos para recoger o delivery por WhatsApp","Aviso de abierto o cerrado según la hora","Menú que se administra desde una hoja de Google"]},
-  {c:"barberia-norte", n:"Barbería Norte", corto:"Barbería", clave:"Reservas en línea", tipo:"Barbería clásica", fondo:"#2d4a3e",
-   d:"Reserva de citas con las horas libres a la vista, lista de precios y galería de trabajos. La cita llega lista al WhatsApp de la barbería.",
-   f:["Reservas con horas disponibles","Próximos espacios libres en la portada","Precios claros y galería"]},
-  {c:"veterinaria-patitas", n:"Veterinaria Patitas", corto:"Veterinaria", clave:"Citas y emergencias", tipo:"Clínica veterinaria", fondo:"#f3e3a6",
-   d:"Una identidad cálida inspirada en el carné de vacunas. Ficha de cita en línea, botón de emergencias y consejos para los dueños.",
-   f:["Citas en línea por WhatsApp","Botón de emergencias siempre visible","Servicios, consejos y preguntas frecuentes"]},
-  {c:"taller-hermanos-solis", n:"Taller Hermanos Solís", corto:"Taller mecánico", clave:"Bilingüe ES / EN", tipo:"Taller mecánico", fondo:"#2f3a3d",
-   d:"Página bilingüe con diagnóstico interactivo sobre el dibujo del carro, orden de trabajo y seguimiento de la reparación con el número de placa.",
-   f:["Español e inglés con un toque","Seguimiento de la reparación por placa","Cotización por WhatsApp"]},
-  {c:"autos-del-valle", n:"Autos del Valle", corto:"Agencia de autos", clave:"Catálogo con filtros", tipo:"Agencia de carros usados", fondo:"#f1e2a2",
-   d:"Inventario con filtros y el precio en un rótulo de parabrisas, como en el lote. Cada carro se consulta por WhatsApp con el carro ya mencionado.",
-   f:["Catálogo con filtros y orden","Consulta por WhatsApp desde cada carro","Calculadora de cuota mensual"]}
+   f:["Pedidos para recoger o delivery por WhatsApp","Aviso de abierto o cerrado según la hora","Menú que se administra desde una hoja de Google"]}
 ];
 /* dirección de cada proyecto: los clientes reales viven en su propio dominio */
 const enlace = p => p.url || `demos/${p.c}/`;

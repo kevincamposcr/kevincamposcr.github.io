@@ -100,7 +100,7 @@ h2{font-size:clamp(2.35rem,1.2rem + 4.4vw,5.25rem)}
 .ini-pausa .i{width:20px;height:20px}
 .ini-pausa .toca,.ini-pausa[aria-pressed=true] .para{display:none}
 .ini-pausa[aria-pressed=true] .toca{display:block}
-.ini-pista{--w:min(68vw,1160px);display:flex;gap:clamp(14px,1.9vw,30px);margin-top:14px;padding:0 var(--lado);overflow:auto hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--lado);scrollbar-width:none}
+.ini-pista{--lado:max(var(--m),calc((100% - 1720px)/2 + var(--m)));--w:min(68vw,1160px);display:flex;gap:clamp(14px,1.9vw,30px);margin-top:14px;padding:0 var(--lado);overflow:auto hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--lado);scrollbar-width:none}
 .ini-pista::-webkit-scrollbar{display:none}
 .ini-web{flex:0 0 var(--w);scroll-snap-align:start;scroll-snap-stop:always;text-decoration:none;display:block;outline-offset:-6px}
 .ini-web .marco{box-shadow:none}

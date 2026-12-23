@@ -34,6 +34,10 @@ const WHATSAPP = '50670323812';
   addEventListener('scroll', pide, { passive: true });
   addEventListener('resize', pide);
 
+  /* ---------- la K de la marca: se dibuja al abrir y cada vez que se vuelve arriba ---------- */
+  const laK = $('.ini-k');
+  if (laK && !quieto) new IntersectionObserver(([e]) => laK.classList.toggle('traza', e.isIntersecting)).observe(laK);
+
   /* ---------- portada: las webs de los clientes pasan una por una y se recorren solas ---------- */
   const pista = $('.ini-pista');
   if (pista) {

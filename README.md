@@ -8,7 +8,7 @@ En línea: **https://kevincamposcr.github.io**
 
 | Carpeta o archivo | Qué es |
 |---|---|
-| `index.html` | Página principal: portada con las webs de los clientes, trabajos, servicios, cómo trabajamos, preguntas y contacto |
+| `index.html` | Página principal: portada con la K de la marca y las webs de los clientes, trabajos, servicios, cómo trabajamos, preguntas y contacto |
 | `trabajos/` | Una página por trabajo: El Sendero, Laboratorio Clínico Poás, Los Cedros y Bruma Café (muestra). Sirven para mandar el enlace por WhatsApp |
 | `assets/css/kodeva.css` | Colores, letras y diseño de todas las páginas |
 | `assets/js/kodeva.js` | Movimiento, menú, calendario de ejemplo y mensajes de WhatsApp |

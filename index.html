@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-CR" class="quieto">
+<html lang="es-CR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,8 +20,9 @@
 <link rel="icon" href="assets/img/icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icono-180.png">
 <link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/img/ventana-sendero.webp" imagesrcset="assets/img/ventana-sendero-m.webp 1000w, assets/img/ventana-sendero.webp 1920w" imagesizes="(max-width:760px) 134svh, 100vw">
-<link rel="stylesheet" href="assets/css/kodeva.css?v=3">
+<link rel="preload" as="image" href="assets/img/inicio-sendero-m.webp" media="(max-width:760px)">
+<link rel="preload" as="image" href="assets/img/inicio-sendero.webp" media="(min-width:761px)">
+<link rel="stylesheet" href="assets/css/kodeva.css?v=4">
 <script>document.documentElement.className='js'</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://kevincamposcr.github.io/#kodeva", "name": "Kodeva", "url": "https://kevincamposcr.github.io/", "description": "Agencia digital de Costa Rica. Páginas web, Google Maps, posicionamiento en Google, WhatsApp Business, reservas en línea y mantenimiento para negocios.", "image": "https://kevincamposcr.github.io/assets/img/og.jpg", "logo": "https://kevincamposcr.github.io/assets/img/icono-512.png", "telephone": "+506 7032 3812", "areaServed": {"@type": "Country", "name": "Costa Rica"}, "address": {"@type": "PostalAddress", "addressCountry": "CR"}, "sameAs": ["https://www.instagram.com/kodeva.cr/"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Página web"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Google Maps y reseñas"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Posicionamiento en Google"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "WhatsApp Business"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Reservas y cotizaciones en línea"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Mantenimiento mensual"}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo sé que puedo confiar?", "acceptedAnswer": {"@type": "Answer", "text": "Puede entrar ahora mismo a las páginas de nuestros clientes: salonelsendero.com, labclinicopoas.com y loscedroseventos.com. Además, usted ve una muestra de su propia página antes de pagar, y el dominio queda a su nombre."}}, {"@type": "Question", "name": "¿Cuánto cuesta una página?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de lo que su negocio necesite. Cuéntenos su caso por WhatsApp y le damos el precio antes de empezar. La muestra no tiene costo."}}, {"@type": "Question", "name": "¿Cómo se paga?", "acceptedAnswer": {"@type": "Answer", "text": "Por SINPE Móvil. La mitad al iniciar y la otra mitad al entregar, cuando la página ya está lista y a su gusto."}}, {"@type": "Question", "name": "¿Cuánto tarda?", "acceptedAnswer": {"@type": "Answer", "text": "Una página sencilla suele estar lista en pocos días. Si lleva catálogo, reservas o dos idiomas puede tardar un poco más, según la información que haya que preparar."}}, {"@type": "Question", "name": "¿Necesito saber de computadoras?", "acceptedAnswer": {"@type": "Answer", "text": "No. Usted nos manda la información y las fotos por WhatsApp. Del diseño, la publicación y la configuración nos encargamos nosotros."}}, {"@type": "Question", "name": "¿Trabajan en todo el país?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Todo se coordina por WhatsApp, así que no importa en qué provincia esté su negocio."}}, {"@type": "Question", "name": "¿Qué es el dominio y de quién es?", "acceptedAnswer": {"@type": "Answer", "text": "Es el nombre de su página, por ejemplo sunegocio.com, y se renueva una vez al año. Nosotros lo registramos y después se lo traspasamos a su cuenta: es suyo."}}, {"@type": "Question", "name": "¿Puedo pedir cambios después?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Con el mantenimiento mensual los cambios pequeños están incluidos. Si no lo tiene, se cotizan por aparte."}}, {"@type": "Question", "name": "Ya tengo página, ¿me sirve?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. La revisamos y le decimos qué se puede mejorar: el diseño, cómo se ve en el celular, la velocidad o la parte donde el cliente compra, reserva o cotiza."}}, {"@type": "Question", "name": "¿Manejan redes sociales?", "acceptedAnswer": {"@type": "Answer", "text": "No llevamos las publicaciones del día a día. Nos enfocamos en su página, en Google y en WhatsApp."}}]}</script>
@@ -44,39 +45,30 @@
 </dialog>
 <main id="contenido">
 
-<section class="ventana" id="inicio" aria-label="Presentación">
-  <span class="ancla" id="trabajos"></span>
-  <div class="escenario">
-    <div class="v-media" aria-hidden="true">
-      <div class="v-fotos">
-        <img class="ve" src="assets/img/ventana-sendero.webp" srcset="assets/img/ventana-sendero-m.webp 1000w, assets/img/ventana-sendero.webp 1920w" sizes="(max-width:760px) 134svh, 100vw" alt="" width="1920" height="1440" fetchpriority="high" style="z-index:2;object-position:52% 60%">
-        <img class="chica" src="assets/img/ventana-lab.webp" alt="" width="1600" height="1000" decoding="async">
-        <img class="chica" src="assets/img/ventana-cedros.webp" alt="" width="1400" height="934" decoding="async" style="object-position:40% 50%">
-      </div>
-      <div class="v-velo"></div>
+<section class="inicio negro" id="inicio" aria-labelledby="t-ini">
+  <div class="caja">
+    <h1 id="t-ini"><span><span>Que su negocio </span><span>se vea en internet </span></span><span><span>tan bien como </span><span>en persona.</span></span></h1>
+    <div class="ini-fila">
+      <p class="entrada">Página web, Google Maps y WhatsApp para su negocio. Vea una muestra gratis y después decida.</p>
+      <div class="v-ctas"><a class="btn btn-wa" href="https://wa.me/50670323812" data-wa="Hola Kodeva, quisiera una muestra gratis para mi negocio."><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Pedir mi muestra gratis</a><a class="enlace" href="#trabajos">Ver los trabajos</a></div>
     </div>
-    <svg class="v-trazo" aria-hidden="true"><path d="M270 190 L372 42 L582 42 L378 312 L582 590 L380 590 L215 348 L215 42 L42 42 L42 590 L215 590 L215 458"/></svg>
-    <div class="v-marco">
-      <div class="v-copia">
-        <h1><span>Que su negocio </span><span>se vea en internet </span><span>tan bien como </span><span>en persona.</span></h1>
-        <p class="entrada">Diseñamos su página web, ordenamos su Google Maps y dejamos listo su WhatsApp. Usted ve una muestra gratis y después decide.</p>
-        <div class="v-ctas"><a class="btn btn-wa" href="https://wa.me/50670323812" data-wa="Hola Kodeva, quisiera una muestra gratis para mi negocio."><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Pedir mi muestra gratis</a><a class="enlace" href="#trabajos">Ver los trabajos</a></div>
-      </div>
-      <div class="v-hueco"><p class="v-pie"><span data-foto><b>Sala de Eventos El Sendero</b> salonelsendero.com</span><span data-foto hidden><b>Laboratorio Clínico Poás</b> labclinicopoas.com</span><span data-foto hidden><b>Salón de Eventos Los Cedros</b> loscedroseventos.com</span></p></div>
-    </div>
-    <div class="v-intro">
-      <h2>Negocios reales, con su página en línea hoy.</h2>
-      <div>
-        <p class="entrada">Ábralas, tóquelas y véalas como las ve un cliente.</p>
-        <div class="v-lista">
-          <a href="#el-sendero">Sala de Eventos El Sendero <svg class="i" aria-hidden="true"><use href="#i-baja"/></svg></a>
-          <a href="#laboratorio">Laboratorio Clínico Poás <svg class="i" aria-hidden="true"><use href="#i-baja"/></svg></a>
-          <a href="#los-cedros">Salón de Eventos Los Cedros <svg class="i" aria-hidden="true"><use href="#i-baja"/></svg></a>
-        </div>
-      </div>
+    <div class="ini-ctrl">
+      <div class="ini-nombres" role="group" aria-label="Webs de clientes"><button type="button" aria-current="true"><span>Sala de Eventos El Sendero</span></button><button type="button"><span>Laboratorio Clínico Poás</span></button><button type="button"><span>Salón de Eventos Los Cedros</span></button></div>
+      <button class="ini-pausa" type="button" aria-pressed="false" aria-label="Pausar el recorrido"><svg class="i para" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg><svg class="i toca" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.6v14.8L19.5 12z"/></svg></button>
     </div>
   </div>
+  <div class="ini-pista">
+    <a class="ini-web" data-web data-baja="1080,735" href="https://salonelsendero.com/" target="_blank" rel="noopener" aria-label="Abrir salonelsendero.com, la página de Sala de Eventos El Sendero"><div class="marco"><div class="marco-barra"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>salonelsendero.com</div><div class="marco-vista"><picture><source media="(max-width:760px)" srcset="assets/img/inicio-sendero-m.webp" width="720" height="4246"><img src="assets/img/inicio-sendero.webp" alt="Página web de Sala de Eventos El Sendero" width="1600" height="3222" fetchpriority="high" decoding="async"></picture></div></div></a>
+    <a class="ini-web" data-web data-baja="860,730" href="https://labclinicopoas.com/" target="_blank" rel="noopener" aria-label="Abrir labclinicopoas.com, la página de Laboratorio Clínico Poás"><div class="marco"><div class="marco-barra"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>labclinicopoas.com</div><div class="marco-vista"><picture><source media="(max-width:760px)" srcset="assets/img/inicio-lab-m.webp" width="720" height="4615"><img src="assets/img/inicio-lab.webp" alt="Página web de Laboratorio Clínico Poás" width="1600" height="2233" loading="lazy" decoding="async"></picture></div></div></a>
+    <a class="ini-web" data-web data-baja="1040,730" href="https://loscedroseventos.com/" target="_blank" rel="noopener" aria-label="Abrir loscedroseventos.com, la página de Salón de Eventos Los Cedros"><div class="marco"><div class="marco-barra"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>loscedroseventos.com</div><div class="marco-vista"><picture><source media="(max-width:760px)" srcset="assets/img/inicio-cedros-m.webp" width="720" height="4246"><img src="assets/img/inicio-cedros.webp" alt="Página web de Salón de Eventos Los Cedros" width="1600" height="3222" loading="lazy" decoding="async"></picture></div></div></a>
+    <div class="ini-web ini-suya"><div class="marco"><div class="marco-barra"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>sunegocio.com</div><div class="marco-vista"><p>Aquí va la suya.</p><a class="btn btn-wa" href="https://wa.me/50670323812" data-wa="Hola Kodeva, quisiera una muestra gratis para mi negocio."><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Pedir mi muestra gratis</a></div></div></div>
+  </div>
 </section>
+
+<section class="negro trab-cab" id="trabajos" aria-labelledby="t-trab"><div class="caja">
+  <h2 id="t-trab">Negocios reales, con su página en línea hoy.</h2>
+  <p class="entrada">Ábralas, tóquelas y véalas como las ve un cliente.</p>
+</div></section>
 
 <article class="caso caso-sendero" id="el-sendero"><div class="caja">
   <div class="caso-txt">
@@ -234,6 +226,6 @@ Pago: SINPE Móvil</div></div>
   <p>© <span data-anio>2026</span> Kodeva, agencia digital en Costa Rica.</p>
 </div></footer>
 <a class="btn btn-wa fijo" href="https://wa.me/50670323812" data-wa="Hola Kodeva, vi su página y quisiera información para mi negocio."><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Escríbanos</a>
-<script src="assets/js/kodeva.js?v=3" defer></script>
+<script src="assets/js/kodeva.js?v=4" defer></script>
 </body>
 </html>

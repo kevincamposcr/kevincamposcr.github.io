@@ -8,7 +8,7 @@ En línea: **https://kevincamposcr.github.io**
 
 | Carpeta o archivo | Qué es |
 |---|---|
-| `index.html` | Página principal: portada con la K, trabajos, servicios, cómo trabajamos, preguntas y contacto |
+| `index.html` | Página principal: portada con las webs de los clientes, trabajos, servicios, cómo trabajamos, preguntas y contacto |
 | `trabajos/` | Una página por trabajo: El Sendero, Laboratorio Clínico Poás, Los Cedros y Bruma Café (muestra). Sirven para mandar el enlace por WhatsApp |
 | `assets/css/kodeva.css` | Colores, letras y diseño de todas las páginas |
 | `assets/js/kodeva.js` | Movimiento, menú, calendario de ejemplo y mensajes de WhatsApp |
@@ -22,6 +22,7 @@ En línea: **https://kevincamposcr.github.io**
 - **Número de WhatsApp:** primera línea de `assets/js/kodeva.js` (`const WHATSAPP`). También aparece escrito como `7032 3812` en el contacto y al pie.
 - **Mensaje de un botón:** en el HTML, el texto dentro de `data-wa="..."`.
 - **Preguntas:** en `index.html`, cada una es un `<details>`. Si cambia una, cambie también su copia en el bloque `FAQPage` del inicio del archivo.
+- **Webs de la portada:** capturas `assets/img/inicio-*.webp` (computadora, 1600 de ancho) e `inicio-*-m.webp` (celular, 720). El tiempo de cada una es `DURA` en `kodeva.js`.
 - **Colores de un trabajo:** `.caso-sendero`, `.caso-lab`, `.caso-cedros` y `.caso-bruma` en `kodeva.css`.
 
 ## Agregar un trabajo nuevo

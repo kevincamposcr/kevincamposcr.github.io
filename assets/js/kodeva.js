@@ -10,7 +10,6 @@ const WHATSAPP = '50670323812';
   const acota = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const raiz = document.documentElement;
-  if (quieto) raiz.classList.add('quieto');
 
   /* ---------- enlaces de WhatsApp: el mensaje va en data-wa ---------- */
   const liga = t => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
@@ -35,78 +34,50 @@ const WHATSAPP = '50670323812';
   addEventListener('scroll', pide, { passive: true });
   addEventListener('resize', pide);
 
-  /* ---------- portada: la K del logo es la ventana a los trabajos ---------- */
-  const ventana = $('.ventana');
-  if (ventana) {
-    const media = $('.v-media'), fotos = $('.v-fotos'), trazo = $('.v-trazo'), linea = $('path', trazo);
-    const hueco = $('.v-hueco'), copia = $('.v-copia'), pie = $('.v-pie'), intro = $('.v-intro'), esc = $('.escenario');
-    /* contorno de la K en las medidas del logo original (viewBox 640 x 630) */
-    const K = [[42,42],[215,42],[215,270],[372,42],[582,42],[378,312],[582,590],[380,590],[215,348],[215,590],[42,590]];
-    const centro = [128.5, 316];          /* centro del palo de la K: por ahí se entra */
-    const imgs = $$('img', fotos), nombres = $$('[data-foto]', pie);
-    let foto = 0, reloj = 0, adentro = false;
-
-    const muestra = n => {
-      if (n === foto) return;
-      imgs.forEach((im, i) => { im.classList.toggle('antes', i === foto); im.classList.remove('ve'); im.style.zIndex = i === n ? 2 : i === foto ? 1 : 0; });
-      void imgs[n].offsetWidth;
-      imgs[n].classList.remove('antes'); imgs[n].classList.add('ve');
-      nombres.forEach((b, i) => { b.hidden = i !== n; });
-      foto = n;
+  /* ---------- portada: las webs de los clientes pasan una por una y se recorren solas ---------- */
+  const pista = $('.ini-pista');
+  if (pista) {
+    const webs = $$('.ini-web[data-web]', pista), nombres = $$('.ini-nombres button'), pausa = $('.ini-pausa');
+    const DURA = 8200;                       /* milisegundos que se queda cada web */
+    let activa = 0, lleva = 0, antes = 0, visible = true, encima = false, parada = quieto, dedo = 0;
+    const lugar = n => webs[n].offsetLeft - parseFloat(getComputedStyle(pista).paddingLeft);
+    const marca = n => { activa = n; lleva = 0; nombres.forEach((b, i) => { b.setAttribute('aria-current', String(i === n)); b.style.setProperty('--p', parada && i === n ? 1 : 0); }); };
+    const va = n => { marca(n); dedo = performance.now() + 900; pista.scrollTo({ left: lugar(n), behavior: quieto ? 'instant' : 'smooth' }); };
+    /* cada web baja por su propia página mientras está de turno, y vuelve arriba al salir */
+    const recorre = (w, k) => {
+      const v = $('.marco-vista', w), im = $('img', w), [pc, cel] = w.dataset.baja.split(','), chico = innerWidth < 761;
+      /* data-baja: hasta dónde baja, en píxeles de la web original (computadora, celular) */
+      const y = Math.min(im.offsetHeight - v.offsetHeight, (chico ? cel : pc) * im.offsetWidth / (chico ? 390 : 1440));
+      im.style.transform = `translate3d(0,${(-Math.max(0, y) * k).toFixed(1)}px,0)`;
     };
-
-    const pinta = () => {
-      const W = esc.clientWidth, H = quieto ? innerHeight : esc.clientHeight;
-      const e = esc.getBoundingClientRect(), h = hueco.getBoundingClientRect(), v = ventana.getBoundingClientRect();
-      const p = quieto ? 0 : acota(-v.top / (v.height - H));
-      const s0 = h.width / 580, x0 = h.left - e.left, y0 = h.top - e.top;
-      const c0 = [x0 + (centro[0] - 22) * s0, y0 + (centro[1] - 22) * s0], c1 = [W / 2, H / 2];
-      const s1 = Math.max(W / 2 / 68, H / 2 / 245) * 1.1, r = s1 / s0;
-      const t = acota((p - .03) / .6), av = t * t * (3 - 2 * t);
-      const g = Math.pow(r, av), s = s0 * g;
-      /* zoom puro alrededor de un punto fijo: arranca en el logo y termina llenando la pantalla */
-      const F = c0.map((c, i) => (c1[i] - r * c) / (1 - r));
-      const c = c0.map((q, i) => F[i] + g * (q - F[i]));
-      const ox = c[0] - centro[0] * s, oy = c[1] - centro[1] * s;
-      media.style.clipPath = av >= 1 ? 'none' : `polygon(${K.map(([x, y]) => `${(ox + x * s).toFixed(1)}px ${(oy + y * s).toFixed(1)}px`).join(',')})`;
-      linea.setAttribute('transform', `translate(${ox.toFixed(2)} ${oy.toFixed(2)}) scale(${s.toFixed(4)})`);
-      trazo.style.visibility = av >= 1 ? 'hidden' : '';
-      const k0 = W < 761 ? 1 : .92, q = acota((g - 1) / .6), kcx = x0 + h.width / 2 - W / 2, kcy = y0 + h.height / 2 - H / 2;
-      fotos.style.setProperty('--k', `${(h.width / k0).toFixed(1)}px`);
-      fotos.style.transform = `translate(${(kcx * (1 - q)).toFixed(1)}px,${(kcy * (1 - q)).toFixed(1)}px) scale(${(k0 + (1 - k0) * q).toFixed(4)})`;
-      if (!quieto) {
-        const sale = acota(p / .2);
-        copia.style.opacity = 1 - sale; copia.style.transform = `translateX(${(-6 * sale).toFixed(2)}vw)`;
-        copia.classList.toggle('va', sale >= 1);
-        pie.style.opacity = 1 - acota(p / .08);
-        const ent = acota((p - .62) / .2), ef = 1 - Math.pow(1 - ent, 3);
-        media.style.setProperty('--velo', acota((p - .5) / .22).toFixed(3));
-        intro.classList.toggle('ve', ent > 0);
-        intro.style.clipPath = `inset(${((1 - ef) * 100).toFixed(1)}% 0 0 0)`;
-        intro.style.transform = `translateY(${((1 - ef) * 60).toFixed(1)}px)`;
+    const suave = t => t * t * (3 - 2 * t);
+    const cuadro = t => {
+      const dt = Math.min(60, t - antes); antes = t;
+      if (visible && !parada && !encima && !document.hidden) {
+        lleva += dt;
+        nombres[activa].style.setProperty('--p', acota(lleva / DURA).toFixed(4));
+        recorre(webs[activa], suave(acota((lleva - 2600) / (DURA - 5000))));
+        if (lleva >= DURA) { const s = activa; setTimeout(() => recorre(webs[s], 0), 700); va((activa + 1) % webs.length); }
       }
-      if ((p > .02) !== adentro) { adentro = p > .02; if (adentro) muestra(0); }
+      requestAnimationFrame(cuadro);
     };
-    /* al enfocar un enlace del título con el teclado, llevar la página hasta ahí */
-    intro.addEventListener('focusin', () => { if (!quieto && !intro.classList.contains('ve')) $('#trabajos').scrollIntoView(); });
-
-    tareas.push(pinta);
-    raiz.classList.add('listo');
-    pinta();
-    if (document.fonts) document.fonts.ready.then(pide);
-
-    if (!quieto) {
-      /* el logo se dibuja y después se abre la ventana */
-      if (scrollY < 40 && linea.animate) {
-        linea.setAttribute('pathLength', '1');
-        linea.style.strokeDasharray = '1 1';
-        const a = linea.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 1300, easing: 'cubic-bezier(.6,0,.2,1)' });
-        a.onfinish = () => { linea.removeAttribute('pathLength'); linea.style.strokeDasharray = 'none'; };
-        imgs[0].animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 1200, delay: 500, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
-      } else linea.style.strokeDasharray = 'none';
-      /* mientras nadie baja, la K va mostrando a los tres clientes */
-      reloj = setInterval(() => { if (!adentro && !document.hidden) muestra((foto + 1) % imgs.length); }, 4600);
-    } else linea.style.strokeDasharray = 'none';
+    const detiene = si => { parada = si; pausa.setAttribute('aria-pressed', String(si)); pausa.setAttribute('aria-label', si ? 'Reanudar el recorrido' : 'Pausar el recorrido'); if (!si) lleva = 0; nombres[activa].style.setProperty('--p', si ? 1 : 0); };
+    nombres.forEach((b, i) => b.addEventListener('click', () => { const s = activa; if (s !== i) setTimeout(() => recorre(webs[s], 0), 700); va(i); }));
+    pausa.addEventListener('click', () => detiene(!parada));
+    /* si la persona desliza con el dedo, el nombre de arriba la sigue */
+    pista.addEventListener('scroll', () => {
+      if (performance.now() < dedo) return;
+      const n = webs.reduce((m, w, i) => Math.abs(lugar(i) - pista.scrollLeft) < Math.abs(lugar(m) - pista.scrollLeft) ? i : m, 0);
+      if (n !== activa) { const s = activa; setTimeout(() => recorre(webs[s], 0), 500); marca(n); }
+    }, { passive: true });
+    if (matchMedia('(hover:hover)').matches) { pista.addEventListener('pointerenter', () => { encima = true; }); pista.addEventListener('pointerleave', () => { encima = false; }); }
+    pista.addEventListener('touchstart', () => { encima = true; }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(e => pista.addEventListener(e, () => { encima = false; lleva = Math.min(lleva, 1500); }, { passive: true }));
+    pista.addEventListener('focusin', () => { encima = true; }); pista.addEventListener('focusout', () => { encima = false; });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: .15 }).observe(pista);
+    if (quieto) detiene(true); else marca(0);
+    addEventListener('resize', () => pista.scrollTo({ left: lugar(activa), behavior: 'instant' }));
+    requestAnimationFrame(t => { antes = t; cuadro(t); });
   }
 
   /* ---------- las capturas largas se recorren solas al bajar ---------- */
@@ -199,7 +170,7 @@ const WHATSAPP = '50670323812';
     const fin = $('#contacto');
     tareas.push(() => {
       const tapa = fin && fin.getBoundingClientRect().top < innerHeight * .92;
-      fijo.classList.toggle('ve', scrollY > innerHeight * .5 && !tapa);
+      fijo.classList.toggle('ve', scrollY > innerHeight * .7 && !tapa);
     });
   }
 

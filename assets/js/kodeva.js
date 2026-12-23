@@ -198,7 +198,7 @@ const WHATSAPP = '50670323812';
   if (fijo) {
     const fin = $('#contacto');
     tareas.push(() => {
-      const tapa = fin && fin.getBoundingClientRect().top < innerHeight * .55;
+      const tapa = fin && fin.getBoundingClientRect().top < innerHeight * .92;
       fijo.classList.toggle('ve', scrollY > innerHeight * .5 && !tapa);
     });
   }

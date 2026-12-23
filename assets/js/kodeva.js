@@ -72,6 +72,7 @@ const WHATSAPP = '50670323812';
       linea.setAttribute('transform', `translate(${ox.toFixed(2)} ${oy.toFixed(2)}) scale(${s.toFixed(4)})`);
       trazo.style.visibility = av >= 1 ? 'hidden' : '';
       const k0 = W < 761 ? 1 : .92, q = acota((g - 1) / .6), kcx = x0 + h.width / 2 - W / 2, kcy = y0 + h.height / 2 - H / 2;
+      fotos.style.setProperty('--k', `${(h.width / k0).toFixed(1)}px`);
       fotos.style.transform = `translate(${(kcx * (1 - q)).toFixed(1)}px,${(kcy * (1 - q)).toFixed(1)}px) scale(${(k0 + (1 - k0) * q).toFixed(4)})`;
       if (!quieto) {
         const sale = acota(p / .2);

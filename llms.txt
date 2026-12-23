@@ -1,0 +1,26 @@
+# Kodeva
+
+> Agencia digital de Costa Rica. Diseña páginas web y ordena la presencia en Google y WhatsApp de negocios de todo el país.
+
+## Servicios
+- Página web nueva o rediseñada, con catálogo o menú, pedidos por WhatsApp, mapa y horario
+- Google Maps y reseñas: creación o corrección de la ficha del negocio
+- Posicionamiento en Google
+- WhatsApp Business: bienvenida, catálogo, respuestas rápidas y etiquetas
+- Reservas y cotizaciones en línea
+- Mantenimiento mensual, opcional
+
+## Cómo trabaja
+- El negocio ve una muestra gratis de su página antes de pagar
+- Pago: 50 % al iniciar y 50 % al entregar, por SINPE Móvil
+- El dominio se traspasa a la cuenta del cliente
+
+## Clientes con página en línea
+- [Sala de Eventos El Sendero](https://salonelsendero.com/)
+- [Laboratorio Clínico Poás](https://labclinicopoas.com/)
+- [Salón de Eventos Los Cedros](https://loscedroseventos.com/)
+
+## Contacto
+- WhatsApp: +506 7032 3812
+- Instagram: https://www.instagram.com/kodeva.cr/
+- Web: https://kevincamposcr.github.io/

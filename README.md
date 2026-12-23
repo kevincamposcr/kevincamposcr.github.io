@@ -1,38 +1,38 @@
-# Kevin Campos Vega · Diseño y desarrollo web
+# Kodeva, agencia digital
 
-Portafolio y página de servicios de diseño web para negocios en Costa Rica.
+Web de la agencia: portafolio de trabajos, servicios y contacto.
 
-Sitio en línea: **https://kevincamposcr.github.io**
+En línea: **https://kevincamposcr.github.io**
 
-## Contenido
+## Qué hay aquí
 
-| Carpeta / archivo | Qué es |
+| Carpeta o archivo | Qué es |
 |---|---|
-| `index.html` | Página principal: probador de páginas en un teléfono, formación, proyectos (tres clientes reales y una muestra), servicios (sin precios, se cotiza cada caso), ficha técnica, proceso, sobre mí, preguntas frecuentes y contacto |
-| `assets/fonts/` | Fuente propia del portafolio (Funnel Sans, licencia OFL) |
-| `assets/img/` | Foto de Kevin, capturas de cada proyecto (`-escritorio.webp`, `-celular.webp` y `-largo.webp` para la laptop) e imagen para compartir en redes (`og.jpg`) |
-| Salón Los Cedros (cliente real) | Vive en su propio dominio, https://www.loscedroseventos.com/. En el portafolio solo están sus capturas: `assets/img/salon-los-cedros-*.webp` |
-| Laboratorio Clínico Poás (cliente real) | Vive en su propio dominio, https://labclinicopoas.com/. En el portafolio solo están sus capturas: `assets/img/laboratorio-clinico-poas-*.webp` |
-| `demos/bruma-cafe/` | Cafetería: carta con fotos, pedidos para recoger o delivery por WhatsApp, menú administrable con Google Sheets |
-| `demos/barberia-norte/` | Barbería: precios, galería y reserva de citas con horas disponibles (ya no aparece en el portafolio) |
-| `demos/veterinaria-patitas/` | Veterinaria: ficha de cita, emergencias, consejos y preguntas frecuentes (ya no aparece en el portafolio) |
-| `demos/taller-hermanos-solis/` | Taller mecánico bilingüe (español / inglés): diagnóstico interactivo, orden de trabajo, seguimiento por placa y cotización (ya no aparece en el portafolio) |
-| `demos/autos-del-valle/` | Agencia de carros usados: catálogo con filtros, consulta por WhatsApp por carro y calculadora de cuota (ya no aparece en el portafolio) |
-| `demos/cafe-el-mirador/` | Tienda de café con pago con tarjeta (ya no aparece en el portafolio) |
-| `demos/smiledent-grecia/` | Demo a medida para una clínica real (no aparece en el portafolio) |
+| `index.html` | Página principal: portada con la K, trabajos, servicios, cómo trabajamos, preguntas y contacto |
+| `trabajos/` | Una página por trabajo: El Sendero, Laboratorio Clínico Poás, Los Cedros y Bruma Café (muestra). Sirven para mandar el enlace por WhatsApp |
+| `assets/css/kodeva.css` | Colores, letras y diseño de todas las páginas |
+| `assets/js/kodeva.js` | Movimiento, menú, calendario de ejemplo y mensajes de WhatsApp |
+| `assets/img/` | Capturas de cada trabajo, imágenes para compartir (`og-*.jpg`) e íconos |
+| `assets/video/` | Videos del salón Los Cedros |
+| `404.html`, `robots.txt`, `sitemap.xml`, `llms.txt` | Página de error y archivos para buscadores |
+| `demos/` | Muestras para negocios |
 
-> Los negocios de las demos son ficticios y se usan solo para mostrar el trabajo.
-> Las fotos son de [Pexels](https://www.pexels.com) (licencia libre) y están guardadas dentro de cada demo, en su carpeta `img/`.
-> Cada demo trae sus propias fuentes en `fonts/` (todas de Google Fonts, licencia OFL), así que no depende de servicios externos.
+## Cambios frecuentes
 
-## Cómo editar
+- **Número de WhatsApp:** primera línea de `assets/js/kodeva.js` (`const WHATSAPP`). También aparece escrito como `7032 3812` en el contacto y al pie.
+- **Mensaje de un botón:** en el HTML, el texto dentro de `data-wa="..."`.
+- **Preguntas:** en `index.html`, cada una es un `<details>`. Si cambia una, cambie también su copia en el bloque `FAQPage` del inicio del archivo.
+- **Colores de un trabajo:** `.caso-sendero`, `.caso-lab`, `.caso-cedros` y `.caso-bruma` en `kodeva.css`.
 
-- **WhatsApp del portafolio:** en `index.html`, cambie `const WHATSAPP = "50670323812"`.
-- **Proyectos del portafolio:** lista `PROYECTOS` en `index.html` (nombre, tipo, descripción, tres puntos y color de fondo). Para un cliente real con dominio propio agregue `url:"https://..."` y `real:true`: se marca como «Cliente real» y los botones abren su página. Las capturas van en `assets/img/<carpeta>-escritorio.webp` (1200 × 750) y `assets/img/<carpeta>-celular.webp` (540 × 1169).
-- **Preguntas frecuentes:** lista `PREGUNTAS` en `index.html`.
-- **WhatsApp de las demos:** en cada demo, `KEVIN_WA` (o `CONFIG.whatsapp` en Bruma Café).
-- **Agregar un trabajo nuevo:** cree una carpeta dentro de `demos/` con su `index.html`, tome sus dos capturas y agréguelo a la lista `PROYECTOS`.
+## Agregar un trabajo nuevo
 
-## Publicación
+1. Copie una carpeta de `trabajos/` y cambie textos, enlaces e imágenes.
+2. Capturas: computadora de 1600 x 1000 (`nombre-pc.webp`) y celular de 600 x 1231 (`nombre-cel-1.webp` a `-4.webp`).
+3. Copie un bloque `<article class="caso ...">` en `index.html` y póngale los colores del cliente.
+4. Agregue la dirección nueva en `sitemap.xml`.
 
-El sitio se publica gratis con **GitHub Pages** desde la rama `main`. Los cambios tardan uno o dos minutos en verse en línea (use Ctrl + F5 para recargar sin caché).
+Solo se muestran trabajos con permiso del cliente.
+
+## Créditos
+
+Letra Mona Sans (licencia OFL, en `assets/fonts/`). Íconos Phosphor (licencia MIT). Fotos de Bruma Café de Pexels.

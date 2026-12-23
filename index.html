@@ -1,893 +1,239 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CR" class="quieto">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kevin Campos Vega · Diseño y desarrollo web en Costa Rica</title>
-<meta name="description" content="Páginas web para negocios de Costa Rica, diseñadas y programadas a la medida: rápidas, seguras y pensadas para vender desde el celular. Vea una muestra de su página antes de pagar.">
-<meta name="theme-color" content="#3e6a6e">
+<title>Kodeva | Páginas web para negocios de Costa Rica</title>
+<meta name="description" content="Diseñamos la página web de su negocio, ordenamos su Google Maps y dejamos listo su WhatsApp. Usted ve una muestra gratis y después decide.">
+<link rel="canonical" href="https://kevincamposcr.github.io/">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Kodeva">
+<meta property="og:locale" content="es_CR">
 <meta property="og:url" content="https://kevincamposcr.github.io/">
-<meta property="og:title" content="Kevin Campos Vega · Diseño y desarrollo web">
-<meta property="og:description" content="Una página web a la altura de su negocio. Vea una muestra de su página antes de pagar.">
+<meta property="og:title" content="Kodeva | Páginas web para negocios de Costa Rica">
+<meta property="og:description" content="Diseñamos la página web de su negocio, ordenamos su Google Maps y dejamos listo su WhatsApp. Usted ve una muestra gratis y después decide.">
 <meta property="og:image" content="https://kevincamposcr.github.io/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233e6a6e'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='26' fill='%23fff' letter-spacing='-1'%3EKCV%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-/* Kevin Campos Vega · estudio: papel claro, pizarra suave y un verde azulado tranquilo; Funnel Sans */
-@font-face{font-family:"Funnel Sans";src:url(assets/fonts/funnel-sans.woff2) format("woff2");font-weight:300 800;font-display:swap}
-@font-face{font-family:"Funnel Sans";src:url(assets/fonts/funnel-sans-ext.woff2) format("woff2");font-weight:300 800;font-display:swap;unicode-range:U+0100-02BA,U+20A0-20AB,U+20AD-20C0,U+1E00-1EFF}
-:root{
-  --azul:#3e6a6e; --azul2:#2f5559; --azul3:#7fb0ac; --hielo:#cfe1df; --hielo2:#e8f0ee; --noche:#1f2b2d;
-  --papel:#f4f5f1; --blanco:#fff; --ink:#1c2427; --ink2:#334043; --mut:#5c686b; --line:#d8ddd7; --line2:#e5e9e4;
-  --disp:"Funnel Sans",system-ui,sans-serif; --sans:"Funnel Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --ease:cubic-bezier(.16,1,.3,1);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%;scrollbar-color:#b6c0bd var(--papel)}
-body{font:400 17px/1.6 var(--sans);background:var(--papel);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip;caret-color:var(--azul)}
-img{display:block;max-width:100%}
-a{color:inherit;text-underline-offset:4px}
-button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
-::selection{background:var(--azul);color:#fff}
-:focus-visible{outline:2px solid var(--azul);outline-offset:4px;border-radius:6px}
-.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.wrap{width:min(1280px,100% - 48px);margin-inline:auto}
-h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:-.025em;line-height:.96;text-wrap:balance}
-.num{font-variant-numeric:tabular-nums}
-
-/* ---------- navegación ---------- */
-.nav{position:fixed;top:0;left:0;right:0;z-index:50;color:#fff;transition:background .4s,color .4s,box-shadow .4s}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
-.nav.sc{background:rgba(62,106,110,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.nav.claro{background:rgba(244,245,241,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
-.marca{display:flex;align-items:center;gap:12px;text-decoration:none}
-.marca i{width:38px;height:38px;border-radius:11px;background:#fff;color:var(--azul);display:grid;place-items:center;font:700 13px var(--disp);font-style:normal;letter-spacing:-.02em;transition:background .4s,color .4s}
-.nav.claro .marca i{background:var(--azul);color:#fff}
-.marca b{font:600 18px/1 var(--disp);letter-spacing:-.02em}
-.menu{display:flex;gap:30px;list-style:none;font-size:15px}
-.menu a{text-decoration:none;opacity:.78;transition:opacity .2s}
-.menu a:hover{opacity:1}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;transition:transform .5s var(--ease),background .3s,color .3s,box-shadow .3s}
-.btn:hover{transform:translateY(-2px)}
-.btn-blanco{background:#fff;color:var(--azul2)}.btn-blanco:hover{box-shadow:0 18px 34px -16px rgba(0,0,0,.45)}
-.btn-linea{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);color:#fff}.btn-linea:hover{background:rgba(255,255,255,.1)}
-.btn-azul{background:var(--azul);color:#fff}.btn-azul:hover{background:var(--azul2)}
-.btn-tinta{box-shadow:inset 0 0 0 1.5px var(--ink)}.btn-tinta:hover{background:var(--ink);color:#fff}
-.nav .btn{min-height:44px;padding:0 18px;font-size:15px;background:#fff;color:var(--azul2)}
-.nav.claro .btn{background:var(--azul);color:#fff}
-.nav.noche{background:rgba(31,43,45,.9);color:#fff;box-shadow:0 1px 0 #34464a}
-.nav.noche .btn{background:#fff;color:var(--azul2)}
-.nav.noche .marca i{background:#fff;color:var(--azul)}
-.hamb{display:none;width:44px;height:44px;border-radius:50%;place-items:center}
-.hamb .i{width:24px;height:24px}
-
-/* ---------- portada ---------- */
-.portada{background:var(--azul);color:#fff;position:relative;overflow:clip;isolation:isolate}
-/* luces que se mueven despacio detrás del azul (portada y contacto) */
-.portada::before,.portada::after,.contacto::before,.contacto::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;will-change:transform}
-.portada::before,.contacto::before{width:70vmax;height:70vmax;right:-22vmax;top:-30vmax;background:radial-gradient(closest-side,rgba(160,205,199,.42),rgba(160,205,199,0));animation:luz1 22s ease-in-out infinite alternate}
-.portada::after,.contacto::after{width:56vmax;height:56vmax;left:-20vmax;bottom:-30vmax;background:radial-gradient(closest-side,rgba(32,66,70,.55),rgba(32,66,70,0));animation:luz2 27s ease-in-out infinite alternate}
-@keyframes luz1{to{transform:translate(-16vmax,12vmax) scale(1.18)}}
-@keyframes luz2{to{transform:translate(20vmax,-10vmax) scale(1.22)}}
-.foco{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(460px circle at var(--mx,72%) var(--my,35%),rgba(255,255,255,.09),transparent 62%);opacity:0;transition:opacity .6s}
-.portada:hover .foco{opacity:1}
-.portada .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:min(100svh,960px);padding:118px 0 64px}
-.portada h1{font-size:clamp(44px,6.1vw,94px);font-weight:600;letter-spacing:-.03em;line-height:.92}
-.portada h1 span{display:block;overflow:hidden;padding-bottom:.06em}
-.portada h1 span>em{display:block;font-style:normal;animation:sube 1.1s var(--ease) both}
-.portada h1 span:nth-child(2)>em{animation-delay:.08s}.portada h1 span:nth-child(3)>em{animation-delay:.16s}
-@keyframes sube{from{transform:translateY(105%)}}
-.portada .sub{font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:#e3eeec;max-width:44ch;margin-top:28px;animation:aparece 1s .35s var(--ease) both}
-.portada .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px;animation:aparece 1s .45s var(--ease) both}
-.lugar{display:flex;align-items:center;gap:10px;margin-top:40px;font-size:14.5px;color:#d3e3e0;animation:aparece 1s .55s var(--ease) both}
-.lugar::before{content:"";width:8px;height:8px;border-radius:50%;background:#b9e8cf;box-shadow:0 0 0 5px rgba(185,232,207,.2)}
-@keyframes aparece{from{opacity:0;transform:translateY(14px)}}
-
-/* el probador: elija un negocio y pruebe su página */
-.probador{display:grid;grid-template-columns:auto auto;gap:26px;align-items:center;justify-content:end;animation:aparece 1.2s .3s var(--ease) both}
-.selector{display:grid;gap:4px}
-.selector p{font-size:13.5px;color:#d3e2df;margin-bottom:8px;max-width:17ch;line-height:1.4}
-.selector button{display:flex;align-items:center;gap:12px;white-space:nowrap;text-align:left;padding:10px 16px 10px 12px;border-radius:12px;font-size:15.5px;font-weight:500;color:#e1ecea;transition:background .3s,color .3s}
-.selector button::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.4;transition:opacity .3s,transform .3s}
-.selector button:hover{background:rgba(255,255,255,.08);color:#fff}
-.selector button.on{background:#fff;color:var(--azul2)}
-.selector button.on::before{opacity:1;transform:scale(1.2)}
-.selector button{position:relative;overflow:hidden}
-.selector.auto button.on::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--azul3);transform-origin:left;animation:avance 7s linear both}
-@keyframes avance{from{transform:scaleX(0)}}
-.telefono{position:relative;width:clamp(270px,22vw,322px);aspect-ratio:390/812;border-radius:52px;padding:11px;background:#0b0c10;box-shadow:0 0 0 1.5px rgba(255,255,255,.18),0 50px 90px -30px rgba(12,32,34,.6),inset 0 0 0 1px #2a2c33}
-.pantalla{position:relative;width:100%;height:100%;border-radius:41px;overflow:hidden;background:#fff;padding-top:44px}
-.estado-tel{position:absolute;top:0;left:0;right:0;height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 26px 0 30px;font:600 14px var(--sans);color:var(--ink);background:#fff;z-index:1}
-.estado-tel svg{width:46px;height:12px}
-.pantalla iframe{position:absolute;top:44px;left:0;width:390px;border:0;transform-origin:0 0}
-.pantalla img{position:absolute;top:44px;left:0;width:100%;height:calc(100% - 44px);object-fit:cover;object-position:top}
-.isla{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:96px;height:28px;border-radius:20px;background:#0b0c10;z-index:3;pointer-events:none}
-.cortina{position:absolute;inset:0;z-index:2;background:var(--azul);clip-path:inset(0 0 100% 0);pointer-events:none}
-.cortina.pasa{animation:cortina .9s var(--ease)}
-@keyframes cortina{0%{clip-path:inset(100% 0 0 0)}45%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 100% 0)}}
-.abrir{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;font-size:14px;color:#d8e6e3}
-.abrir a{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:600;text-decoration:none}
-.abrir a .i{width:16px;height:16px}
-
-/* ---------- credenciales ---------- */
-.cred{padding:clamp(80px,10vw,140px) 0 clamp(70px,8vw,110px)}
-.cred-top{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(30px,4vw,54px)}
-.cred h2{font-size:clamp(40px,5vw,72px);max-width:13ch}
-.cred-top p{color:var(--mut);max-width:46ch;justify-self:end}
-.tabla{border-top:1.5px solid var(--ink)}
-.fila{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:baseline;padding:clamp(18px,2.4vw,30px) 0;border-bottom:1px solid var(--line)}
-.fila b{font:600 clamp(32px,4.4vw,64px)/1 var(--disp);letter-spacing:-.025em}
-.fila span{color:var(--ink2);font-size:clamp(15px,1.3vw,18px)}
-.fila small{font-size:14px;color:var(--mut);white-space:nowrap}
-.cred-pie{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;font-size:15px;color:var(--mut)}
-.cred-pie a{color:var(--ink);font-weight:600}
-
-/* ---------- proyectos ---------- */
-.proyectos{padding-bottom:clamp(60px,8vw,120px)}
-.sec-top{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
-.sec-top h2{font-size:clamp(56px,8vw,128px);letter-spacing:-.035em}
-.sec-top p{color:var(--mut);max-width:46ch;justify-self:end}
-.caso{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line)}
-.caso:nth-child(even){grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr)}
-.caso:nth-child(even) .lienzo{order:2}
-.lienzo{position:relative;display:block;border-radius:22px;overflow:hidden;aspect-ratio:16/10.4;background:var(--fondo,#ddd);text-decoration:none}
-.lienzo .nav-b{position:absolute;left:7%;top:9%;width:78%;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.55);transition:transform 1s var(--ease)}
-.lienzo .barra{height:26px;background:#eeeeea;display:flex;align-items:center;gap:6px;padding:0 12px}
-.lienzo .barra i{width:8px;height:8px;border-radius:50%;background:#cfcfc9}
-.lienzo .nav-b img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
-.lienzo .cel{position:absolute;right:6%;bottom:-14%;width:24%;aspect-ratio:390/812;border-radius:26px;padding:6px;background:#0b0c10;box-shadow:0 30px 50px -24px rgba(0,0,0,.65);transition:transform 1s var(--ease)}
-.lienzo .cel img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:top;border-radius:20px}
-.lienzo:hover .nav-b{transform:translateY(-6px)}
-.lienzo:hover .cel{transform:translateY(-14px)}
-.ficha{display:grid;gap:14px;align-content:start}
-.ficha .tipo{font-size:14.5px;color:var(--mut)}
-.ficha h3{font-size:clamp(36px,3.8vw,56px);letter-spacing:-.03em}
-.ficha p{color:var(--ink2)}
-.ficha ul{list-style:none;display:grid;gap:8px;margin:4px 0 6px;border-top:1px solid var(--line);padding-top:14px}
-.ficha li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:15.5px}
-.ficha li .i{width:18px;height:18px;color:var(--azul);margin-top:3px}
-.ver{display:inline-flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;color:var(--azul);justify-self:start;padding:8px 0;border-bottom:1.5px solid currentColor}
-.ver .i{width:18px;height:18px;transition:transform .4s var(--ease)}
-.ver:hover .i{transform:translate(3px,-3px)}
-.aviso{margin-top:28px;font-size:14.5px;color:var(--mut);border-top:1px solid var(--line);padding-top:18px}
-
-
-/* ---------- manifiesto que se enciende palabra por palabra ---------- */
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.manifiesto{font:500 clamp(30px,3.7vw,58px)/1.16 var(--disp);letter-spacing:-.02em;max-width:26ch;margin-bottom:clamp(44px,6vw,80px);color:var(--ink)}
-.manifiesto b{font-weight:600;color:var(--azul)}
-.manifiesto .sp{opacity:.14}
-
-/* ---------- la laptop: el escenario fijo de los proyectos (solo computadora) ---------- */
-.dive{display:none}
-@media (min-width:1024px) and (prefers-reduced-motion:no-preference){
-  .dive{display:block;position:relative;height:calc(100vh + 3380px)}
-  .proyectos{display:none}
-}
-.escena{position:sticky;top:0;height:100vh;min-height:640px;overflow:hidden;isolation:isolate;background:var(--papel);
-  --t:0;--ly:9vh;--ls:.56;--rx:22deg;--bo:1;--ui:0;--pan:0px;
-  /* el texto va a la izquierda; la laptop (con su base, 118% de ancho) cabe en lo que queda a la derecha */
-  --il:max(4vw,calc((100vw - 1560px) / 2));--iw:clamp(250px,23vw,330px);
-  --ia:calc(var(--il) + var(--iw) + 56px);--ib:calc(100vw - var(--il));
-  --lw:min(calc((var(--ib) - var(--ia)) / 1.18),calc((max(100vh,640px) - 210px) * 1.5),1180px);
-  --cx:calc((var(--ia) + var(--ib)) / 2)}
-.oscuro{position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 80% at 60% 45%,#2b3b3e,var(--noche) 70%);clip-path:circle(calc(var(--t) * 125vmax) at 55% 56%)}
-.dive-cab{position:absolute;left:0;right:0;top:clamp(90px,13vh,140px);text-align:center;transform:translateY(calc(var(--t) * -140px));opacity:calc(1 - var(--t) * 1.6)}
-.dive-cab h2{font-size:clamp(72px,10vw,168px);letter-spacing:-.035em}
-.dive-cab p{color:var(--mut);margin-top:14px;font-size:18px}
-.laptop{position:absolute;left:50%;top:52%;width:var(--lw);transform-origin:50% 70%;
-  transform:translate(-50%,-50%) translate(calc(var(--t) * (var(--cx) - 50vw)),var(--ly)) perspective(1800px) rotateX(var(--rx)) scale(var(--ls));will-change:transform}
-.tapa{position:relative;display:block;background:#0b0c10;border-radius:20px 20px 8px 8px;padding:2.1% 2.1% 3.2%;box-shadow:inset 0 0 0 1.5px #3b3e46,0 50px 90px -40px rgba(0,0,0,.55)}
-.camara{position:absolute;top:.8%;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#23262d;box-shadow:inset 0 0 0 1.5px #30333b}
-.pant{position:relative;display:block;aspect-ratio:16/10;border-radius:4px;overflow:hidden;background:#000}
-.pant img{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;transform:translateY(var(--pan));will-change:transform,opacity}
-.pant img.on{opacity:1}
-.pant::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(115deg,rgba(255,255,255,.08),rgba(255,255,255,0) 38%);pointer-events:none}
-.flash{position:absolute;inset:0;z-index:3;background:#fff;opacity:0;pointer-events:none}
-.base{position:relative;width:118%;margin-left:-9%;height:calc(var(--lw) * .034);background:linear-gradient(180deg,#e4e6ea,#b4b8c0 70%,#8f949d);border-radius:2px 2px 22px 22px / 2px 2px 60% 60%;opacity:var(--bo);box-shadow:0 30px 40px -20px rgba(0,0,0,.35)}
-.base::before{content:"";position:absolute;left:50%;top:0;width:15%;height:38%;transform:translateX(-50%);background:linear-gradient(#9da2ab,#c7cad0);border-radius:0 0 10px 10px}
-.ticket{position:absolute;z-index:4;right:calc(100vw - var(--cx) - var(--lw) / 2 + 56px);top:max(92px,calc(max(100vh,640px) / 2 - var(--lw) * .343 - 46px));width:clamp(230px,calc(var(--lw) * .34),300px);padding:24px 28px 16px 40px;background:#fff;color:var(--ink);border-radius:4px;box-shadow:0 24px 50px -16px rgba(0,0,0,.6);transform:rotate(2deg);transform-origin:50% 0;opacity:var(--ui);pointer-events:none}
-.ticket i{position:absolute;width:15px;height:15px;border-radius:50%;background:var(--ink);box-shadow:inset 0 2px 3px rgba(0,0,0,.4)}
-.ticket i:nth-child(1){left:11px;top:11px}.ticket i:nth-child(2){right:11px;top:11px}.ticket i:nth-child(3){left:11px;bottom:11px}.ticket i:nth-child(4){right:11px;bottom:11px}
-.ticket b{display:block;font:800 clamp(22px,calc(var(--lw) * .03),30px)/1 var(--disp);letter-spacing:-.02em;text-transform:uppercase;margin-bottom:8px}
-.ticket span{display:block;text-align:right;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:5px 0 3px;border-bottom:1.5px dotted #2a2a2a}
-.caso-info{position:absolute;z-index:4;left:var(--il);top:calc(50% + 28px);width:var(--iw);transform:translateY(-50%);color:#fff;opacity:var(--ui);pointer-events:none}
-.escena.activa .caso-info{pointer-events:auto}
-.caso-info .tipo{font-size:14px;color:#a9adbb}
-.caso-info h3{font-size:clamp(34px,3vw,48px);letter-spacing:-.03em;margin:8px 0 14px}
-.caso-info p{color:#c9ccd6;font-size:15.5px;line-height:1.55}
-.caso-info ul{list-style:none;display:grid;gap:8px;margin:18px 0 22px;padding-top:16px;border-top:1px solid #3a4c50}
-.caso-info li{display:grid;grid-template-columns:20px 1fr;gap:8px;font-size:14.5px;color:#e2e4ea}
-.caso-info li .i{width:17px;height:17px;color:var(--azul3);margin-top:3px}
-.caso-info .ver{color:#fff;border-color:rgba(255,255,255,.6)}
-.pasa{display:flex;align-items:center;gap:14px;margin-top:34px}
-.redondo{width:52px;height:52px;border-radius:50%;box-shadow:inset 0 0 0 1.6px rgba(255,255,255,.85);display:grid;place-items:center;color:#fff;transition:transform .3s var(--ease),background .3s}
-.redondo:hover{transform:scale(1.08)}
-.redondo.lleno{background:#fff;color:var(--azul2);box-shadow:none}
-.redondo.lleno:hover{background:var(--hielo)}
-.redondo[disabled]{opacity:.35;cursor:default;transform:none}
-.cuenta{font-size:13px;font-weight:700;letter-spacing:.16em;color:#a9adbb}
-.pista{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);opacity:calc(1 - var(--t) * 3)}
-.pista i{position:relative;width:1.5px;height:24px;background:rgba(28,36,39,.18);overflow:hidden}
-.pista i::after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:var(--ink);animation:gota 1.6s cubic-bezier(.6,0,.4,1) infinite}
-@keyframes gota{to{top:100%}}
-.dive-aviso{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:13px;color:#7f8392;opacity:var(--ui);white-space:nowrap}
-
-/* ---------- el gafete colgante ---------- */
-.colgante{position:relative;height:clamp(500px,44vw,600px);display:flex;justify-content:center;overflow:visible}
-.gafete{position:relative;width:min(300px,80vw);transform-origin:50% -260px;margin-top:150px}
-.cinta-cuello{position:absolute;left:50%;bottom:calc(100% - 8px);width:36px;height:420px;transform:translateX(-50%);background:var(--azul);overflow:hidden;border-radius:2px;box-shadow:inset -6px 0 8px -6px rgba(0,0,0,.35),inset 6px 0 8px -6px rgba(255,255,255,.25)}
-.cinta-cuello span{position:absolute;left:50%;top:0;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font:700 11px/1 var(--sans);letter-spacing:.22em;color:#fff;white-space:nowrap}
-.gancho{position:absolute;left:50%;top:-58px;width:46px;height:54px;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
-.funda{position:relative;padding:12px;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.22));box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),inset 0 0 0 2px rgba(13,14,18,.06),0 34px 60px -26px rgba(13,14,18,.45);backdrop-filter:blur(2px)}
-.funda::before{content:"";position:absolute;left:50%;top:7px;width:58px;height:8px;transform:translateX(-50%);border-radius:6px;background:var(--papel);box-shadow:inset 0 1px 2px rgba(0,0,0,.25);z-index:2}
-.funda::after{content:"";position:absolute;inset:0;border-radius:18px;background:linear-gradient(120deg,rgba(255,255,255,.4),rgba(255,255,255,0) 30%,rgba(255,255,255,0) 70%,rgba(255,255,255,.18));pointer-events:none}
-.carnet{position:relative;background:#fff;border-radius:10px;overflow:hidden;color:var(--ink)}
-.carnet-top{display:flex;justify-content:space-between;align-items:center;padding:20px 16px 12px;background:var(--azul);color:#fff}
-.carnet-top b{font:700 17px var(--disp);letter-spacing:-.02em}
-.carnet-top span{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
-.carnet-id{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;padding:16px 16px 6px}
-.carnet img{width:76px;height:94px;object-fit:cover;object-position:50% 16%;border-radius:6px;box-shadow:0 0 0 1px rgba(13,14,18,.08)}
-.carnet-id small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--azul);margin-bottom:6px}
-.carnet figcaption{padding:6px 16px 16px;display:grid;gap:0}
-.carnet-id b{display:block;font:700 20px/1.08 var(--disp);letter-spacing:-.02em}
-.fila-c{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 0 4px;border-bottom:1.5px dotted #b9bcc5;font-size:12.5px}
-.fila-c small{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
-.fila-c em{font-style:normal;font-weight:600}
-@media (max-width:900px){.colgante{height:auto;padding-top:120px;padding-bottom:20px}.gafete{margin-top:0;width:min(290px,80vw)}.cinta-cuello{height:200px}}
-/* ---------- servicios ---------- */
-.servicios{background:var(--noche);color:#fff;padding:clamp(80px,10vw,140px) 0}
-.servicios .sec-top p{color:#aebcba}
-.serv{border-top:1px solid #3a4c50}
-.sv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) auto;gap:clamp(20px,4vw,60px);align-items:start;padding:clamp(26px,3vw,40px) 0;border-bottom:1px solid #3a4c50}
-.sv h3{font-size:clamp(26px,2.7vw,40px);letter-spacing:-.025em;line-height:1.02}
-.sv p{color:#c3cfcd}
-.sv ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.sv li{font-size:13.5px;padding:6px 12px;border-radius:999px;background:#2b3a3d;color:#dbe5e3}
-.sv .btn{min-height:48px;padding:0 20px;font-size:15px;box-shadow:inset 0 0 0 1.5px #56696d;color:#fff}
-.sv .btn:hover{background:#fff;color:var(--ink)}
-.extras{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:30px;color:#aebcba;font-size:15.5px}
-.extras b{color:#fff;font-weight:600}
-.nota-serv{margin-top:14px;color:#a7aab4;font-size:15px}
-
-/* ---------- sello de cliente real y paquete sugerido ---------- */
-.sello{display:inline-flex;align-items:center;gap:8px;justify-self:start;font-size:13.5px;font-weight:600;color:var(--azul2);background:var(--hielo2);box-shadow:inset 0 0 0 1px var(--hielo);padding:5px 12px 5px 10px;border-radius:999px}
-.sello::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--azul)}
-.sello.muestra{color:var(--mut);background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
-.sello.muestra::before{background:#aab4b1}
-.paquete{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;margin-top:clamp(34px,4vw,54px);padding:clamp(24px,3vw,36px);border-radius:20px;background:#2a3a3d;box-shadow:inset 0 0 0 1px #3a4c50}
-.paquete b{display:block;font:600 clamp(22px,2.2vw,30px)/1.15 var(--disp);letter-spacing:-.02em}
-.paquete p{color:#c3cfcd;margin-top:8px;max-width:58ch}
-.paquete .btn{background:#fff;color:var(--azul2)}
-@media (max-width:900px){.paquete{grid-template-columns:1fr}}
-
-/* ---------- ficha técnica ---------- */
-.tecnica{padding:clamp(80px,10vw,140px) 0}
-.tec-g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,96px);align-items:start}
-.tecnica h2{font-size:clamp(40px,5vw,72px)}
-.tecnica .lead{color:var(--mut);margin-top:20px;max-width:42ch}
-.specs{border-top:1.5px solid var(--ink)}
-.spec{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
-.spec b{font-weight:600}
-.spec span{color:var(--mut)}
-
-/* ---------- proceso ---------- */
-.proceso{background:var(--hielo2);padding:clamp(80px,10vw,140px) 0}
-.pasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:p;border-top:1.5px solid var(--ink)}
-.paso{position:relative;padding:28px 24px 8px 0}
-.paso+.paso{padding-left:24px;border-left:1px solid #c6d8d5}
-.paso::before{counter-increment:p;content:counter(p);display:block;font:600 64px/1 var(--disp);letter-spacing:-.03em;color:var(--azul);margin-bottom:18px}
-.paso h3{font-size:26px;letter-spacing:-.02em}
-.paso p{color:var(--ink2);margin-top:8px;font-size:16px}
-.terminos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(36px,4vw,56px)}
-.terminos div{background:#fff;border-radius:16px;padding:20px 22px;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start}
-.terminos .i{width:26px;height:26px;color:var(--azul)}
-.terminos b{display:block}
-.terminos span{color:var(--mut);font-size:15px}
-
-/* ---------- sobre mí ---------- */
-.sobre{padding:clamp(80px,10vw,140px) 0;overflow:clip}
-.sobre-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,96px);align-items:center}
-.retrato{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:#ccc}
-.retrato img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
-.retrato figcaption{position:absolute;left:14px;bottom:14px;background:rgba(28,36,39,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:13.5px;padding:8px 13px;border-radius:999px}
-.sobre h2{font-size:clamp(44px,5.6vw,84px)}
-.sobre p{color:var(--ink2);margin-top:20px;max-width:56ch;font-size:18px}
-.sobre p strong{color:var(--ink);font-weight:600}
-.datos{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:30px;border-top:1.5px solid var(--ink)}
-.datos div{padding:14px 0;border-bottom:1px solid var(--line)}
-.datos small{display:block;font-size:13px;color:var(--mut)}
-.datos b{font-weight:600}
-.sobre .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-
-/* ---------- preguntas ---------- */
-.faq{padding:0 0 clamp(80px,10vw,140px)}
-.faq-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,96px);align-items:start}
-.faq h2{font-size:clamp(40px,5vw,72px);position:sticky;top:110px}
-.qs{border-top:1.5px solid var(--ink)}
-.q{border-bottom:1px solid var(--line)}
-.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;text-align:left;font:600 clamp(19px,1.7vw,23px)/1.3 var(--disp);letter-spacing:-.02em}
-.q button i{position:relative;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);flex:none;transition:background .3s,transform .5s var(--ease)}
-.q button i::before,.q button i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
-.q button i::after{transform:translate(-50%,-50%) rotate(90deg)}
-.q.open button i{background:var(--azul);color:#fff;box-shadow:none;transform:rotate(45deg)}
-.q .a{max-height:0;overflow:hidden;transition:max-height .5s var(--ease)}
-.q .a p{padding:0 56px 26px 0;color:var(--ink2)}
-
-/* ---------- contacto ---------- */
-.contacto{background:var(--azul);color:#fff;position:relative;overflow:hidden;isolation:isolate}
-/* cinta de negocios que pasa lento al final */
-.cinta{overflow:hidden;margin-top:clamp(50px,7vw,90px);pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.cinta div{display:flex;gap:.5em;width:max-content;font:700 clamp(64px,9vw,150px)/1.05 var(--disp);letter-spacing:-.02em;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.32);animation:cinta 70s linear infinite}
-.cinta span{display:flex;align-items:center;gap:.5em}
-.cinta span::after{content:"";width:.22em;height:.22em;border-radius:50%;background:rgba(255,255,255,.32)}
-@keyframes cinta{to{transform:translateX(-50%)}}
-.contacto .wrap{padding:clamp(90px,11vw,160px) 0 clamp(60px,7vw,90px)}
-.contacto h2{font-size:clamp(60px,10vw,168px);letter-spacing:-.035em;line-height:.88;max-width:10ch}
-.contacto-g{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end;margin-top:clamp(28px,4vw,48px)}
-.contacto p{font-size:clamp(17px,1.5vw,20px);color:#e3eeec;max-width:44ch}
-.contacto .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.pie{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(30px,4vw,50px);padding-top:22px;border-top:1px solid rgba(255,255,255,.25);font-size:14.5px;color:#d3e2df}
-.pie a{color:#fff}
-
-.wa-fab{position:fixed;right:20px;bottom:20px;z-index:45;display:flex;align-items:center;gap:10px;height:56px;padding:0 20px 0 16px;border-radius:999px;background:var(--azul);color:#fff;font-weight:600;font-size:15px;text-decoration:none;box-shadow:0 18px 36px -14px rgba(0,0,0,.55);transform:translateY(140%);transition:transform .6s var(--ease)}
-.wa-fab.vis{transform:none}
-.wa-fab .i{width:22px;height:22px}
-
-/* aparición */
-.rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
-.rv.in{opacity:1;transform:none}
-
-@media (max-width:1100px){
-  .portada .wrap{grid-template-columns:1fr;min-height:0;padding:118px 0 72px}
-  .probador{justify-content:start}
-  .menu{gap:22px}
-}
-@media (max-width:900px){
-  .menu{display:none;position:fixed;inset:76px 0 auto 0;background:var(--papel);color:var(--ink);flex-direction:column;gap:0;padding:8px 24px 24px;box-shadow:0 20px 40px -20px rgba(0,0,0,.3)}
-  .menu.abierto{display:flex}
-  .menu a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-size:18px;opacity:1}
-  .hamb{display:grid}
-  .nav .btn{display:none}
-  .probador{grid-template-columns:1fr;justify-items:center;justify-content:center;width:100%}
-  .selector{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;scrollbar-width:none;width:100%;padding-bottom:4px;order:-1;margin-bottom:4px}
-  .selector::-webkit-scrollbar{display:none}
-  .selector p{display:none}
-  .selector button{padding:9px 14px;font-size:14.5px;background:rgba(255,255,255,.08)}
-  .telefono{width:min(300px,78vw)}
-  .cred-top,.sec-top,.tec-g,.sobre-g,.faq-g{grid-template-columns:1fr}
-  .cred-top p,.sec-top p{justify-self:start}
-  .caso,.caso:nth-child(even){grid-template-columns:1fr}
-  .caso:nth-child(even) .lienzo{order:0}
-  .sv{grid-template-columns:1fr}
-  .pasos{grid-template-columns:1fr 1fr}
-  .paso:nth-child(3){border-left:0;padding-left:0}
-  .paso:nth-child(n+3){border-top:1px solid #c6d8d5}
-  .terminos{grid-template-columns:1fr}
-  .faq h2{position:static}
-  .contacto-g{grid-template-columns:1fr}
-  .retrato{max-width:460px}
-}
-@media (max-width:600px){
-  .wrap{width:min(1280px,100% - 36px)}
-  .fila{grid-template-columns:1fr;gap:4px}
-  .fila small{white-space:normal}
-  .pasos{grid-template-columns:1fr}
-  .paso,.paso+.paso{padding-left:0;border-left:0}
-  .paso+.paso{border-top:1px solid #c6d8d5}
-  .spec{grid-template-columns:1fr;gap:2px}
-  .datos{grid-template-columns:1fr}
-  .portada .ctas .btn{flex:1 1 auto}
-  .lienzo .cel{width:30%;right:5%}
-  .q .a p{padding-right:0}
-  .wa-fab span{display:none}.wa-fab{width:56px;padding:0;justify-content:center}
-}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
-</style>
+<link rel="icon" href="assets/img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icono-180.png">
+<link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/ventana-sendero.webp" imagesrcset="assets/img/ventana-sendero-m.webp 1000w, assets/img/ventana-sendero.webp 1920w" imagesizes="(max-width:760px) 134svh, 100vw">
+<link rel="stylesheet" href="assets/css/kodeva.css">
+<script>document.documentElement.className='js'</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://kevincamposcr.github.io/#kodeva", "name": "Kodeva", "url": "https://kevincamposcr.github.io/", "description": "Agencia digital de Costa Rica. Páginas web, Google Maps, posicionamiento en Google, WhatsApp Business, reservas en línea y mantenimiento para negocios.", "image": "https://kevincamposcr.github.io/assets/img/og.jpg", "logo": "https://kevincamposcr.github.io/assets/img/icono-512.png", "telephone": "+506 7032 3812", "areaServed": {"@type": "Country", "name": "Costa Rica"}, "address": {"@type": "PostalAddress", "addressCountry": "CR"}, "sameAs": ["https://www.instagram.com/kodeva.cr/"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Página web"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Google Maps y reseñas"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Posicionamiento en Google"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "WhatsApp Business"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Reservas y cotizaciones en línea"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Mantenimiento mensual"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo sé que puedo confiar?", "acceptedAnswer": {"@type": "Answer", "text": "Puede entrar ahora mismo a las páginas de nuestros clientes: salonelsendero.com, labclinicopoas.com y loscedroseventos.com. Además, usted ve una muestra de su propia página antes de pagar, y el dominio queda a su nombre."}}, {"@type": "Question", "name": "¿Cuánto cuesta una página?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de lo que su negocio necesite. Cuéntenos su caso por WhatsApp y le damos el precio antes de empezar. La muestra no tiene costo."}}, {"@type": "Question", "name": "¿Cómo se paga?", "acceptedAnswer": {"@type": "Answer", "text": "Por SINPE Móvil. La mitad al iniciar y la otra mitad al entregar, cuando la página ya está lista y a su gusto."}}, {"@type": "Question", "name": "¿Cuánto tarda?", "acceptedAnswer": {"@type": "Answer", "text": "Una página sencilla suele estar lista en pocos días. Si lleva catálogo, reservas o dos idiomas puede tardar un poco más, según la información que haya que preparar."}}, {"@type": "Question", "name": "¿Necesito saber de computadoras?", "acceptedAnswer": {"@type": "Answer", "text": "No. Usted nos manda la información y las fotos por WhatsApp. Del diseño, la publicación y la configuración nos encargamos nosotros."}}, {"@type": "Question", "name": "¿Trabajan en todo el país?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Todo se coordina por WhatsApp, así que no importa en qué provincia esté su negocio."}}, {"@type": "Question", "name": "¿Qué es el dominio y de quién es?", "acceptedAnswer": {"@type": "Answer", "text": "Es el nombre de su página, por ejemplo sunegocio.com, y se renueva una vez al año. Nosotros lo registramos y después se lo traspasamos a su cuenta: es suyo."}}, {"@type": "Question", "name": "¿Puedo pedir cambios después?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Con el mantenimiento mensual los cambios pequeños están incluidos. Si no lo tiene, se cotizan por aparte."}}, {"@type": "Question", "name": "Ya tengo página, ¿me sirve?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. La revisamos y le decimos qué se puede mejorar: el diseño, cómo se ve en el celular, la velocidad o la parte donde el cliente compra, reserva o cotiza."}}, {"@type": "Question", "name": "¿Manejan redes sociales?", "acceptedAnswer": {"@type": "Answer", "text": "No llevamos las publicaciones del día a día. Nos enfocamos en su página, en Google y en WhatsApp."}}]}</script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1-1.2 1.8.8-.4 1.7c-3.5.3-7.2-3.4-6.9-6.9l1.7-.4.8 1.8z"/></symbol>
-  <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-  <symbol id="i-ojo" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
-  <symbol id="i-mitad" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" opacity=".25"/></symbol>
-  <symbol id="i-llave" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
-</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 256 256"><path d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></symbol><symbol id="i-ig" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></symbol><symbol id="i-sale" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol><symbol id="i-menu" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol><symbol id="i-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol><symbol id="i-mas" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol><symbol id="i-lock" viewBox="0 0 256 256"><path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></symbol><symbol id="i-baja" viewBox="0 0 256 256"><path transform="rotate(90 128 128)" d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol><symbol id="i-tel" viewBox="0 0 256 256"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/></symbol><symbol id="i-ruta" viewBox="0 0 256 256"><path d="M237.33,106.21,61.41,41l-.16-.05A16,16,0,0,0,40.9,61.25a1,1,0,0,0,.05.16l65.26,175.92A15.77,15.77,0,0,0,121.28,248h.3a15.77,15.77,0,0,0,15-11.29l.06-.2,21.84-78,78-21.84.2-.06a16,16,0,0,0,.62-30.38ZM149.84,144.3a8,8,0,0,0-5.54,5.54L121.3,232l-.06-.17L56,56l175.82,65.22.16.06Z"/></symbol><symbol id="i-lupa" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol><symbol id="i-ok" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol></svg><a class="salta" href="#contenido">Ir al contenido</a>
+<header class="nav"><div class="caja">
+  <a class="marca" href="#inicio" aria-label="Kodeva, inicio"><svg viewBox="22 22 580 588" aria-hidden="true"><path d="M270 190 L372 42 L582 42 L378 312 L582 590 L380 590 L215 348 L215 42 L42 42 L42 590 L215 590 L215 458" fill="none" stroke="currentColor" stroke-width="44" stroke-miterlimit="10" stroke-linecap="round"/></svg>Kodeva</a>
+  <nav aria-label="Principal" style="margin-left:auto"><ul><li><a href="#trabajos">Trabajos</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#como-trabajamos">Cómo trabajamos</a></li><li><a href="#preguntas">Preguntas</a></li></ul></nav>
+  <div class="nav-mas">
+    <a class="nav-ig" href="https://www.instagram.com/kodeva.cr/" target="_blank" rel="noopener" aria-label="Instagram de Kodeva, @kodeva.cr"><svg class="i" aria-hidden="true"><use href="#i-ig"/></svg></a>
+    <a class="btn btn-wa" href="https://wa.me/50670323812" data-wa="Hola Kodeva, vi su página y quisiera información para mi negocio."><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Escríbanos</a>
+    <button class="nav-abre" type="button" aria-haspopup="dialog" aria-label="Abrir el menú"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+</div></header>
+<dialog class="menu" id="menu" aria-label="Menú">
+  <div class="menu-top"><span class="marca"><svg viewBox="22 22 580 588" aria-hidden="true"><path d="M270 190 L372 42 L582 42 L378 312 L582 590 L380 590 L215 348 L215 42 L42 42 L42 590 L215 590 L215 458" fill="none" stroke="currentColor" stroke-width="44" stroke-miterlimit="10" stroke-linecap="round"/></svg>Kodeva</span><button class="nav-abre" type="button" data-cierra aria-label="Cerrar el menú"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <nav aria-label="Menú del celular"><a href="#trabajos" data-cierra>Trabajos</a><a href="#servicios" data-cierra>Servicios</a><a href="#como-trabajamos" data-cierra>Cómo trabajamos</a><a href="#preguntas" data-cierra>Preguntas</a><a href="#contacto" data-cierra>Contacto</a></nav>
+  <div class="menu-pie"><a class="btn btn-wa" href="https://wa.me/50670323812" data-wa="Hola Kodeva, vi su página y quisiera información para mi negocio."><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Escríbanos por WhatsApp</a><a class="enlace" href="https://www.instagram.com/kodeva.cr/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ig"/></svg>@kodeva.cr</a></div>
+</dialog>
+<main id="contenido">
 
-<nav class="nav" id="nav" aria-label="Principal"><div class="wrap">
-  <a href="#" class="marca" aria-label="Kevin Campos Vega, inicio"><i>KCV</i><b>Kevin Campos Vega</b></a>
-  <ul class="menu" id="menu">
-    <li><a href="#proyectos">Proyectos</a></li>
-    <li><a href="#servicios">Servicios</a></li>
-    <li><a href="#proceso">Proceso</a></li>
-    <li><a href="#sobre-mi">Sobre mí</a></li>
-    <li><a href="#preguntas">Preguntas</a></li>
-  </ul>
-  <a class="btn" href="#" data-wa="Hola Kevin, vi tu portafolio y me interesa una página web para mi negocio.">Cotizar por WhatsApp</a>
-  <button class="hamb" id="hamb" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg class="i"><use href="#i-menu"/></svg></button>
-</div></nav>
-
-<header class="portada" id="portada">
-  <div class="foco" id="foco" aria-hidden="true"></div>
-  <div class="wrap">
-    <div>
-      <h1><span><em>Una página web</em></span><span><em>a la altura</em></span><span><em>de su negocio.</em></span></h1>
-      <p class="sub">Diseño su página, la pongo en Google Maps y dejo su WhatsApp listo para recibir clientes. Usted ve una muestra de su página antes de pagar.</p>
-      <div class="ctas">
-        <a class="btn btn-blanco" href="#" data-wa="Hola Kevin, vi tu portafolio y quisiera cotizar una página web para mi negocio."><svg class="i"><use href="#i-wa"/></svg>Cotizar por WhatsApp</a>
-        <a class="btn btn-linea" href="#proyectos">Ver proyectos</a>
+<section class="ventana" id="inicio" aria-label="Presentación">
+  <span class="ancla" id="trabajos"></span>
+  <div class="escenario">
+    <div class="v-media" aria-hidden="true">
+      <div class="v-fotos">
+        <img class="ve" src="assets/img/ventana-sendero.webp" srcset="assets/img/ventana-sendero-m.webp 1000w, assets/img/ventana-sendero.webp 1920w" sizes="(max-width:760px) 134svh, 100vw" alt="" width="1920" height="1440" fetchpriority="high" style="z-index:2;object-position:52% 60%">
+        <img class="chica" src="assets/img/ventana-lab.webp" alt="" width="1600" height="1000" decoding="async">
+        <img class="chica" src="assets/img/ventana-cedros.webp" alt="" width="1400" height="934" decoding="async" style="object-position:40% 50%">
       </div>
-      <div class="lugar">Desde Grecia, Alajuela, para negocios de todo el país</div>
+      <div class="v-velo"></div>
     </div>
-
-    <div class="probador" aria-label="Pruebe una página de muestra">
-      <div class="selector" id="selector" role="tablist" aria-label="Tipo de negocio">
-        <p>Escoja un tipo de negocio y pruebe su página aquí mismo.</p>
+    <svg class="v-trazo" aria-hidden="true"><path d="M270 190 L372 42 L582 42 L378 312 L582 590 L380 590 L215 348 L215 42 L42 42 L42 590 L215 590 L215 458"/></svg>
+    <div class="v-marco">
+      <div class="v-copia">
+        <h1><span>Que su negocio </span><span>se vea en internet </span><span>tan bien como </span><span>en persona.</span></h1>
+        <p class="entrada">Diseñamos su página web, ordenamos su Google Maps y dejamos listo su WhatsApp. Usted ve una muestra gratis y después decide.</p>
+        <div class="v-ctas"><a class="btn btn-wa" href="https://wa.me/50670323812" data-wa="Hola Kodeva, quisiera una muestra gratis para mi negocio."><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Pedir mi muestra gratis</a><a class="enlace" href="#trabajos">Ver los trabajos</a></div>
       </div>
+      <div class="v-hueco"><p class="v-pie"><span data-foto><b>Sala de Eventos El Sendero</b> salonelsendero.com</span><span data-foto hidden><b>Laboratorio Clínico Poás</b> labclinicopoas.com</span><span data-foto hidden><b>Salón de Eventos Los Cedros</b> loscedroseventos.com</span></p></div>
+    </div>
+    <div class="v-intro">
+      <h2>Negocios reales, con su página en línea hoy.</h2>
       <div>
-        <div class="telefono">
-          <div class="isla"></div>
-          <div class="pantalla" id="pantalla"><div class="estado-tel" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 46 12"><rect x="0" y="7" width="3" height="5" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="1" width="3" height="11" rx="1" fill="currentColor"/><rect x="24" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="26" y="3" width="13" height="6" rx="1.5" fill="currentColor"/><rect x="44" y="4" width="2" height="4" rx="1" fill="currentColor"/></svg></div><div class="cortina" id="cortina"></div></div>
+        <p class="entrada">Ábralas, tóquelas y véalas como las ve un cliente.</p>
+        <div class="v-lista">
+          <a href="#el-sendero">Sala de Eventos El Sendero <svg class="i" aria-hidden="true"><use href="#i-baja"/></svg></a>
+          <a href="#laboratorio">Laboratorio Clínico Poás <svg class="i" aria-hidden="true"><use href="#i-baja"/></svg></a>
+          <a href="#los-cedros">Salón de Eventos Los Cedros <svg class="i" aria-hidden="true"><use href="#i-baja"/></svg></a>
         </div>
-        <div class="abrir"><span id="abrirTxt">Salón Los Cedros</span><a id="abrirLink" href="https://www.loscedroseventos.com/" target="_blank" rel="noopener">Abrir completa<svg class="i"><use href="#i-flecha"/></svg></a></div>
       </div>
     </div>
-  </div>
-</header>
-
-<section class="cred" aria-labelledby="credT"><div class="wrap">
-  <h2 class="sr" id="credT">Formación</h2>
-  <p class="manifiesto" id="manifiesto">Representé a <b>Costa Rica</b> en <b>WorldSkills</b>, la competencia mundial de habilidades técnicas, en Administración de Sistemas de Redes TI. Esa exigencia de que <b>todo funcione, siempre,</b> es la que pongo en cada página web.</p>
-  <div class="tabla rv">
-    <div class="fila"><b>1.º lugar nacional</b><span>WorldSkills Costa Rica</span><small class="num">2025</small></div>
-    <div class="fila"><b>4.º de América</b><span>WorldSkills Américas, Chile</span><small class="num">2025</small></div>
-    <div class="fila"><b>Top 20 del mundo</b><span>WorldSkills Internacional, Shanghái</span><small class="num">2026</small></div>
-  </div>
-  <div class="cred-pie rv"><span>Técnico especializado en Telemática, INA</span><span>Cisco Endpoint Security e IT Essentials</span><a href="https://www.credly.com/users/kcampos14" target="_blank" rel="noopener">Ver insignias en Credly</a></div>
-</div></section>
-
-<div id="proyectos">
-<section class="dive" id="dive" aria-label="Proyectos">
-  <div class="escena" id="escena">
-    <div class="oscuro" aria-hidden="true"></div>
-    <div class="dive-cab"><h2>Proyectos</h2><p>Tres clientes reales y una muestra. Baje y entre a cada página.</p></div>
-    <div class="laptop" id="laptop">
-      <a class="tapa" id="tapa" href="demos/bruma-cafe/" target="_blank" rel="noopener" aria-label="Abrir el proyecto">
-        <span class="camara" aria-hidden="true"></span>
-        <span class="pant" id="pant"><span class="flash" id="flash"></span></span>
-      </a>
-      <div class="base" aria-hidden="true"></div>
-    </div>
-    <div class="ticket" id="ticket" aria-hidden="true"><i></i><i></i><i></i><i></i><b id="tkT"></b><span id="tk1"></span><span id="tk2"></span><span id="tk3"></span></div>
-    <div class="caso-info" id="info">
-      <span class="tipo" id="inTipo"></span>
-      <h3 id="inNom"></h3>
-      <p id="inDes"></p>
-      <ul id="inF"></ul>
-      <a class="ver" id="inVer" href="demos/bruma-cafe/" target="_blank" rel="noopener">Abrir el proyecto<svg class="i"><use href="#i-flecha"/></svg></a>
-      <div class="pasa">
-        <button class="redondo" id="antes" aria-label="Proyecto anterior"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-        <span class="cuenta num" id="cuenta">01 / 04</span>
-        <button class="redondo lleno" id="despues" aria-label="Proyecto siguiente"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      </div>
-    </div>
-    <div class="pista" id="pista"><i aria-hidden="true"></i>Baje para entrar</div>
-    <p class="dive-aviso" id="diveAviso">Los Cedros, el Laboratorio Clínico Poás y El Sendero son clientes reales. Bruma Café es una muestra con un negocio ficticio y fotos de Pexels.</p>
   </div>
 </section>
-<section class="proyectos"><div class="wrap">
-  <div class="sec-top rv">
-    <h2>Proyectos</h2>
-    <p>Tres clientes reales y una muestra, cada una con su propia identidad. Cada página está pensada para lo que ese negocio necesita vender. Ábralas y pruébelas: todo funciona como en una página real.</p>
-  </div>
-  <div id="casos"></div>
-  <p class="aviso rv">Los salones de eventos Los Cedros y El Sendero y el Laboratorio Clínico Poás son clientes reales y sus páginas están en línea. Bruma Café es un proyecto de muestra con un negocio ficticio, hecho para enseñar mi trabajo; sus fotos son de Pexels, con licencia libre.</p>
-</div></section>
-</div>
 
-<section class="servicios" id="servicios"><div class="wrap">
-  <div class="sec-top rv">
-    <h2>Servicios</h2>
-    <p>Lo necesario para que a su negocio lo encuentren en internet y le escriban. No trabajo con paquetes cerrados: cuénteme qué vende y a quién, y le preparo una propuesta.</p>
+<article class="caso caso-sendero" id="el-sendero"><div class="caja">
+  <div class="caso-txt">
+    <h3>Sala de Eventos El Sendero</h3>
+    <p class="caso-que">Salón de eventos en San Juan Arriba. Cliente real.</p>
+    <p class="entrada">Quien busca dónde celebrar recorre el jardín, la terraza y el salón desde el celular, y consulta su fecha sin salir de la página.</p>
+    <ul class="puntos"><li>Una sección para cada celebración</li><li>Galería que se filtra por ambiente</li><li>Formulario que arma el mensaje de WhatsApp</li></ul>
+    <div class="caso-ctas"><a class="btn btn-solido" href="https://salonelsendero.com/" target="_blank" rel="noopener">Abrir salonelsendero.com <svg class="i" aria-hidden="true"><use href="#i-sale"/></svg></a><a class="enlace" href="trabajos/el-sendero/">Ver el caso</a></div>
   </div>
-  <div class="serv">
-    <div class="sv rv">
-      <h3>Página web para su negocio</h3>
-      <div><p>Nueva o renovada, diseñada con su información, fotos, WhatsApp, mapa y horario. Si ya tiene una que se ve vieja o falla en el celular, la renuevo para que se vea profesional.</p>
-        <ul><li>Catálogo o menú</li><li>Pedidos por WhatsApp</li><li>Rediseño de su página actual</li><li>Opción bilingüe</li></ul></div>
-      <a class="btn" href="#" data-wa="Hola Kevin, quisiera cotizar una página web para mi negocio.">Cotizar</a>
-    </div>
-    <div class="sv rv">
-      <h3>Google Maps y reseñas</h3>
-      <div><p>Creo o arreglo la ficha de su negocio en Google con la dirección, el horario, las fotos y el teléfono correctos, para que aparezca cuando lo buscan cerca. También le ayudo a pedir reseñas a sus clientes y a responderlas.</p>
-        <ul><li>Ficha de Google Maps</li><li>Fotos y horario al día</li><li>Reseñas de clientes</li></ul></div>
-      <a class="btn" href="#" data-wa="Hola Kevin, quisiera que mi negocio aparezca bien en Google Maps.">Cotizar</a>
-    </div>
-    <div class="sv rv">
-      <h3>Posicionamiento en Google</h3>
-      <div><p>Preparo y reviso su página para que aparezca cuando alguien busca lo que usted ofrece en su zona, por ejemplo «salón de eventos en Poás» o «veterinaria en Grecia».</p>
-        <ul><li>Búsquedas de su zona</li><li>Página registrada en Google</li><li>Revisión de resultados</li></ul></div>
-      <a class="btn" href="#" data-wa="Hola Kevin, quisiera información para aparecer mejor en las búsquedas de Google.">Consultar</a>
-    </div>
-    <div class="sv rv">
-      <h3>WhatsApp Business listo para vender</h3>
-      <div><p>Configuro su WhatsApp Business con catálogo, mensaje de bienvenida, respuestas rápidas y etiquetas, para que responda más rápido y no se le pierdan clientes en el chat.</p>
-        <ul><li>Catálogo de servicios</li><li>Respuestas rápidas</li><li>Mensaje de bienvenida y de ausencia</li><li>Etiquetas de seguimiento</li></ul></div>
-      <a class="btn" href="#" data-wa="Hola Kevin, quisiera que me ayudes a configurar WhatsApp Business.">Cotizar</a>
-    </div>
-    <div class="sv rv">
-      <h3>Reservas y cotizaciones en línea</h3>
-      <div><p>Un calendario con las fechas disponibles o un formulario de cotización dentro de su página. La solicitud le llega ordenada a su WhatsApp, sin tener que pedir los mismos datos cada vez.</p>
-        <ul><li>Fechas disponibles</li><li>Formulario de cotización</li><li>Llega a su WhatsApp</li></ul></div>
-      <a class="btn" href="#" data-wa="Hola Kevin, quisiera agregar reservas o cotizaciones en línea a mi negocio.">Cotizar</a>
-    </div>
-    <div class="sv rv">
-      <h3>Mantenimiento mensual</h3>
-      <div><p>Su página siempre al día sin que usted se preocupe: cambios pequeños de precios, horarios y promociones, revisión de que todo funcione, el dominio renovado a tiempo y soporte por WhatsApp.</p>
-        <ul><li>Cambios incluidos</li><li>Dominio al día</li><li>Soporte por WhatsApp</li></ul></div>
-      <a class="btn" href="#" data-wa="Hola Kevin, quisiera información del mantenimiento mensual de mi página.">Consultar</a>
-    </div>
-  </div>
-  <div class="paquete rv">
-    <div><b>Lo que más le recomiendo para empezar</b><p>Página web, ficha de Google Maps y mantenimiento mensual. Su negocio queda en línea, aparece en el mapa y su información se mantiene al día.</p></div>
-    <a class="btn" href="#" data-wa="Hola Kevin, me interesa la página web con Google Maps y mantenimiento mensual."><svg class="i"><use href="#i-wa"/></svg>Cotizar este paquete</a>
-  </div>
-  <div class="extras rv"><b>También le ayudo con:</b><span>Correo con dominio propio</span><span>Menú digital con código QR</span><span>Respuestas automáticas</span><span>Wi-Fi y redes para su local</span><span>Soporte técnico</span></div>
-</div></section>
+  <div class="escena"><div class="marco" style="view-transition-name:sendero"><div class="marco-barra"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>salonelsendero.com</div><div class="marco-vista" data-recorre><img src="assets/img/sendero-largo.webp" alt="Página web de Sala de Eventos El Sendero" width="1200" height="3986" loading="lazy" decoding="async"></div></div><div class="cel"><div class="cel-vista"><img src="assets/img/sendero-cel-4.webp" alt="Formulario para consultar una fecha en la página de El Sendero, en celular" width="600" height="1231" loading="lazy" decoding="async"></div></div></div>
+</div></article>
 
-<section class="tecnica" aria-labelledby="tecT"><div class="wrap tec-g">
-  <div class="rv">
-    <h2 id="tecT">Bonita por fuera, bien hecha por dentro.</h2>
-    <p class="lead">Mi formación es en redes y sistemas, así que cuido lo que no se ve tanto como el diseño. Esto viene en cada página:</p>
+<article class="caso caso-lab" id="laboratorio"><div class="caja">
+  <div class="caso-tit"><h3>Laboratorio Clínico Poás</h3><p class="caso-que">Laboratorio en San Pedro de Poás. Cliente real.</p></div>
+  <div class="caso-txt">
+    <p class="entrada">Más de 28 años de experiencia, y ahora los exámenes, el horario y la consulta están a un toque.</p>
+    <p>La página se mantiene al día cada mes. También trabajamos su Google Maps y su posicionamiento.</p>
+    <div class="caso-ctas"><a class="btn btn-solido" href="https://labclinicopoas.com/" target="_blank" rel="noopener">Abrir labclinicopoas.com <svg class="i" aria-hidden="true"><use href="#i-sale"/></svg></a><a class="enlace" href="trabajos/laboratorio-clinico-poas/">Ver el caso</a></div>
   </div>
-  <div class="specs rv">
-    <div class="spec"><b>Pensada para celular</b><span>Diseñada primero para el teléfono, que es donde la ven sus clientes.</span></div>
-    <div class="spec"><b>WhatsApp a un toque</b><span>Botones con el mensaje ya escrito: el cliente solo le da enviar.</span></div>
-    <div class="spec"><b>Google Maps y Waze</b><span>Que lleguen sin perderse, con la ruta a un clic.</span></div>
-    <div class="spec"><b>Lista para Google</b><span>Título, descripción y datos del negocio configurados para las búsquedas.</span></div>
-    <div class="spec"><b>Candado de seguridad</b><span>Conexión cifrada (HTTPS) en todas las páginas.</span></div>
-    <div class="spec"><b>Carga rápida</b><span>Fotos optimizadas y código liviano, para que abra bien con datos móviles.</span></div>
-    <div class="spec"><b>Sin plataformas de pago</b><span>Páginas propias, sin depender de suscripciones a constructores de sitios.</span></div>
+  <div class="escena">
+    <figure><figcaption>Todo empieza en una sola pantalla</figcaption><div class="cel"><div class="cel-vista"><img src="assets/img/lab-cel-1.webp" alt="Inicio de la página del laboratorio en celular" width="600" height="1231" loading="lazy" decoding="async"></div></div></figure>
+    <figure><figcaption>Toque un tubo y sepa si va en ayunas</figcaption><div class="cel"><div class="cel-vista"><img src="assets/img/lab-cel-2.webp" alt="Tubos de examen interactivos que explican cada prueba y su preparación" width="600" height="1231" loading="lazy" decoding="async"></div></div></figure>
+    <figure><figcaption>El horario avisa si está abierto</figcaption><div class="cel"><div class="cel-vista"><img src="assets/img/lab-cel-3.webp" alt="Horario y ubicación del laboratorio, con aviso de abierto ahora" width="600" height="1231" loading="lazy" decoding="async"></div></div></figure>
   </div>
-</div></section>
+</div></article>
 
-<section class="proceso" id="proceso"><div class="wrap">
-  <div class="sec-top rv">
-    <h2>Así trabajamos</h2>
-    <p>Usted decide con su página enfrente, no con una idea en el aire.</p>
+<article class="caso caso-cedros" id="los-cedros"><div class="caja">
+  <div class="caso-tit"><h3>Salón de Eventos Los Cedros</h3><p class="caso-que">Salón de eventos en San Pedro de Poás. Cliente real.</p></div>
+  <div class="caso-txt">
+    <p class="entrada">El cliente entra al salón en video, escoge su celebración y abre WhatsApp con el mensaje ya escrito. Solo le falta poner la fecha.</p>
+    <div class="caso-ctas"><a class="btn btn-solido" href="https://loscedroseventos.com/" target="_blank" rel="noopener">Abrir loscedroseventos.com <svg class="i" aria-hidden="true"><use href="#i-sale"/></svg></a><a class="enlace" href="trabajos/los-cedros/">Ver el caso</a></div>
   </div>
-  <div class="pasos rv">
-    <div class="paso"><h3>Hablamos</h3><p>Me cuenta de su negocio por WhatsApp: qué vende, a quién y qué necesita la página.</p></div>
-    <div class="paso"><h3>Le hago una muestra</h3><p>Le preparo una muestra de su página para que la vea y la pruebe antes de decidir.</p></div>
-    <div class="paso"><h3>Ajustamos</h3><p>Cambiamos colores, textos y fotos hasta que quede como usted la quiere.</p></div>
-    <div class="paso"><h3>En línea</h3><p>La publico con su dominio, la registro en Google y le enseño a compartirla con sus clientes.</p></div>
+  <div class="escena">
+    <video data-auto muted loop playsinline preload="none" poster="assets/video/cedros-ventanales.webp" width="480" height="816" aria-label="Recorrido por el salón con ventanales al bosque"><source src="assets/video/cedros-ventanales.mp4" type="video/mp4"></video>
+    <div class="marco" style="view-transition-name:cedros"><div class="marco-barra"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>loscedroseventos.com</div><div class="marco-vista" data-recorre><img src="assets/img/cedros-largo.webp" alt="Página web de Salón de Eventos Los Cedros" width="1200" height="3917" loading="lazy" decoding="async"></div></div>
+    <video data-auto muted loop playsinline preload="none" poster="assets/video/cedros-vista-alta.webp" width="480" height="796" aria-label="El salón visto desde arriba, con mesas montadas"><source src="assets/video/cedros-vista-alta.mp4" type="video/mp4"></video>
   </div>
-  <div class="terminos rv">
-    <div><svg class="i"><use href="#i-ojo"/></svg><span><b>Muestra gratis</b><span>Vea su página antes de pagar un colón.</span></span></div>
-    <div><svg class="i"><use href="#i-mitad"/></svg><span><b>50 % y 50 %</b><span>La mitad al iniciar y la otra mitad al entregar.</span></span></div>
-    <div><svg class="i"><use href="#i-llave"/></svg><span><b>El dominio es suyo</b><span>Se lo traspaso a su nombre, no queda amarrado a mí.</span></span></div>
-  </div>
-</div></section>
+</div></article>
 
-<section class="sobre" id="sobre-mi"><div class="wrap sobre-g">
-  <div class="colgante" id="colgante">
-    <div class="gafete" id="gafete">
-      <div class="cinta-cuello" aria-hidden="true"><span>KEVIN CAMPOS VEGA · DISEÑO WEB · KEVIN CAMPOS VEGA · DISEÑO WEB · KEVIN CAMPOS VEGA · DISEÑO WEB ·</span></div>
-      <svg class="gancho" viewBox="0 0 60 70" aria-hidden="true"><defs><linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#8d929b"/><stop offset=".45" stop-color="#eef0f3"/><stop offset="1" stop-color="#7c818a"/></linearGradient></defs><rect x="18" y="0" width="24" height="16" rx="3" fill="url(#metal)"/><circle cx="30" cy="26" r="9" fill="none" stroke="url(#metal)" stroke-width="5"/><path d="M30 35v10" stroke="url(#metal)" stroke-width="6" stroke-linecap="round"/><rect x="14" y="44" width="32" height="14" rx="4" fill="url(#metal)"/></svg>
-      <div class="funda">
-        <figure class="carnet">
-          <div class="carnet-top"><b>KCV</b><span>Diseño y desarrollo web</span></div>
-          <div class="carnet-id">
-            <img src="assets/img/kevin-480.webp" alt="Kevin Campos Vega" loading="lazy" width="480" height="600">
-            <div><small>Diseñador web</small><b>Kevin Campos Vega</b></div>
-          </div>
-          <figcaption>
-            <span class="fila-c"><small>Base</small><em>Grecia, Costa Rica</em></span>
-            <span class="fila-c"><small>Formación</small><em>INA · Telemática</em></span>
-            <span class="fila-c"><small>WhatsApp</small><em>+506 7032 3812</em></span>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
+<article class="caso caso-bruma" id="bruma"><div class="caja">
+  <div class="caso-txt">
+    <h3>Bruma Café</h3>
+    <p class="caso-que">Muestra nuestra, con un negocio inventado y fotos de Pexels.</p>
+    <p class="entrada">Así funciona una página que recibe pedidos. El cliente escoge tamaño, leche y extras, y el café recibe la orden completa en su WhatsApp.</p>
+    <ul class="puntos"><li>Pedidos para recoger o con entrega</li><li>Aviso de abierto o cerrado según la hora</li><li>Precios y agotados se cambian desde una hoja de Google</li></ul>
+    <div class="caso-ctas"><a class="btn btn-solido" href="demos/bruma-cafe/" target="_blank" rel="noopener">Abrir la muestra <svg class="i" aria-hidden="true"><use href="#i-sale"/></svg></a><a class="enlace" href="trabajos/bruma-cafe/">Ver el caso</a></div>
   </div>
-  <div class="rv">
-    <h2>Hola, soy Kevin Campos Vega.</h2>
-    <p>Soy <strong>técnico especializado en Telemática, egresado del INA</strong>. Representé a Costa Rica en WorldSkills en Administración de Sistemas de Redes TI: fui <strong>primer lugar nacional en 2025</strong>, <strong>cuarto de América</strong> en Chile y quedé <strong>entre los 20 mejores del mundo</strong> en Shanghái 2026.</p>
-    <p>Hoy uso esa experiencia para que negocios de Costa Rica tengan una presencia profesional en internet: páginas modernas y seguras, bien ubicadas en Google y conectadas a su WhatsApp. Usted trata directamente conmigo, de principio a fin.</p>
-    <div class="datos">
-      <div><small>Ubicación</small><b>Grecia, Alajuela</b></div>
-      <div><small>Atención</small><b>Por WhatsApp, en todo el país</b></div>
-      <div><small>Formación</small><b>INA · Telemática</b></div>
-      <div><small>Certificaciones</small><b>Cisco Endpoint Security, IT Essentials</b></div>
-    </div>
-    <div class="links">
-      <a class="btn btn-azul" href="#" data-wa="Hola Kevin, vi tu portafolio y me gustaría conversar sobre una página para mi negocio."><svg class="i"><use href="#i-wa"/></svg>Escribirme</a>
-      <a class="btn btn-tinta" href="https://www.credly.com/users/kcampos14" target="_blank" rel="noopener">Insignias en Credly</a>
-    </div>
+  <div class="cel" style="view-transition-name:bruma"><div class="cel-vista"><img src="assets/img/bruma-cel-1.webp" alt="Inicio de la muestra Bruma Café en celular" width="600" height="1231" loading="lazy" decoding="async"><button class="probar" type="button" data-src="demos/bruma-cafe/" data-titulo="Muestra interactiva de Bruma Café"><span>Probarla aquí</span></button></div></div>
+  <div class="pedido"><p>Lo que le llega al negocio:</p><div class="globo"><b>NUEVO PEDIDO - Bruma Café</b>
+Cliente: Andrea Solano
+
+<b>DETALLE:</b>
+1 x Capuchino (8 oz, Entera)
+1 x Croissant de mantequilla
+
+Entrega: Retiro en el local
+Hora: Lo antes posible
+Pago: SINPE Móvil</div></div>
+</div></article>
+
+<section class="sec blanco" id="servicios" aria-labelledby="t-serv"><div class="caja">
+  <div class="sec-cab"><h2 id="t-serv">¿Qué necesita su negocio?</h2><p class="entrada">No todos necesitan lo mismo, y no hace falta empezar por todo. Busque su caso y vea cómo le ayudamos.</p></div>
+  <div class="servicios"><div class="serv">
+  <h3><button class="serv-btn" type="button" aria-expanded="true" aria-controls="serv-web"><span>Página web<span class="serv-caso">Si su negocio solo tiene redes sociales, o su página se ve vieja en el celular.</span></span><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></button></h3>
+  <div class="serv-panel" id="serv-web">
+    <div><p class="entrada">La diseñamos con su información, sus fotos y su marca. Nueva o rediseñada, con todo lo que un cliente necesita para decidirse y escribirle.</p><ul class="lista"><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg><span>Catálogo o menú</span></li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg><span>Pedidos por WhatsApp</span></li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg><span>Mapa y horario</span></li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg><span>Opción en dos idiomas</span></li></ul><a class="btn btn-wa" href="https://wa.me/50670323812" data-wa="Hola Kodeva, me interesa una página web para mi negocio."><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Consultar por mi página</a></div>
+    <div class="demo d-web"><div class="marco"><div class="marco-barra"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>loscedroseventos.com</div><div class="marco-vista"><img src="assets/img/cedros-pc.webp" alt="Página de Salón de Eventos Los Cedros en computadora" width="1600" height="1000" loading="lazy" decoding="async"></div></div><div class="cel"><div class="cel-vista"><img src="assets/img/lab-cel-1.webp" alt="Página del Laboratorio Clínico Poás en celular" width="600" height="1231" loading="lazy" decoding="async"></div></div></div>
+  </div>
+</div><div class="serv">
+  <h3><button class="serv-btn" type="button" aria-expanded="false" aria-controls="serv-maps"><span>Google Maps y reseñas<span class="serv-caso">Si lo buscan cerca y no aparece, o sus datos están mal.</span></span><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></button></h3>
+  <div class="serv-panel" id="serv-maps" hidden>
+    <div><p class="entrada">Creamos o corregimos su ficha en Google con la dirección, el horario, las fotos y el teléfono correctos. También le ayudamos a pedir reseñas a sus clientes y a responderlas.</p><ul class="lista"><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg><span>Ficha creada o corregida</span></li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg><span>Fotos y horario al día</span></li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg><span>Reseñas de clientes</span></li></ul><a class="btn btn-wa" href="https://wa.me/50670323812" data-wa="Hola Kodeva, quisiera que mi negocio aparezca bien en Google Maps."><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Consultar por Google Maps</a></div>
+    <div class="demo d-mapa" role="img" aria-label="Ejemplo de una ficha de Google Maps con horario, teléfono y ruta"><svg viewBox="0 0 800 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="560" fill="#e6e6e4"/><path d="M560 -20 L840 -20 L840 170 L640 210z" fill="#cfdccb"/><path d="M-20 470 C140 430 220 520 380 480 S650 540 840 450" fill="none" stroke="#bcd0dc" stroke-width="34"/><g stroke="#fff" fill="none"><path d="M-20 130 L820 60" stroke-width="26"/><path d="M-20 340 L820 250" stroke-width="26"/><path d="M190 -20 L260 580" stroke-width="22"/><path d="M500 -20 L590 580" stroke-width="26"/><path d="M345 -20 L420 580M690 -20 L750 580M60 -20 L110 580M-20 235 L820 155M-20 430 L820 350" stroke-width="10"/></g><g transform="translate(536 150)"><path d="M0 84 C-34 40 -44 24 -44 0 A44 44 0 0 1 44 0 C44 24 34 40 0 84z" fill="#000"/><circle r="16" fill="#fff"/></g></svg><div class="ficha"><b>Su negocio</b><span>Veterinaria en Grecia, Alajuela</span><span><span class="abre" style="display:inline">Abierto</span>, cierra a las 6:00 p. m.</span><div><span><svg class="i" aria-hidden="true"><use href="#i-tel"/></svg>Llamar</span><span><svg class="i" aria-hidden="true"><use href="#i-ruta"/></svg>Cómo llegar</span></div></div><span class="demo-ej">Ejemplo</span></div>
+  </div>
+</div><div class="serv">
+  <h3><button class="serv-btn" type="button" aria-expanded="false" aria-controls="serv-google"><span>Posicionamiento en Google<span class="serv-caso">Si ya tiene página, pero no lo encuentran.</span></span><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></button></h3>
+  <div class="serv-panel" id="serv-google" hidden>
+    <div><p class="entrada">Preparamos su página para que Google entienda qué hace y en qué zona trabaja, y revisamos cómo va apareciendo. El orden de los resultados lo decide Google; nosotros dejamos su página bien preparada.</p><ul class="lista"><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg><span>Búsquedas de su zona</span></li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg><span>Títulos y textos claros</span></li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg><span>Página registrada en Google</span></li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg><span>Revisión de resultados</span></li></ul><a class="btn btn-wa" href="https://wa.me/50670323812" data-wa="Hola Kodeva, quisiera aparecer mejor en las búsquedas de Google."><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Consultar por posicionamiento</a></div>
+    <div class="demo d-busca" role="img" aria-label="Ejemplo de una búsqueda en Google donde el negocio aparece con título y descripción claros"><div class="busca"><svg class="i" aria-hidden="true"><use href="#i-lupa"/></svg>veterinaria en Grecia</div><div class="result"><div class="r"><i style="width:34%"></i><i style="width:72%"></i></div><div class="r si"><small>sunegocio.com</small><b>Veterinaria en Grecia, Alajuela | Su negocio</b><p>Consulta, vacunas y emergencias. Vea el horario, la ubicación y escriba por WhatsApp.</p></div><div class="r"><i style="width:30%"></i><i style="width:64%"></i><i style="width:81%"></i></div></div><span class="demo-ej">Ejemplo</span></div>
+  </div>
+</div><div class="serv">
+  <h3><button class="serv-btn" type="button" aria-expanded="false" aria-controls="serv-whatsapp"><span>WhatsApp Business<span class="serv-caso">Si responde lo mismo todos los días.</span></span><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></button></h3>
+  <div class="serv-panel" id="serv-whatsapp" hidden>
+    <div><p class="entrada">Dejamos su WhatsApp listo para atender: saluda, muestra su catálogo y responde lo de siempre. Usted se ocupa de cerrar la venta.</p><ul class="lista"><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg><span>Mensaje de bienvenida</span></li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg><span>Catálogo de servicios</span></li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg><span>Respuestas rápidas</span></li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg><span>Etiquetas para ordenar chats</span></li></ul><a class="btn btn-wa" href="https://wa.me/50670323812" data-wa="Hola Kodeva, quisiera configurar el WhatsApp Business de mi negocio."><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Consultar por WhatsApp Business</a></div>
+    <div class="demo d-chat"><div class="chat"><div class="chat-cab"><span><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg></span>Su negocio</div><div class="chat-cuerpo"><div class="globo suyo">Hola, ¿qué servicios tienen?</div><div class="globo">¡Hola! Gracias por escribirnos. Este es nuestro catálogo:<div class="chat-cat"><span>Corte y peinado</span><span>Color y mechas</span><span>Uñas</span></div></div><div class="chips"><span>Horario</span><span>Ubicación</span><span>Pedir cita</span></div></div></div><span class="demo-ej">Ejemplo</span></div>
+  </div>
+</div><div class="serv">
+  <h3><button class="serv-btn" type="button" aria-expanded="false" aria-controls="serv-reservas"><span>Reservas y cotizaciones<span class="serv-caso">Si le piden fechas por mensaje, llamada y comentario.</span></span><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></button></h3>
+  <div class="serv-panel" id="serv-reservas" hidden>
+    <div><p class="entrada">Ponemos un calendario o un formulario en su página. Cada solicitud le llega ordenada a su WhatsApp, con la fecha y los datos que usted necesita. Toque un día para probarlo.</p><ul class="lista"><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg><span>Fechas disponibles</span></li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg><span>Formulario de cotización</span></li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg><span>Sin instalar nada</span></li></ul><a class="btn btn-wa" href="https://wa.me/50670323812" data-wa="Hola Kodeva, quisiera recibir reservas o cotizaciones en línea."><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Consultar por reservas</a></div>
+    <div class="demo d-cal"><div class="cal"><p class="cal-mes">Calendario</p><div class="cal-g"><abbr title="lunes">L</abbr><abbr title="martes">K</abbr><abbr title="miércoles">M</abbr><abbr title="jueves">J</abbr><abbr title="viernes">V</abbr><abbr title="sábado">S</abbr><abbr title="domingo">D</abbr></div><div class="cal-g" id="cal" role="group" aria-label="Escoja una fecha de ejemplo"></div></div><div class="globo suyo" id="calMsj" aria-live="polite">Hola, quisiera reservar para el sábado 16 de enero. Somos 4 personas.</div><span class="demo-ej">Ejemplo</span></div>
+  </div>
+</div><div class="serv">
+  <h3><button class="serv-btn" type="button" aria-expanded="false" aria-controls="serv-mantenimiento"><span>Mantenimiento mensual<span class="serv-caso">Si no tiene tiempo de estar cambiando la página.</span></span><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></button></h3>
+  <div class="serv-panel" id="serv-mantenimiento" hidden>
+    <div><p class="entrada">Usted nos escribe el cambio y nosotros lo hacemos. Además revisamos que todo funcione y que el dominio se renueve a tiempo. Es opcional y se contrata aparte.</p><ul class="lista"><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg><span>Precios y horarios al día</span></li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg><span>Promociones del mes</span></li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg><span>Dominio renovado</span></li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg><span>Soporte por WhatsApp</span></li></ul><a class="btn btn-wa" href="https://wa.me/50670323812" data-wa="Hola Kodeva, quisiera información del mantenimiento mensual."><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Consultar por mantenimiento</a></div>
+    <div class="demo d-mant"><div class="chat"><div class="chat-cab"><span><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg></span>Kodeva</div><div class="chat-cuerpo"><div class="globo suyo">¿Me cambian el horario del domingo?</div><div class="globo">Listo, ya quedó.</div></div></div><div class="horas"><div><span>Lunes a sábado</span><span>8 a. m. a 6 p. m.</span></div><div><span>Domingo</span><span><s>Cerrado</s>9 a. m. a 1 p. m.</span></div></div><span class="demo-ej">Ejemplo</span></div>
+  </div>
+</div></div>
+  <div class="trae">
+    <h2>Lo que trae toda página que entregamos</h2>
+    <dl>
+      <div><dt>Pensada para el celular</dt><dd>La diseñamos primero para el teléfono, que es donde la ven sus clientes.</dd></div>
+      <div><dt>WhatsApp a un toque</dt><dd>Con el mensaje ya escrito. Su cliente solo le da enviar.</dd></div>
+      <div><dt>Mapa y ruta</dt><dd>Google Maps y Waze a un toque, para que lleguen sin perderse.</dd></div>
+      <div><dt>Lista para Google</dt><dd>Con título, descripción y datos del negocio, y registrada para aparecer en búsquedas.</dd></div>
+      <div><dt>Conexión segura</dt><dd>Con el candado que los navegadores exigen (HTTPS).</dd></div>
+      <div><dt>Rápida</dt><dd>Fotos optimizadas y código liviano, para que abra bien con datos móviles.</dd></div>
+    </dl>
   </div>
 </div></section>
 
-<section class="faq" id="preguntas"><div class="wrap faq-g">
-  <h2 class="rv">Preguntas frecuentes</h2>
-  <div class="qs rv" id="qs"></div>
+<section class="sec negro" id="como-trabajamos" aria-labelledby="t-como"><div class="caja">
+  <div class="sec-cab"><h2 id="t-como">Primero la ve. Después decide.</h2><p class="entrada">Usted decide con su propia página enfrente, antes de pagar.</p></div>
+  <ol class="pasos">
+    <li><div><span class="cuando">Sin pagar nada</span><h3>Nos cuenta de su negocio</h3><p>Por WhatsApp: qué vende, a quién y qué le gustaría lograr.</p></div></li>
+    <li><div><span class="cuando">Sin pagar nada</span><h3>Le hacemos una muestra</h3><p>Con su información y sus fotos. La revisa con calma, desde el celular.</p></div></li>
+    <li><div><span class="cuando">50 % al iniciar</span><h3>La dejamos a su gusto</h3><p>Si le gusta, empezamos. Ajustamos textos, fotos y colores con usted.</p></div></li>
+    <li><div><span class="cuando">50 % al entregar</span><h3>Sale en línea</h3><p>La publicamos con su dominio y la registramos en Google.</p></div></li>
+  </ol>
+  <div class="pago" aria-hidden="true">
+    <div class="pago-barra"><div class="pago-corre"><div class="pago-lleno"></div></div></div>
+    <div class="pago-dice"><span>Sin pagar nada</span><span>50 % al iniciar</span><span>50 % al entregar</span></div>
+  </div>
+  <div class="firmes">
+    <div><b>El dominio es suyo</b><p>Lo registramos por usted y después se lo traspasamos a su cuenta.</p></div>
+    <div><b>El precio se sabe antes</b><p>Le decimos cuánto cuesta antes de empezar, según lo que su negocio necesite.</p></div>
+    <div><b>Sin mensualidad obligatoria</b><p>El mantenimiento es opcional. Usted decide si lo quiere y cuándo.</p></div>
+  </div>
 </div></section>
 
-<footer class="contacto" id="contacto"><div class="wrap">
-  <h2 class="rv">Hablemos de su negocio.</h2>
-  <div class="contacto-g rv">
-    <p>Escríbame por WhatsApp, cuénteme qué vende y le preparo una muestra de su página, sin compromiso.</p>
-    <div class="ctas">
-      <a class="btn btn-blanco" href="#" data-wa="Hola Kevin, quisiera una muestra de una página para mi negocio."><svg class="i"><use href="#i-wa"/></svg>+506 7032 3812</a>
-    </div>
+<section class="sec blanco" id="preguntas" aria-labelledby="t-preg"><div class="caja preg">
+  <div class="preg-l"><h2 id="t-preg">Lo que más nos preguntan</h2><p>¿Tiene otra duda? Escríbanos y se la respondemos.</p><a class="btn btn-wa" href="https://wa.me/50670323812" data-wa="Hola Kodeva, tengo una pregunta."><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Hacer una pregunta</a></div>
+  <div><details name="preg" open><summary>¿Cómo sé que puedo confiar?<svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Puede entrar ahora mismo a las páginas de nuestros clientes: salonelsendero.com, labclinicopoas.com y loscedroseventos.com. Además, usted ve una muestra de su propia página antes de pagar, y el dominio queda a su nombre.</p></details><details name="preg"><summary>¿Cuánto cuesta una página?<svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Depende de lo que su negocio necesite. Cuéntenos su caso por WhatsApp y le damos el precio antes de empezar. La muestra no tiene costo.</p></details><details name="preg"><summary>¿Cómo se paga?<svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Por SINPE Móvil. La mitad al iniciar y la otra mitad al entregar, cuando la página ya está lista y a su gusto.</p></details><details name="preg"><summary>¿Cuánto tarda?<svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Una página sencilla suele estar lista en pocos días. Si lleva catálogo, reservas o dos idiomas puede tardar un poco más, según la información que haya que preparar.</p></details><details name="preg"><summary>¿Necesito saber de computadoras?<svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>No. Usted nos manda la información y las fotos por WhatsApp. Del diseño, la publicación y la configuración nos encargamos nosotros.</p></details><details name="preg"><summary>¿Trabajan en todo el país?<svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Sí. Todo se coordina por WhatsApp, así que no importa en qué provincia esté su negocio.</p></details><details name="preg"><summary>¿Qué es el dominio y de quién es?<svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Es el nombre de su página, por ejemplo sunegocio.com, y se renueva una vez al año. Nosotros lo registramos y después se lo traspasamos a su cuenta: es suyo.</p></details><details name="preg"><summary>¿Puedo pedir cambios después?<svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Sí. Con el mantenimiento mensual los cambios pequeños están incluidos. Si no lo tiene, se cotizan por aparte.</p></details><details name="preg"><summary>Ya tengo página, ¿me sirve?<svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Sí. La revisamos y le decimos qué se puede mejorar: el diseño, cómo se ve en el celular, la velocidad o la parte donde el cliente compra, reserva o cotiza.</p></details><details name="preg"><summary>¿Manejan redes sociales?<svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>No llevamos las publicaciones del día a día. Nos enfocamos en su página, en Google y en WhatsApp.</p></details></div>
+</div></section>
+
+<section class="sec negro contacto" id="contacto" aria-labelledby="t-cont">
+  <svg class="contacto-k" viewBox="22 22 580 588" aria-hidden="true"><path d="M270 190 L372 42 L582 42 L378 312 L582 590 L380 590 L215 348 L215 42 L42 42 L42 590 L215 590 L215 458"/></svg>
+  <div class="caja">
+    <h2 id="t-cont">¿Y su negocio?</h2>
+    <form class="frase" id="frase">
+      Hola Kodeva, tengo <label class="oculto" for="f-neg">Su negocio</label><input id="f-neg" type="text" maxlength="60" placeholder="una veterinaria" autocomplete="off"> en <label class="oculto" for="f-lug">Lugar</label><input class="corto" id="f-lug" type="text" maxlength="40" placeholder="Grecia" autocomplete="address-level2"> y me interesa <label class="oculto" for="f-que">Servicio</label><select id="f-que"><option>una página web</option><option value="arreglar mi página web">arreglar mi página</option><option value="Google Maps y reseñas">Google Maps</option><option value="el posicionamiento en Google">aparecer en Google</option><option value="WhatsApp Business">WhatsApp Business</option><option value="recibir reservas o cotizaciones en línea">recibir reservas</option><option value="el mantenimiento mensual">el mantenimiento</option></select>. Quisiera ver una muestra.
+    </form>
+    <div class="contacto-ctas"><a class="btn btn-wa" id="frase-envia" href="https://wa.me/50670323812" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Enviar por WhatsApp</a><a class="enlace" href="https://www.instagram.com/kodeva.cr/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ig"/></svg>@kodeva.cr</a></div>
+    <small>Se abre WhatsApp con este mensaje ya escrito, dirigido al 7032 3812. Aquí no se guarda ningún dato.</small>
   </div>
-  <div class="cinta" aria-hidden="true"><div id="cinta"></div></div>
-  <div class="pie"><span>© <span id="anio">2026</span> Kevin Campos Vega · Diseño y desarrollo web · Grecia, Costa Rica</span><a href="#">Volver arriba</a></div>
+</section>
+</main>
+<footer class="pie"><div class="caja">
+  <a class="marca" href="#inicio" aria-label="Kodeva, volver al inicio"><svg viewBox="22 22 580 588" aria-hidden="true"><path d="M270 190 L372 42 L582 42 L378 312 L582 590 L380 590 L215 348 L215 42 L42 42 L42 590 L215 590 L215 458" fill="none" stroke="currentColor" stroke-width="44" stroke-miterlimit="10" stroke-linecap="round"/></svg>Kodeva</a>
+  <div class="pie-enl">
+    <a href="https://wa.me/50670323812" data-wa="Hola Kodeva, vi su página y quisiera información para mi negocio."><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>7032 3812</a>
+    <a href="https://www.instagram.com/kodeva.cr/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ig"/></svg>@kodeva.cr</a>
+  </div>
+  <p>© <span data-anio>2026</span> Kodeva, agencia digital en Costa Rica.</p>
 </div></footer>
-
-<a class="wa-fab" id="waFab" href="#" data-wa="Hola Kevin, vi tu portafolio y me interesa una página web para mi negocio." aria-label="Escribir por WhatsApp"><svg class="i"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
-
-<script>
-{
-/* ================= CONFIGURACIÓN =================
-   WHATSAPP: número con 506 adelante, sin espacios.
-   PROYECTOS: cada demo vive en demos/<carpeta>/ y tiene sus capturas en assets/img/<carpeta>-escritorio.webp y -celular.webp
-   PREGUNTAS: [pregunta, respuesta]
-=================================================== */
-const WHATSAPP = "50670323812";
-const PROYECTOS = [
-  {c:"salon-los-cedros", url:"https://www.loscedroseventos.com/", real:true, n:"Salón Los Cedros", corto:"Salón de eventos", clave:"Dominio propio", tipo:"Salón de eventos en San Pedro de Poás", fondo:"#e3e5da",
-   d:"Página en línea con su propio dominio para un salón de bodas, baby showers y cumpleaños. Muestra el salón y la terraza con sus fotos y videos, y cada consulta de fecha llega directo a su WhatsApp.",
-   f:["En línea en loscedroseventos.com","Fotos y videos del propio salón","Consulta de fechas por WhatsApp"]},
-  {c:"laboratorio-clinico-poas", url:"https://labclinicopoas.com/", real:true, n:"Laboratorio Clínico Poás", corto:"Laboratorio", clave:"Dominio propio", tipo:"Laboratorio clínico en San Pedro de Poás", fondo:"#dce4ec",
-   d:"Página en línea con su propio dominio para un laboratorio con más de 28 años en Poás. Muestra los exámenes y paquetes, explica cómo prepararse, y cada consulta llega directo a su WhatsApp.",
-   f:["En línea en labclinicopoas.com","Exámenes, paquetes y servicio a domicilio","Consultas por WhatsApp"]},
-  {c:"sala-el-sendero", url:"https://www.salonelsendero.com/", real:true, n:"Sala El Sendero", corto:"Sala de eventos", clave:"Dominio propio", tipo:"Salón de eventos en San Juan Arriba", fondo:"#dfe5d6",
-   d:"Página en línea con su propio dominio para un salón de bodas, quinceaños y cumpleaños. Muestra el jardín, la terraza y el salón con sus fotos, y cada consulta de fecha llega directo a su WhatsApp.",
-   f:["En línea en salonelsendero.com","Fotos del propio salón por tipo de celebración","Consulta de fechas por WhatsApp"]},
-  {c:"bruma-cafe", n:"Bruma Café", corto:"Cafetería", clave:"Pedidos por WhatsApp", tipo:"Cafetería de especialidad", fondo:"#dfe4df",
-   d:"Carta digital con foto de cada producto. El cliente escoge tamaño, leche y extras, y el pedido le llega ordenado al WhatsApp del café.",
-   f:["Pedidos para recoger o delivery por WhatsApp","Aviso de abierto o cerrado según la hora","Menú que se administra desde una hoja de Google"]}
-];
-/* dirección de cada proyecto: los clientes reales viven en su propio dominio */
-const enlace = p => p.url || `demos/${p.c}/`;
-const PREGUNTAS = [
-  ["¿Cómo sé que puedo confiar en el servicio?","Usted ve una muestra de su página antes de pagar un solo colón. Luego paga solo el 50 % para empezar y el resto cuando la página ya está lista y a su gusto. Además, el dominio pasa a su nombre, no queda amarrado a mí. Puede ver una página real en línea: loscedroseventos.com."],
-  ["¿Trabaja solo con negocios de Grecia?","No. Trabajo con negocios de todo Costa Rica. Todo se coordina por WhatsApp: usted me manda la información y las fotos, y revisa la muestra desde su celular."],
-  ["¿Cómo se paga?","Por SINPE Móvil. La mitad al iniciar y la otra mitad cuando la página está lista y a su gusto."],
-  ["¿Cuánto tiempo tarda?","Una página sencilla suele estar lista en pocos días. Las páginas con catálogo, reservas o dos idiomas pueden tardar un poco más, según cuánta información haya que preparar."],
-  ["¿Necesito saber de computadoras?","Para nada. Usted me manda la información y las fotos por WhatsApp y yo me encargo de todo: diseño, publicación y configuración."],
-  ["¿Qué es el dominio y cuánto cuesta?","Es el nombre de su página, por ejemplo minegocio.com. Se paga una vez al año directamente al proveedor, a nombre suyo, y el precio depende de la terminación (.com, .cr, .co.cr). Le explico las opciones y le ayudo a comprarlo."],
-  ["¿Puedo escoger cualquier nombre para mi página?","Depende de que esté disponible: cada dominio es único, y si otra persona ya lo registró no se puede usar. Antes de empezar reviso si el nombre que usted quiere está libre. Si ya está ocupado, le propongo alternativas parecidas, por ejemplo con otra terminación (.cr o .co.cr), agregando la ciudad (minegociogrecia.com) o con una variación del nombre."],
-  ["¿Puedo hacer cambios después?","Claro. Con el mantenimiento mensual los cambios pequeños están incluidos. Si no lo tiene, se cotizan por aparte."],
-  ["Ya tengo página, ¿me puede ayudar?","Sí. Reviso su página actual y le digo qué se puede mejorar: diseño, celular, velocidad o la parte donde el cliente compra, reserva o cotiza. Luego le cotizo el rediseño."],
-  ["¿Me ayuda a aparecer en Google Maps?","Sí. Creo o arreglo la ficha de su negocio en Google con la dirección, el horario, las fotos y el teléfono correctos, y la conecto con su página para que lo encuentren cuando lo buscan cerca."],
-  ["¿Usted maneja las redes sociales del negocio?","No. Me enfoco en su página, en Google y en WhatsApp. Las publicaciones del día a día las maneja usted."]
-];
-/* ================================================= */
-
-const $ = id => document.getElementById(id);
-const wa = m => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`;
-document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
-const ICO = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
-
-/* proyectos */
-$("casos").innerHTML = PROYECTOS.map(p => `
-  <article class="caso rv">
-    <a class="lienzo" href="${enlace(p)}" target="_blank" rel="noopener" style="--fondo:${p.fondo}" aria-label="Abrir ${p.n}">
-      <div class="nav-b"><div class="barra"><i></i><i></i><i></i></div><img src="assets/img/${p.c}-escritorio.webp" alt="Página de ${p.n} en computadora" loading="lazy" width="1200" height="750"></div>
-      <div class="cel"><img src="assets/img/${p.c}-celular.webp" alt="Página de ${p.n} en celular" loading="lazy" width="540" height="1169"></div>
-    </a>
-    <div class="ficha">
-      <span class="sello${p.real ? "" : " muestra"}">${p.real ? "Cliente real" : "Proyecto de muestra"}</span>
-      <span class="tipo">${p.tipo}</span>
-      <h3>${p.n}</h3>
-      <p>${p.d}</p>
-      <ul>${p.f.map(x => `<li>${ICO("check")}<span>${x}</span></li>`).join("")}</ul>
-      <a class="ver" href="${enlace(p)}" target="_blank" rel="noopener">${p.real ? "Ver la página en línea" : "Abrir el proyecto"}${ICO("flecha")}</a>
-    </div>
-  </article>`).join("");
-
-/* preguntas */
-$("qs").innerHTML = PREGUNTAS.map(([q, a], k) => `<div class="q"><button aria-expanded="false" aria-controls="r${k}">${q}<i aria-hidden="true"></i></button><div class="a" id="r${k}"><p>${a}</p></div></div>`).join("");
-$("qs").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  const q = b.parentElement, a = q.querySelector(".a"), o = q.classList.toggle("open");
-  b.setAttribute("aria-expanded", o); a.style.maxHeight = o ? a.scrollHeight + "px" : 0;
-});
-
-/* probador: en computadora carga la página real dentro del teléfono; en celular muestra la captura */
-const pantalla = $("pantalla"), cortina = $("cortina"), sel = $("selector");
-const vivo = matchMedia("(min-width: 901px)").matches;
-sel.insertAdjacentHTML("beforeend", PROYECTOS.map((p, k) => `<button role="tab" data-k="${k}" aria-selected="${k ? "false" : "true"}" class="${k ? "" : "on"}">${p.corto}</button>`).join(""));
-let marco = null;
-function ajustar(){ if (!marco) return; const s = pantalla.clientWidth / 390; marco.style.transform = `scale(${s})`; marco.style.height = ((pantalla.clientHeight - 44) / s) + "px"; }
-function mostrar(k, anim){
-  const p = PROYECTOS[k];
-  sel.querySelectorAll("button").forEach(b => { const on = +b.dataset.k === k; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
-  $("abrirTxt").textContent = p.n; $("abrirLink").href = enlace(p);
-  const poner = () => {
-    pantalla.querySelectorAll("iframe,img").forEach(x => x.remove());
-    if (vivo && !p.url) {
-      marco = document.createElement("iframe");
-      marco.title = `Página de muestra: ${p.n}`; marco.loading = "lazy"; marco.src = `demos/${p.c}/`;
-      /* oculta la franja de 'proyecto de muestra' dentro del teléfono (misma página, mismo dominio) */
-      marco.addEventListener("load", () => { try { const st = marco.contentDocument.createElement("style"); st.textContent = ".demo,.demo-badge{display:none!important}html{scrollbar-width:none}::-webkit-scrollbar{display:none}"; marco.contentDocument.head.appendChild(st); } catch (e) {} });
-      pantalla.appendChild(marco); ajustar();
-    } else {
-      marco = null;
-      const im = new Image(); im.src = `assets/img/${p.c}-celular.webp`; im.alt = `Página de ${p.n} en celular`; pantalla.appendChild(im);
-    }
-  };
-  if (anim && !matchMedia("(prefers-reduced-motion: reduce)").matches) { cortina.classList.remove("pasa"); void cortina.offsetWidth; cortina.classList.add("pasa"); setTimeout(poner, 380); }
-  else poner();
-}
-sel.addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if (b) mostrar(+b.dataset.k, true); });
-addEventListener("resize", ajustar);
-if (vivo) addEventListener("load", () => mostrar(0, false)); else mostrar(0, false);
-
-/* navegación */
-const nav = $("nav"), hamb = $("hamb"), menu = $("menu"), portada = document.querySelector(".portada");
-hamb.onclick = () => { const o = menu.classList.toggle("abierto"); hamb.setAttribute("aria-expanded", o); nav.classList.add("claro"); };
-menu.querySelectorAll("a").forEach(a => a.onclick = () => { menu.classList.remove("abierto"); hamb.setAttribute("aria-expanded", false); });
-if ("IntersectionObserver" in window) {
-  new IntersectionObserver(es => { const fuera = !es[0].isIntersecting; nav.classList.toggle("claro", fuera || menu.classList.contains("abierto")); $("waFab").classList.toggle("vis", fuera); }, {rootMargin:"-76px 0px 0px 0px"}).observe(portada);
-  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), {threshold:.12});
-  document.querySelectorAll(".rv").forEach(el => io.observe(el));
-} else document.querySelectorAll(".rv").forEach(el => el.classList.add("in"));
-$("anio").textContent = new Date().getFullYear();
-addEventListener("scroll", () => nav.classList.toggle("sc", scrollY > 10), {passive:true});
-
-/* cinta de negocios del contacto */
-const NEGOCIOS = ["Salones de eventos","Hospedajes y glamping","Cafeterías","Sodas y restaurantes","Clínicas","Veterinarias","Barberías","Talleres","Agencias de autos"];
-const tramo = NEGOCIOS.map(n => `<span>${n}</span>`).join("");
-$("cinta").innerHTML = tramo + tramo;
-
-const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
-/* foco de luz que sigue el cursor en la portada (solo con mouse) */
-if (!quieto && matchMedia("(pointer: fine)").matches) {
-  const foco = $("foco"); let pend = false, ex = 0, ey = 0;
-  portada.addEventListener("pointermove", e => {
-    ex = e.clientX; ey = e.clientY; if (pend) return; pend = true;
-    requestAnimationFrame(() => { const r = portada.getBoundingClientRect(); foco.style.setProperty("--mx", (ex - r.left) + "px"); foco.style.setProperty("--my", (ey - r.top) + "px"); pend = false; });
-  });
-}
-/* el teléfono cambia solo de negocio cada 7 s hasta que el visitante lo toque */
-if (!quieto) {
-  let k = 0, t = null, visible = true, tocado = false;
-  const paso = () => { if (tocado || !visible || document.hidden) return; k = (k + 1) % PROYECTOS.length; mostrar(k, true); reiniciar(); };
-  const reiniciar = () => { clearTimeout(t); if (tocado) return; sel.classList.remove("auto"); void sel.offsetWidth; sel.classList.add("auto"); t = setTimeout(paso, 7000); };
-  const parar = () => { tocado = true; clearTimeout(t); sel.classList.remove("auto"); };
-  document.querySelector(".probador").addEventListener("pointerdown", parar);
-  document.querySelector(".telefono").addEventListener("pointerenter", e => { if (e.pointerType === "mouse") parar(); });
-  sel.addEventListener("keydown", parar);
-  if ("IntersectionObserver" in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) reiniciar(); else { clearTimeout(t); sel.classList.remove("auto"); } }, {threshold:.3}).observe(portada);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) reiniciar(); });
-  const inicio = () => setTimeout(reiniciar, 600);
-  if (vivo) addEventListener("load", inicio); else inicio();
-  sel.addEventListener("click", e => { if (e.target.closest("button[data-k]")) parar(); });
-}
-
-/* ===== manifiesto: cada palabra se enciende al ritmo del scroll ===== */
-(() => {
-  const el = $("manifiesto"); if (!el) return;
-  const partir = nodo => {
-    [...nodo.childNodes].forEach(n => {
-      if (n.nodeType === 3) {
-        const f = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) f.appendChild(document.createTextNode(w)); else { const sp = document.createElement("span"); sp.className = "sp"; sp.textContent = w; f.appendChild(sp); } });
-        n.replaceWith(f);
-      } else partir(n);
-    });
-  };
-  partir(el);
-  const piezas = [...el.querySelectorAll(".sp")], N = piezas.length;
-  if (quieto) { piezas.forEach(p => p.style.opacity = 1); return; }
-  let ult = -1, pend = false;
-  const pintar = () => {
-    pend = false;
-    const r = el.getBoundingClientRect(), vh = innerHeight;
-    const p = Math.min(1, Math.max(0, (.82 * vh - r.top) / (.5 * vh + r.height)));
-    if (Math.abs(p - ult) < .0005) return; ult = p;
-    piezas.forEach((sp, i) => { const a = i / N - .1, b = i / N + .05; const t = Math.min(1, Math.max(0, (p - a) / (b - a))); sp.style.opacity = (.14 + .86 * t).toFixed(3); });
-  };
-  addEventListener("scroll", () => { if (!pend) { pend = true; requestAnimationFrame(pintar); } }, {passive:true});
-  addEventListener("resize", pintar); pintar();
-})();
-
-/* ===== la laptop: al bajar, la cámara entra a la pantalla y pasan los proyectos ===== */
-(() => {
-  const dive = $("dive");
-  if (!dive || !matchMedia("(min-width:1024px) and (prefers-reduced-motion:no-preference)").matches) return;
-  const esc = $("escena"), pant = $("pant"), flash = $("flash");
-  const ENTRADA = 900, PASO = 620, N = PROYECTOS.length;
-  /* capturas largas de cada página: se desplazan dentro de la pantalla */
-  const caps = PROYECTOS.map((p, k) => { const im = new Image(); im.src = `assets/img/${p.c}-largo.webp`; im.alt = `Página de ${p.n}`; im.decoding = "async"; if (k) im.loading = "lazy"; pant.insertBefore(im, flash); return im; });
-  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const suave = (a, b, v) => { const x = clamp((v - a) / (b - a)); return x * x * (3 - 2 * x); };
-  const set = (k, v) => esc.style.setProperty(k, v);
-  let meta = 0, sm = 0, ini = false, pend = false, actual = -1;
-
-  function llenar(k, primera){
-    const p = PROYECTOS[k];
-    $("tkT").textContent = p.n; $("tk1").textContent = p.corto; $("tk2").textContent = p.clave; $("tk3").textContent = p.real ? "Cliente real · 2026" : "Muestra · 2026";
-    $("inTipo").textContent = p.tipo; $("inNom").textContent = p.n; $("inDes").textContent = p.d;
-    $("inF").innerHTML = p.f.map(x => `<li>${ICO("check")}<span>${x}</span></li>`).join("");
-    $("inVer").href = $("tapa").href = enlace(p); $("inVer").firstChild.textContent = p.real ? "Ver la página en línea" : "Abrir el proyecto";
-    $("cuenta").textContent = `${String(k + 1).padStart(2, "0")} / ${String(N).padStart(2, "0")}`;
-    $("antes").disabled = k === 0; $("despues").disabled = k === N - 1;
-    caps.forEach((im, i) => im.classList.toggle("on", i === k));
-    if (!primera) {
-      flash.animate([{opacity:0},{opacity:.35},{opacity:0}], {duration:420, easing:"ease-out"});
-      caps[k].animate([{opacity:0, transform:`translateY(${esc.style.getPropertyValue("--pan") || "0px"}) scale(1.04)`},{opacity:1}], {duration:520, easing:"cubic-bezier(.2,.8,.2,1)"});
-      $("ticket").animate([{transform:"translateY(-50px) rotate(-6deg)", opacity:0},{transform:"translateY(6px) rotate(3deg)", offset:.7},{transform:"rotate(2deg)"}], {duration:800, easing:"cubic-bezier(.2,.8,.2,1)"});
-      [...$("info").children].forEach((c, i) => c.animate([{opacity:0, transform:"translateY(14px)"},{opacity:1, transform:"none"}], {duration:560, delay:60 + i * 60, easing:"cubic-bezier(.2,.8,.2,1)", fill:"backwards"}));
-    }
-  }
-
-  function pintar(){
-    pend = false;
-    const top = dive.getBoundingClientRect().top;
-    meta = clamp(-top, 0, dive.offsetHeight - innerHeight);
-    sm = ini ? sm + (meta - sm) * .14 : meta; ini = true;
-    if (Math.abs(sm - meta) < .1) sm = meta;
-    const s = sm, t = suave(0, ENTRADA, s);
-    const ui = suave(ENTRADA - 220, ENTRADA, s);
-    set("--t", t.toFixed(4)); set("--ui", ui.toFixed(4));
-    set("--ls", (.56 + t * .44).toFixed(4));
-    set("--rx", `${(22 - t * 22).toFixed(2)}deg`);
-    set("--ly", `${(9 - t * 11).toFixed(2)}vh`);
-    set("--bo", (1 - suave(0, ENTRADA * .7, s)).toFixed(4));
-    esc.classList.toggle("activa", ui > .9);
-    nav.classList.toggle("noche", t > .55 && dive.getBoundingClientRect().bottom > 76);
-    /* proyecto actual y desplazamiento dentro de su página */
-    const r = Math.max(0, s - ENTRADA);
-    const k = Math.min(N - 1, Math.floor(r / PASO));
-    const dentro = s < ENTRADA ? 0 : clamp((r - k * PASO) / PASO);
-    if (k !== actual) { llenar(k, actual === -1); actual = k; }
-    const im = caps[k];
-    if (im && im.naturalHeight) {
-      const alto = pant.clientWidth * im.naturalHeight / im.naturalWidth - pant.clientHeight;
-      set("--pan", `${(-suave(.12, .92, dentro) * Math.max(0, alto)).toFixed(1)}px`);
-    }
-    if (Math.abs(sm - meta) > .1) pedir();
-  }
-  const pedir = () => { if (!pend) { pend = true; requestAnimationFrame(pintar); } };
-  const ir = k => { const y = dive.getBoundingClientRect().top + scrollY + ENTRADA + Math.max(0, Math.min(N - 1, k)) * PASO + 40; scrollTo({top:y, behavior:"smooth"}); };
-  $("antes").onclick = () => ir(actual - 1);
-  $("despues").onclick = () => ir(actual + 1);
-  caps.forEach(im => im.addEventListener("load", pedir));
-  addEventListener("scroll", pedir, {passive:true});
-  addEventListener("resize", pedir);
-  pedir();
-})();
-
-/* ===== el gafete: cae de su cinta, se mece y se columpia al pasar el mouse ===== */
-(() => {
-  const g = $("gafete"), c = $("colgante"); if (!g || quieto) return;
-  let meneo = null, listo = false;
-  const caer = () => {
-    if (listo) return; listo = true;
-    const a = g.animate([
-      {transform:"translateY(-120%) rotate(8deg)", opacity:0},
-      {transform:"translateY(0) rotate(-3deg)", opacity:1, offset:.6},
-      {transform:"rotate(1.6deg)", offset:.8},
-      {transform:"rotate(0deg)"}], {duration:1500, easing:"cubic-bezier(.2,.8,.2,1)", fill:"backwards"});
-    a.onfinish = () => { meneo = g.animate([{transform:"rotate(-1.1deg)"},{transform:"rotate(1.1deg)"}], {duration:3200, iterations:Infinity, direction:"alternate", easing:"ease-in-out"}); };
-  };
-  g.style.opacity = 0;
-  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { g.style.opacity = ""; caer(); o.disconnect(); } }, {threshold:.25}).observe(c);
-  g.querySelector(".funda").addEventListener("pointerenter", () => {
-    if (!meneo) return;
-    g.animate([{transform:"rotate(0deg)"},{transform:"rotate(-6deg)"},{transform:"rotate(4deg)"},{transform:"rotate(-2deg)"},{transform:"rotate(0deg)"}], {duration:1400, easing:"ease-out", composite:"add"});
-  });
-})();
-}
-</script>
+<a class="btn btn-wa fijo" href="https://wa.me/50670323812" data-wa="Hola Kodeva, vi su página y quisiera información para mi negocio."><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Escríbanos</a>
+<script src="assets/js/kodeva.js" defer></script>
 </body>
 </html>

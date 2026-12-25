@@ -11,7 +11,7 @@
 - Mantenimiento mensual, opcional
 
 ## Cómo trabaja
-- El negocio ve una muestra gratis de su página antes de pagar
+- El negocio sabe el precio antes de empezar y aprueba su página antes de que se publique
 - Pago: 50 % al iniciar y 50 % al entregar, por SINPE Móvil
 - El dominio se traspasa a la cuenta del cliente
 

@@ -162,7 +162,7 @@ const WHATSAPP = '50670323812';
     const boton = $('#frase-envia'), v = id => $(id, frase).value.trim().replace(/\s+/g, ' ');
     const arma = () => {
       const neg = v('#f-neg'), lug = v('#f-lug'), que = v('#f-que');
-      boton.href = liga(`Hola Kodeva, tengo ${neg || 'un negocio'}${lug ? ` en ${lug}` : ''} y me interesa ${que}. Quisiera ver una muestra.`);
+      boton.href = liga(`Hola Kodeva, tengo ${neg || 'un negocio'}${lug ? ` en ${lug}` : ''} y me interesa ${que}.`);
     };
     frase.addEventListener('input', arma); arma();
     frase.addEventListener('submit', e => { e.preventDefault(); boton.click(); });

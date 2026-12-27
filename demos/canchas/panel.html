@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel de Medio Tiempo | Reservas</title>
+<meta name="description" content="Panel del dueño: reservas del día, solicitudes por confirmar y equipos fijos. Demostración de Kodeva con datos inventados.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a1c12">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/cancha.css">
+</head>
+<body class="pn blanco">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="i-at" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-ad" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+</defs></svg>
+<a class="salta" href="#dia">Ir a las reservas del día</a>
+<div class="demo" role="region" aria-label="Aviso de demostración"><div class="caja"><span>Demostración: los nombres y los teléfonos son inventados.</span><a href="index.html">Ver la página del jugador</a></div></div>
+<header class="cab osc"><div class="caja"><a class="marca" href="panel.html"><span data-neg="corto">Medio Tiempo</span><small>Panel de reservas</small></a><button class="btn" type="button" id="nueva">Anotar reserva</button></div></header>
+<main><div class="caja pn-g">
+  <section id="dia" aria-labelledby="t-dia">
+    <div class="pn-d"><h1 id="t-dia" aria-live="polite"></h1>
+      <div><button type="button" class="fl" id="ant" aria-label="Día anterior"><svg class="i"><use href="#i-at"/></svg></button><button type="button" class="hy" id="hy">Hoy</button><button type="button" class="fl" id="sig" aria-label="Día siguiente"><svg class="i"><use href="#i-ad"/></svg></button></div></div>
+    <div class="num" id="num"></div>
+    <div class="canchas tb" id="canchas-pn"></div>
+  </section>
+  <aside>
+    <div class="tarj" id="pd"></div>
+    <div class="tarj"><h2>Llene las horas libres</h2><p id="lib"></p><a class="btn" id="lib-b" href="#" target="_blank" rel="noopener">Compartirlas por WhatsApp</a></div>
+    <p class="chico">¿Quiere volver a empezar? <button type="button" id="rei">Reiniciar la demostración</button></p>
+  </aside>
+</div></main>
+<dialog id="v" aria-labelledby="v-t"></dialog>
+<div class="aviso" id="aviso" role="status" hidden></div>
+<script src="js/negocio.js"></script>
+<script src="js/agenda.js"></script>
+<script src="js/panel.js"></script>
+</body>
+</html>

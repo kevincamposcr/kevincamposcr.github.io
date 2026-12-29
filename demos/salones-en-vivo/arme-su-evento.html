@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arme su evento | Salón Veranera</title>
+<meta name="description" content="Escoja fecha, invitados y extras, y vea cuánto le sale su evento. Demostración de Kodeva con un negocio inventado.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arme su evento | Salón Veranera">
+<meta property="og:description" content="Demostración de Kodeva: escoja fecha, invitados y extras, y vea cuánto le sale.">
+<meta property="og:url" content="https://kevincamposcr.github.io/demos/salones-en-vivo/arme-su-evento.html">
+<meta property="og:image" content="https://kevincamposcr.github.io/demos/salones-en-vivo/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#b0134e">
+<link rel="preload" href="fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/salon.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M4.500 12.500l5 5 10-11"/></symbol>
+<symbol id="i-at" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-ad" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+</defs></svg>
+<a class="salta" href="#armar">Ir a armar el evento</a>
+<div class="demo" role="region" aria-label="Aviso de demostración"><div class="caja"><span>Demostración de Kodeva con un salón inventado. Use datos de prueba.</span><a href="panel.html">Panel del dueño</a></div></div>
+<header class="cab"><div class="caja">
+  <a class="marca" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#b0134e"><ellipse cx="16" cy="8.500" rx="5.600" ry="7.500"/><ellipse cx="16" cy="8.500" rx="5.600" ry="7.500" transform="rotate(120 16 16)"/><ellipse cx="16" cy="8.500" rx="5.600" ry="7.500" transform="rotate(240 16 16)"/></g><circle cx="16" cy="16" r="2.600" fill="#ffc941"/></svg><span data-neg="corto">Veranera</span><small>Salón de eventos</small></a>
+  <nav aria-label="Principal"><a href="index.html#lugar">El lugar</a><a href="index.html#eventos">Eventos</a><a href="index.html#preguntas">Preguntas</a><a href="index.html#llegar">Cómo llegar</a></nav><a class="vuelve" href="index.html">Volver al inicio</a>
+</div></header>
+<main>
+<section class="arma" id="armar" aria-labelledby="t-arm">
+  <div class="tit"><h1 id="t-arm">Arme su evento y vea cuánto le sale</h1><p>Escoja la fecha, los invitados y lo que quiera agregar. El salón se acomoda y el estimado se suma solo.</p><button type="button" class="lk solo-demo" id="ejemplo">Ver un ejemplo ya armado</button></div>
+  <div class="vista"><div class="vista-f"><div id="plano"></div>
+    <div class="tot" id="tot"><div aria-live="polite"><b id="tot-v"></b><span id="tot-n"></span></div><a class="btn cl" href="#solicitud" id="tot-b">Pedir la fecha</a></div></div></div>
+  <div class="pasos">
+    <div class="mias" id="mias" hidden></div>
+    <fieldset><legend>¿Qué va a celebrar?</legend><div class="ops" id="tipos"></div></fieldset>
+    <fieldset><legend id="l-inv">¿Cuántos invitados?</legend><div class="inv"><b id="inv-n"></b><span id="inv-m"></span></div><input type="range" id="inv" step="10" aria-labelledby="l-inv"></fieldset>
+    <fieldset id="fecha"><legend>¿Para cuándo?</legend>
+      <div class="ca-c"><b id="ca-t" aria-live="polite"></b><button type="button" class="fl" id="ca-a" aria-label="Mes anterior"><svg class="i"><use href="#i-at"/></svg></button><button type="button" class="fl" id="ca-s" aria-label="Mes siguiente"><svg class="i"><use href="#i-ad"/></svg></button></div>
+      <div class="ca cli" id="ca"></div>
+      <div class="clave" aria-hidden="true"><span><i></i>Libre</span><span><i class="c2"></i>Queda de día o de noche</span><span><i class="c3"></i>Ocupado</span></div>
+      <p class="avi" id="avi-f" role="status"></p><div class="tu" id="tu"></div><p class="err" id="e-f" role="alert"></p></fieldset>
+    <fieldset><legend>¿Qué quiere que incluya?</legend><div class="pq" id="pq"></div></fieldset>
+    <fieldset><legend>¿Le agregamos algo?</legend><div class="xs" id="xs"></div></fieldset>
+    <div class="cta" id="solicitud"><h2>Su estimado</h2><dl class="lin" id="lin"></dl><p class="nt">Es un estimado. El salón le confirma el precio final antes de que pague nada.</p>
+      <form id="f" novalidate>
+        <div class="cam"><label for="f-n">Su nombre</label><input id="f-n" autocomplete="name" maxlength="50" aria-describedby="e-n"><p class="err" id="e-n"></p></div>
+        <div class="cam"><label for="f-t">Celular</label><input id="f-t" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" placeholder="8888 8888" aria-describedby="e-t"><p class="err" id="e-t"></p></div>
+        <div class="cam"><label for="f-o">¿Algo más que debamos saber? (opcional)</label><textarea id="f-o" maxlength="240"></textarea></div>
+        <div class="oculto" aria-hidden="true"><label for="f-w">No llene esta casilla</label><input id="f-w" tabindex="-1" autocomplete="off"></div>
+        <button class="btn" type="submit" id="f-b">Enviar la solicitud</button><p class="err" id="e-g" role="alert"></p>
+      </form></div>
+  </div>
+</section>
+
+<section class="como" id="apartar" aria-labelledby="t-com"><div class="caja"><h2 id="t-com">Cómo se aparta la fecha</h2>
+  <ol><li><h3>Arme su evento</h3><p>Escoja lo que quiere y mande la solicitud con su nombre y su celular.</p></li><li><h3>El salón le confirma</h3><p>Le escriben por WhatsApp con el precio final y resuelven sus dudas.</p></li><li><h3>Aparte con <span id="ade"></span></h3><p>Con el adelanto la fecha queda a su nombre. El resto se paga antes del evento.</p></li></ol></div></section>
+
+</main>
+<footer class="pie"><div class="caja"><span data-neg="nombre"></span><span>Diseñado por <a href="https://kodevacr.com/" target="_blank" rel="noopener">Kodeva</a></span></div></footer>
+<dialog id="v" aria-labelledby="v-t"></dialog>
+<div class="aviso" id="aviso" role="status" hidden></div>
+<script src="js/negocio.js"></script>
+<script src="js/agenda.js"></script>
+<script src="js/plano.js"></script>
+<script src="js/cliente.js"></script>
+</body>
+</html>

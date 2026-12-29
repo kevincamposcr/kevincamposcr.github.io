@@ -289,3 +289,41 @@ dialog::backdrop{background:rgba(6,18,11,.66)}
   .dos-g{grid-template-columns:1fr;padding:0}.dos-g h2{display:none}.dos-g iframe{border-radius:0}
   .dos-g section:not(.ve){display:none}
 }
+
+/* ---- canchas de la agenda: zacate vivo con luz de noche (solo la vista del jugador) ---- */
+.canchas:not(.tb){gap:34px}
+.canchas:not(.tb) .pasto{overflow:visible;margin-inline:18px;border-color:#fff;background:#1f8f45;
+  box-shadow:0 0 0 10px #17723a,0 22px 48px -8px rgba(0,0,0,.55),0 0 60px rgba(190,255,170,.16)}
+.canchas:not(.tb) .c-n{display:inline-block;margin:0 0 18px 8px;padding:4px 14px;border-radius:999px;background:#fff;color:#0d3b20;font-size:1.25rem}
+/* marcos */
+.canchas:not(.tb) .pasto::before,.canchas:not(.tb) .pasto::after{content:"";position:absolute;top:33%;height:34%;width:16px;border:3px solid #fff;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.45) 0 1px,transparent 1px 6px),repeating-linear-gradient(-45deg,rgba(255,255,255,.45) 0 1px,transparent 1px 6px)}
+.canchas:not(.tb) .pasto::before{right:100%;margin-right:3px;border-right:0}
+.canchas:not(.tb) .pasto::after{left:100%;margin-left:3px;border-left:0}
+.canchas:not(.tb) .ln{opacity:.7;border-color:#fff;z-index:2}
+/* las rayas van sobre el zacate y debajo de las letras */
+.canchas:not(.tb) .fr{z-index:auto;background:#23984a}
+.canchas:not(.tb) .fr:nth-of-type(even){background:#1f8a43}
+.canchas:not(.tb) .fr-h,.canchas:not(.tb) .fr-t{position:relative;z-index:3;text-shadow:0 1px 3px rgba(0,30,10,.65)}
+.canchas:not(.tb) .fr-t:not(:empty){padding:3px 7px;border-radius:999px;font-size:.8125rem;font-weight:700;text-shadow:none}
+.canchas:not(.tb) .fr.li .fr-t{background:#fff;color:#0d5a2b;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.canchas:not(.tb) .fr.li:hover{background:#eef23f;color:#14260a}
+.canchas:not(.tb) .fr.li:hover .fr-h{text-shadow:none}
+.canchas:not(.tb) .fr.oc:not(.mia){background:linear-gradient(rgba(6,28,16,.58),rgba(6,28,16,.58)),#1f8a43;color:#e3eee6}
+.canchas:not(.tb) .fr.oc:not(.mia) .fr-t{background:#ff7a5c;color:#2b0a02}
+.canchas:not(.tb) .fr.ya{background:#1c6e39;color:#cfe4d5}
+.canchas:not(.tb) .fr.ya:nth-of-type(even){background:#196535}
+.canchas:not(.tb) .fr.va,.canchas:not(.tb) .fr.mia{background:#eef23f;color:#14260a}
+.canchas:not(.tb) .fr.va .fr-h,.canchas:not(.tb) .fr.mia .fr-h{text-shadow:none}
+.canchas:not(.tb) .fr.va .fr-t,.canchas:not(.tb) .fr.mia .fr-t{background:#14260a;color:#fff}
+.clave .c1{background:#23984a}.clave .c2{background:#ff7a5c}
+@media (max-width:860px){
+  .canchas:not(.tb){gap:10px}
+  .canchas:not(.tb) .pasto{margin:16px 6px;box-shadow:0 0 0 6px #17723a,0 14px 30px -8px rgba(0,0,0,.55)}
+  .canchas:not(.tb) .c-n{margin-bottom:6px;font-size:1.0625rem}
+  .canchas:not(.tb) .pasto::before,.canchas:not(.tb) .pasto::after{top:auto;left:33%;right:auto;width:34%;height:10px;margin:0;border:3px solid #fff}
+  .canchas:not(.tb) .pasto::before{bottom:100%;margin-bottom:3px;border-bottom:0}
+  .canchas:not(.tb) .pasto::after{top:100%;margin-top:3px;border-top:0}
+  .canchas:not(.tb) .fr{padding:0 6px}
+}
+@media (max-width:420px){.canchas:not(.tb) .fr-h small{display:none}.canchas:not(.tb) .fr-t:not(:empty){padding:2px 5px;font-size:.75rem}}

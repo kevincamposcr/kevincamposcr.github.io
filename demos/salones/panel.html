@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel de Salón Veranera</title>
+<meta name="description" content="Panel del dueño: calendario de eventos, solicitudes por confirmar y adelantos. Demostración de Kodeva con datos inventados.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#b0134e">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/salon.css">
+</head>
+<body class="pn">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="i-at" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-ad" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+</defs></svg>
+<a class="salta" href="#ca">Ir al calendario</a>
+<div class="demo" role="region" aria-label="Aviso de demostración"><div class="caja"><span>Demostración: los nombres, los teléfonos y los montos son inventados.</span><a href="index.html">Ver la página del cliente</a></div></div>
+<header class="cab"><div class="caja"><a class="marca" href="panel.html"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#b0134e"><ellipse cx="16" cy="8.500" rx="5.600" ry="7.500"/><ellipse cx="16" cy="8.500" rx="5.600" ry="7.500" transform="rotate(120 16 16)"/><ellipse cx="16" cy="8.500" rx="5.600" ry="7.500" transform="rotate(240 16 16)"/></g><circle cx="16" cy="16" r="2.600" fill="#ffc941"/></svg><span data-neg="corto">Veranera</span><small>Panel del salón</small></a></div></header>
+<main><h1 class="sv">Eventos del salón</h1><div class="caja pn-g">
+  <section aria-labelledby="ca-t">
+    <div class="ca-c"><b id="ca-t" aria-live="polite"></b><button type="button" class="fl" id="ca-a" aria-label="Mes anterior"><svg class="i"><use href="#i-at"/></svg></button><button type="button" class="fl" id="ca-s" aria-label="Mes siguiente"><svg class="i"><use href="#i-ad"/></svg></button></div>
+    <div class="num" id="num"></div>
+    <div class="ca due" id="ca"></div>
+    <div class="clave" aria-hidden="true"><span><i class="k1"></i>Con adelanto</span><span><i class="k2"></i>Falta el adelanto</span><span><i class="k3"></i>Por confirmar</span><span><i class="k4"></i>Cerrado</span></div>
+  </section>
+  <aside>
+    <div class="tarj" id="pd"></div>
+    <div class="tarj"><h2>Llene las fechas libres</h2><p id="lib"></p><a class="btn" id="lib-b" href="#" target="_blank" rel="noopener" style="width:100%;margin-top:14px">Compartirlas por WhatsApp</a></div>
+    <p class="chico">¿Quiere volver a empezar? <button type="button" id="rei">Reiniciar la demostración</button></p>
+  </aside>
+</div></main>
+<dialog id="v" aria-labelledby="v-t"></dialog>
+<div class="aviso" id="aviso" role="status" hidden></div>
+<script src="js/negocio.js"></script>
+<script src="js/agenda.js"></script>
+<script src="js/plano.js"></script>
+<script src="js/panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arme su evento: lo que ve el cliente y lo que ve usted | Kodeva</title>
+<meta name="description" content="El cliente arma su evento y a usted le llega con fecha, invitados y estimado. Propuesta demostrativa de Kodeva.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arme su evento, para salones | Kodeva">
+<meta property="og:description" content="Lo que ve el cliente y lo que ve usted. Propuesta demostrativa con un salón inventado.">
+<meta property="og:url" content="https://kevincamposcr.github.io/demos/salones/presentacion.html">
+<meta property="og:image" content="https://kevincamposcr.github.io/demos/salones/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#b0134e">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/salon.css">
+</head>
+<body>
+<main class="dos">
+  <header class="dos-c"><div><h1>El cliente arma su evento y a usted le llega completo</h1><p>Escoja una fecha en el lado del cliente, mande la solicitud y mírela entrar en su panel. El salón y los datos son inventados.</p></div><div class="dos-b"><a href="index.html">Ver la web completa</a><a class="btn cl" href="https://wa.me/50670323812?text=Hola%2C%20vi%20la%20demostraci%C3%B3n%20para%20salones%20de%20eventos%20y%20quiero%20saber%20c%C3%B3mo%20ser%C3%ADa%20para%20el%20m%C3%ADo." target="_blank" rel="noopener">Quiero uno para mi salón</a></div>
+    <div class="dos-t" role="group" aria-label="Qué ver"><button type="button" data-v="0" aria-pressed="true">Cliente</button><button type="button" data-v="1" aria-pressed="false">Usted, el dueño</button></div></header>
+  <div class="dos-g"><section class="ve"><h2>Lo que ve el cliente</h2><iframe src="arme-su-evento.html?dos" title="Página del cliente"></iframe></section><section><h2>Lo que ve usted</h2><iframe src="panel.html?dos" title="Panel del dueño"></iframe></section></div>
+</main>
+<script>
+document.querySelector('.dos-t').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.dos-t button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.dos-g section').forEach((s,i)=>s.classList.toggle('ve',i===+b.dataset.v))};
+// pasa los avisos de un lado al otro
+const marcos=[...document.querySelectorAll('iframe')];
+addEventListener('message',m=>{const i=marcos.findIndex(f=>f.contentWindow===m.source);if(i>=0)marcos[1-i].contentWindow.postMessage(m.data,'*')});
+</script>
+</body>
+</html>
